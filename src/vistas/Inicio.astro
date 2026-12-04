@@ -1,0 +1,150 @@
+---
+// Inicio: presenta la plataforma y separa los dos caminos (agencias y novios).
+import Base from '../layouts/Base.astro'
+import HeroVisual from '../components/HeroVisual.astro'
+import CarruselPlantillas from '../components/CarruselPlantillas.astro'
+import { comun, ruta, type Idioma } from '../i18n'
+
+const { idioma } = Astro.props as { idioma: Idioma }
+const c = comun[idioma]
+const T = {
+  es: {
+    titulo: 'Weddinvites · Invitaciones digitales con asistente IA',
+    descripcion: 'Invitaciones digitales para bodas y eventos: diseños elegantes, confirmación por persona, mesas, avisos y un asistente con IA que responde a tus invitados. Para wedding planners y novios.',
+    ante: 'Invitaciones digitales con asistente IA',
+    h1a: 'Invitaciones que se ven hermosas', h1b: 'y trabajan por ti.',
+    sub: 'Diseños elegantes para bodas y eventos, con confirmación de cada invitado en tiempo real y un asistente que contesta sus dudas a cualquier hora.',
+    soyPlanner: 'Soy wedding planner', soyNovio: 'Quiero mi invitación',
+    caminosAnte: 'Elige tu camino', caminosTitulo: '¿Para quién es Weddinvites?',
+    caminos: [
+      { titulo: '¿Eres wedding planner?', texto: 'Gestiona todas tus bodas desde un panel, con tu equipo y los novios dentro. El asistente responde a los invitados por ti y tú ves cada confirmación al momento.', puntos: ['Eventos de todos tus clientes en un solo lugar', 'Plan mensual fijo, sin cobro por invitado', 'Prueba gratuita con acompañamiento'], cta: 'Conoce el plan para agencias', href: ruta('agencias', 'es') },
+      { titulo: '¿Necesitas la invitación para tu evento?', texto: 'Elige una plantilla, la personalizamos contigo y la compartes con tus invitados por WhatsApp. Ellos confirman en segundos y tú sabes quién viene.', puntos: ['Pago único por evento, desde $999 MXN', 'Personalizada con tus fotos, colores y música', 'Asistente con IA opcional'], cta: 'Quiero mi invitación', href: ruta('novios', 'es') }
+    ],
+    incluyeAnte: 'Lo que incluye', incluyeTitulo: 'Todo lo que tu evento necesita, en una invitación',
+    incluye: [
+      { titulo: 'Asistente con IA', texto: 'Responde horarios, ubicaciones, vestimenta y hospedaje con la información de tu evento.' },
+      { titulo: 'Confirmación por persona', texto: 'Cada invitado confirma quién de su pase asiste; la lista se actualiza sola.' },
+      { titulo: 'Mesas y plano', texto: 'Cada invitado ve su mesa en la invitación el día del evento.' },
+      { titulo: 'Avisos al celular', texto: 'Se instala como app y recibe tus avisos: cambios, transporte, recordatorios.' },
+      { titulo: 'Música, fotos y mapas', texto: 'Tu canción, tu galería, la cuenta regresiva y cómo llegar a cada lugar.' },
+      { titulo: 'Tu propio dominio', texto: 'Comparte una dirección como camilayjoaquin.com.' }
+    ],
+    verTodo: 'Ver todas las características',
+    plantAnte: 'Plantillas', plantTitulo: 'Elige el diseño de tu invitación', plantTexto: 'Cada plantilla tiene sus propias reglas de diseño. Desliza y abre su demo para verla funcionando.', verPlantillas: 'Ver todas las plantillas',
+    cierreAnte: 'Empieza hoy', cierreTitulo: 'Hablemos de tu próximo evento', cierreTexto: 'Cuéntanos qué necesitas y te respondemos en menos de un día hábil.'
+  },
+  en: {
+    titulo: 'Weddinvites · Digital invitations with an AI assistant',
+    descripcion: 'Digital invitations for weddings and events: elegant designs, per-person RSVPs, seating, notifications and an AI assistant that answers your guests. For wedding planners and couples.',
+    ante: 'Digital invitations with an AI assistant',
+    h1a: 'Invitations that look beautiful', h1b: 'and work for you.',
+    sub: 'Elegant designs for weddings and events, with real-time RSVPs from every guest and an assistant that answers their questions at any hour.',
+    soyPlanner: 'I am a wedding planner', soyNovio: 'Get my invitation',
+    caminosAnte: 'Choose your path', caminosTitulo: 'Who is Weddinvites for?',
+    caminos: [
+      { titulo: 'Are you a wedding planner?', texto: 'Manage all your weddings from one dashboard, with your team and the couples inside. The assistant answers guests for you and you see every RSVP instantly.', puntos: ['All your clients’ events in one place', 'Flat monthly plan, no per-guest fees', 'Free trial with hands-on help'], cta: 'See the agency plan', href: ruta('agencias', 'en') },
+      { titulo: 'Need the invitation for your event?', texto: 'Pick a template, we customize it with you and you share it with your guests over WhatsApp. They RSVP in seconds and you know who is coming.', puntos: ['One-time payment per event, from $999 MXN', 'Personalized with your photos, colors and music', 'Optional AI assistant'], cta: 'Get my invitation', href: ruta('novios', 'en') }
+    ],
+    incluyeAnte: 'What’s included', incluyeTitulo: 'Everything your event needs, in one invitation',
+    incluye: [
+      { titulo: 'AI assistant', texto: 'Answers schedules, locations, dress code and lodging with your event’s details.' },
+      { titulo: 'Per-person RSVPs', texto: 'Each guest confirms who on their pass is coming; the list updates itself.' },
+      { titulo: 'Tables and floor plan', texto: 'Every guest sees their table in the invitation on the day of the event.' },
+      { titulo: 'Phone notifications', texto: 'It installs like an app and receives your updates: changes, transportation, reminders.' },
+      { titulo: 'Music, photos and maps', texto: 'Your song, your gallery, the countdown and directions to every venue.' },
+      { titulo: 'Your own domain', texto: 'Share an address like camilayjoaquin.com.' }
+    ],
+    verTodo: 'See all features',
+    plantAnte: 'Templates', plantTitulo: 'Choose your invitation design', plantTexto: 'Each template follows its own design rules. Swipe and open the demo to see it working.', verPlantillas: 'See all templates',
+    cierreAnte: 'Start today', cierreTitulo: 'Let’s talk about your next event', cierreTexto: 'Tell us what you need and we will reply within one business day.'
+  }
+}
+const t = T[idioma]
+---
+<Base idioma={idioma} pagina="inicio" titulo={t.titulo} descripcion={t.descripcion}>
+  <section class="hero">
+    <div class="contenedor hero__rejilla">
+      <div>
+        <p class="antetitulo">{t.ante}</p>
+        <h1>{t.h1a} <em>{t.h1b}</em></h1>
+        <p class="hero__sub">{t.sub}</p>
+        <div class="acciones">
+          <a href={ruta('agencias', idioma)} class="boton boton--primario">{t.soyPlanner}</a>
+          <a href={ruta('novios', idioma)} class="boton boton--secundario">{t.soyNovio}</a>
+        </div>
+      </div>
+      <HeroVisual idioma={idioma} />
+    </div>
+  </section>
+
+  <section class="seccion seccion--crema">
+    <div class="contenedor">
+      <div class="intro intro--centro">
+        <p class="antetitulo">{t.caminosAnte}</p>
+        <h2>{t.caminosTitulo}</h2>
+      </div>
+      <div class="rejilla rejilla--2">
+        {t.caminos.map((k, i) => (
+          <article class={`camino tarjeta ${i === 0 ? 'camino--agencias' : ''}`}>
+            <h3>{k.titulo}</h3>
+            <p>{k.texto}</p>
+            <ul class="lista-check">{k.puntos.map(p => <li>{p}</li>)}</ul>
+            <a href={k.href} class={`boton ${i === 0 ? 'boton--primario' : 'boton--secundario'}`}>{k.cta} →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor">
+      <div class="intro intro--centro">
+        <p class="antetitulo">{t.incluyeAnte}</p>
+        <h2>{t.incluyeTitulo}</h2>
+      </div>
+      <div class="rejilla rejilla--3">
+        {t.incluye.map((b, i) => (
+          <article class="ficha tarjeta">
+            <span class="ficha__num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{b.titulo}</h3>
+            <p>{b.texto}</p>
+          </article>
+        ))}
+      </div>
+      <div class="acciones acciones--centro"><a href={ruta('caracteristicas', idioma)} class="boton boton--secundario">{t.verTodo}</a></div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--crema">
+    <div class="contenedor">
+      <div class="intro intro--centro">
+        <p class="antetitulo">{t.plantAnte}</p>
+        <h2>{t.plantTitulo}</h2>
+        <p>{t.plantTexto}</p>
+      </div>
+    </div>
+    <CarruselPlantillas idioma={idioma} />
+    <div class="acciones acciones--centro"><a href={ruta('plantillas', idioma)} class="boton boton--secundario">{t.verPlantillas}</a></div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor cierre">
+      <p class="antetitulo">{t.cierreAnte}</p>
+      <h2>{t.cierreTitulo}</h2>
+      <p>{t.cierreTexto}</p>
+      <div class="acciones acciones--centro">
+        <a href={`${ruta('agencias', idioma)}#prueba`} class="boton boton--primario">{c.ctaPrueba}</a>
+        <a href={`${ruta('novios', idioma)}#solicitud`} class="boton boton--secundario">{c.ctaInvitacion}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .camino { padding: clamp(28px, 4vw, 44px); display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+  .camino h3 { font-size: 1.65rem; }
+  .camino > p { color: var(--texto-2); }
+  .camino .lista-check { margin: 4px 0 8px; }
+  .camino .boton { margin-top: auto; }
+  .camino--agencias { background: var(--vino-suave); border-color: #eedadd; }
+</style>

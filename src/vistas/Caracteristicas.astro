@@ -1,0 +1,76 @@
+---
+// Características: todo lo que hace la plataforma, por grupos.
+import Base from '../layouts/Base.astro'
+import { comun, ruta, type Idioma } from '../i18n'
+
+const { idioma } = Astro.props as { idioma: Idioma }
+const c = comun[idioma]
+const T = {
+  es: {
+    titulo: 'Características · Weddinvites',
+    descripcion: 'Todo lo que incluye Weddinvites: invitación personalizada, pases por invitado, confirmación por persona, asistente con IA, mesas, avisos, dominio propio y panel para agencias.',
+    ante: 'Características', h1: 'Todo lo que hace tu invitación', sub: 'Una invitación hermosa por fuera y un sistema completo por dentro, para ti y para tus invitados.',
+    grupos: [
+      { titulo: 'La invitación', texto: 'Todas las secciones que necesita tu evento, cada una se activa o se oculta.', puntos: ['Portada con tus fotos y cuenta regresiva', 'Tu canción de fondo', 'Padres y padrinos', 'Ceremonia y recepción con mapa', 'Itinerario del día', 'Galería de fotos', 'Mesa de regalos', 'Código de vestimenta', 'Hospedaje recomendado', 'Hashtag y redes sociales'] },
+      { titulo: 'Tus invitados', texto: 'Cada invitado tiene su propia invitación, con su nombre y su pase.', puntos: ['Pase personalizado con los lugares de cada invitado', 'Envío por WhatsApp con mensaje listo', 'Confirmación por persona, en segundos', 'Lista de confirmados en tiempo real', 'Su mesa visible el día del evento'] },
+      { titulo: 'Asistente con IA', texto: 'Un asistente dentro de la invitación que conoce tu evento.', puntos: ['Responde horarios, ubicaciones, vestimenta, hospedaje y regalos', 'Disponible las 24 horas', 'Usa solo la información que cargas; si no sabe algo, lo dice', 'Tú decides qué información puede usar'] },
+      { titulo: 'App y avisos', texto: 'La invitación se instala en el celular como una app, sin tiendas.', puntos: ['Se instala desde el navegador', 'Avisos a los invitados: cambios, transporte, recordatorios', 'Funciona en iPhone y Android'] },
+      { titulo: 'Diseño', texto: 'Plantillas con reglas de diseño propias, adaptadas a tu estilo.', puntos: ['Plantillas para bodas y bautizos', 'Colores y tipografías editables', 'Fotos con encuadre para celular y escritorio', 'Dominio propio, como camilayjoaquin.com'] },
+      { titulo: 'Panel para agencias', texto: 'Para wedding planners que manejan muchas bodas a la vez.', puntos: ['Todos tus eventos en un solo lugar', 'Accesos para tu equipo', 'Acceso para los novios a su propio evento', 'Mesas y plano del salón', 'Asistente con IA en cada evento'] }
+    ],
+    cierreTitulo: '¿Lo quieres ver funcionando?', cierreTexto: 'Abre cualquier demo desde el catálogo de plantillas, o pide tu invitación.', verPlantillas: 'Ver plantillas'
+  },
+  en: {
+    titulo: 'Features · Weddinvites',
+    descripcion: 'Everything Weddinvites includes: a personalized invitation, guest passes, per-person RSVPs, an AI assistant, seating, notifications, a custom domain and an agency dashboard.',
+    ante: 'Features', h1: 'Everything your invitation does', sub: 'A beautiful invitation on the outside and a complete system inside, for you and for your guests.',
+    grupos: [
+      { titulo: 'The invitation', texto: 'Every section your event needs; each one can be turned on or off.', puntos: ['Cover with your photos and a countdown', 'Your background song', 'Parents and godparents', 'Ceremony and reception with a map', 'Schedule of the day', 'Photo gallery', 'Gift registry', 'Dress code', 'Recommended lodging', 'Hashtag and social media'] },
+      { titulo: 'Your guests', texto: 'Every guest has their own invitation, with their name and pass.', puntos: ['Personalized pass with each guest’s seats', 'Sent over WhatsApp with a ready-made message', 'Per-person RSVP in seconds', 'Real-time list of confirmed guests', 'Their table shown on the day of the event'] },
+      { titulo: 'AI assistant', texto: 'An assistant inside the invitation that knows your event.', puntos: ['Answers schedules, locations, dress code, lodging and registry', 'Available 24/7', 'Uses only the information you load; if it does not know, it says so', 'You decide what information it can use'] },
+      { titulo: 'App and notifications', texto: 'The invitation installs on the phone like an app, no app store needed.', puntos: ['Installs from the browser', 'Guest notifications: changes, transportation, reminders', 'Works on iPhone and Android'] },
+      { titulo: 'Design', texto: 'Templates with their own design rules, adapted to your style.', puntos: ['Templates for weddings and baptisms', 'Editable colors and fonts', 'Photo framing for phone and desktop', 'Custom domain, like camilayjoaquin.com'] },
+      { titulo: 'Agency dashboard', texto: 'For wedding planners handling many weddings at once.', puntos: ['All your events in one place', 'Access for your team', 'Access for couples to their own event', 'Tables and floor plan', 'AI assistant in every event'] }
+    ],
+    cierreTitulo: 'Want to see it working?', cierreTexto: 'Open any demo from the template catalog, or request your invitation.', verPlantillas: 'See templates'
+  }
+}
+const t = T[idioma]
+---
+<Base idioma={idioma} pagina="caracteristicas" titulo={t.titulo} descripcion={t.descripcion}>
+  <section class="contenedor cabecera-pagina intro intro--centro">
+    <p class="antetitulo">{t.ante}</p>
+    <h1>{t.h1}</h1>
+    <p>{t.sub}</p>
+  </section>
+
+  <section class="contenedor">
+    <div class="rejilla rejilla--3 grupos">
+      {t.grupos.map((g, i) => (
+        <article class="ficha tarjeta">
+          <span class="ficha__num">{String(i + 1).padStart(2, '0')}</span>
+          <h2>{g.titulo}</h2>
+          <p>{g.texto}</p>
+          <ul class="lista-check">{g.puntos.map(p => <li>{p}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor cierre">
+      <h2>{t.cierreTitulo}</h2>
+      <p>{t.cierreTexto}</p>
+      <div class="acciones acciones--centro">
+        <a href={ruta('plantillas', idioma)} class="boton boton--secundario">{t.verPlantillas}</a>
+        <a href={`${ruta('novios', idioma)}#solicitud`} class="boton boton--primario">{c.ctaInvitacion}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .grupos { margin-top: 0; }
+  .grupos h2 { font-size: 1.45rem; }
+  .grupos .lista-check { margin-top: 8px; font-size: .95rem; }
+</style>

@@ -1,0 +1,32 @@
+---
+// Preguntas frecuentes con <details> (funcionan sin JavaScript).
+interface Props { titulo: string; antetitulo: string; texto?: string; preguntas: { p: string; r: string }[] }
+const { titulo, antetitulo, texto, preguntas } = Astro.props
+---
+<div class="contenedor preguntas">
+  <div class="intro">
+    <p class="antetitulo">{antetitulo}</p>
+    <h2>{titulo}</h2>
+    {texto && <p set:html={texto} />}
+  </div>
+  <div>
+    {preguntas.map(q => (
+      <details class="pregunta">
+        <summary>{q.p}</summary>
+        <p>{q.r}</p>
+      </details>
+    ))}
+  </div>
+</div>
+
+<style>
+  .preguntas { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: start; }
+  .preguntas :global(.intro a) { color: var(--vino); }
+  .pregunta { border-bottom: 1px solid var(--borde); }
+  .pregunta summary { list-style: none; cursor: pointer; padding: 22px 36px 22px 0; position: relative; font-weight: 500; font-size: 1.05rem; }
+  .pregunta summary::-webkit-details-marker { display: none; }
+  .pregunta summary::after { content: '+'; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font: 300 1.6rem/1 var(--sans); color: var(--vino); transition: transform .2s; }
+  .pregunta[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+  .pregunta p { padding: 0 0 24px; color: var(--texto-2); line-height: 1.7; }
+  @media (max-width: 860px) { .preguntas { grid-template-columns: 1fr; gap: 32px; } }
+</style>

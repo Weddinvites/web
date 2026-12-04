@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro'
+import Formulario from '../components/Formulario.astro'
+import { CAL_URL, CORREO, ruta, type Idioma } from '../i18n'
+
+const { idioma } = Astro.props as { idioma: Idioma }
+const T = {
+  es: {
+    titulo: 'Contacto y soporte · Weddinvites', descripcion: 'Escríbenos para resolver dudas, recibir soporte con tu invitación o agendar una demo de Weddinvites.',
+    ante: 'Contacto', h1: '¿En qué te ayudamos?', sub: 'Dudas, soporte con tu invitación o una demo para tu agencia: te respondemos en menos de un día hábil.',
+    vias: [
+      { titulo: 'Correo', texto: 'Para soporte y cualquier duda.', enlace: CORREO, href: `mailto:${CORREO}` },
+      { titulo: 'Demo en vivo', texto: 'Una llamada de 20 minutos para wedding planners.', enlace: 'Agendar en Cal.com', href: CAL_URL },
+      { titulo: 'Plantillas', texto: '¿Buscas inspiración? Abre las demos.', enlace: 'Ver plantillas', href: ruta('plantillas', 'es') }
+    ]
+  },
+  en: {
+    titulo: 'Contact and support · Weddinvites', descripcion: 'Write to us with questions, get support with your invitation or book a Weddinvites demo.',
+    ante: 'Contact', h1: 'How can we help?', sub: 'Questions, support with your invitation or a demo for your agency: we reply within one business day.',
+    vias: [
+      { titulo: 'Email', texto: 'For support and any question.', enlace: CORREO, href: `mailto:${CORREO}` },
+      { titulo: 'Live demo', texto: 'A 20-minute call for wedding planners.', enlace: 'Book on Cal.com', href: CAL_URL },
+      { titulo: 'Templates', texto: 'Looking for inspiration? Open the demos.', enlace: 'See templates', href: ruta('plantillas', 'en') }
+    ]
+  }
+}
+const t = T[idioma]
+---
+<Base idioma={idioma} pagina="contacto" titulo={t.titulo} descripcion={t.descripcion}>
+  <section class="contenedor cabecera-pagina">
+    <p class="antetitulo">{t.ante}</p>
+    <h1>{t.h1}</h1>
+    <p>{t.sub}</p>
+  </section>
+  <section class="contenedor contacto">
+    <div class="vias">
+      {t.vias.map(v => (
+        <div class="via">
+          <h2>{v.titulo}</h2>
+          <p>{v.texto}</p>
+          <a href={v.href} target={v.href.startsWith('http') ? '_blank' : undefined} rel="noopener">{v.enlace}</a>
+        </div>
+      ))}
+    </div>
+    <div><Formulario idioma={idioma} variante="contacto" /></div>
+  </section>
+  <div class="espacio"></div>
+</Base>
+
+<style>
+  .contacto { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: start; }
+  @media (max-width: 920px) { .contacto { grid-template-columns: 1fr; gap: 40px; } }
+  .vias { display: grid; gap: 28px; }
+  .via { border-top: 1px solid var(--borde); padding-top: 20px; }
+  .via h2 { font-size: 1.3rem; }
+  .via p { margin-top: 6px; color: var(--texto-2); }
+  .via a { display: inline-block; margin-top: 8px; color: var(--vino); font-weight: 500; text-decoration: none; }
+  .via a:hover { text-decoration: underline; }
+  .espacio { height: clamp(64px, 10vw, 112px); }
+</style>

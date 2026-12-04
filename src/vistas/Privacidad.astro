@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro'
+import type { Idioma } from '../i18n'
+
+// Aviso de privacidad (LFPDPPP). Cubre el formulario del sitio y la prospección por correo (LeadHunter).
+const { idioma } = Astro.props as { idioma: Idioma }
+const T = {
+  es: { titulo: 'Aviso de privacidad · Weddinvites', descripcion: 'Cómo trata Weddinvites los datos personales de quienes nos escriben desde el sitio y de los negocios que contacta.', ante: 'Aviso de privacidad integral', h1: 'Aviso de privacidad', fecha: 'Última actualización: 3 de diciembre de 2026' },
+  en: { titulo: 'Privacy notice · Weddinvites', descripcion: 'How Weddinvites handles the personal data of people who contact us through the site and of the businesses it reaches out to.', ante: 'Comprehensive privacy notice', h1: 'Privacy notice', fecha: 'Last updated: December 3, 2026' }
+}
+const t = T[idioma]
+---
+<Base idioma={idioma} pagina="privacidad" titulo={t.titulo} descripcion={t.descripcion}>
+  <article class="contenedor legal seccion">
+    <p class="antetitulo">{t.ante}</p>
+    <h1>{t.h1}</h1>
+    <p class="legal__fecha">{t.fecha}</p>
+    {idioma === 'es' ? (
+      <Fragment>
+      <h2>1. Responsable</h2>
+      <p>Weddinvites, con domicilio en Cancún, México, es responsable del tratamiento de tus datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares. Para cualquier asunto relacionado con este aviso escríbenos a <a href="mailto:contacto@weddinvites.com">contacto@weddinvites.com</a>.</p>
+
+      <h2>2. Datos que tratamos</h2>
+      <ul>
+        <li><strong>Si solicitas una prueba, una invitación o nos escribes desde este sitio:</strong> nombre, nombre de tu agencia, correo, WhatsApp, ciudad, número aproximado de bodas al año, el plan y la plantilla que elijas, el mensaje que nos escribas y la campaña o página de la que llegaste.</li>
+        <li><strong>Si te contactamos por correo como negocio:</strong> el nombre del negocio, su sitio web, su ciudad y el correo de contacto que el propio negocio publica en internet (por ejemplo, en su sitio web o en su ficha de Google Maps). Además registramos si abriste un enlace de nuestros correos y si respondiste o te diste de baja.</li>
+      </ul>
+      <p>No tratamos datos personales sensibles.</p>
+
+      <h2>3. Para qué los usamos</h2>
+      <p><strong>Finalidades necesarias:</strong> darte acceso a la prueba de la plataforma o preparar tu invitación, contactarte para darle seguimiento, responder tus preguntas y, en el caso de negocios, presentarles Weddinvites como una herramienta para su trabajo.</p>
+      <p><strong>Finalidades secundarias:</strong> medir qué campañas y páginas funcionan mejor para mejorar nuestra comunicación. Si no quieres que usemos tus datos para esto, escríbenos a <a href="mailto:contacto@weddinvites.com">contacto@weddinvites.com</a>; no afectará tu prueba.</p>
+
+      <h2>4. Con quién los compartimos</h2>
+      <p>No vendemos ni rentamos tus datos. Solo los comparten con nosotros los proveedores que nos ayudan a operar, exclusivamente para ese fin: alojamiento de la base de datos y del sitio, envío de correos (Resend), recepción de correos y medición de visitas (Google Analytics). Estos proveedores pueden estar fuera de México y están obligados a proteger la información.</p>
+
+      <h2>5. Tus derechos (ARCO) y cómo darte de baja</h2>
+      <p>Puedes pedir acceder a tus datos, rectificarlos, cancelarlos u oponerte a su uso, así como revocar tu consentimiento, escribiendo a <a href="mailto:contacto@weddinvites.com">contacto@weddinvites.com</a> con tu nombre, el correo con el que te registraste o te contactamos y lo que solicitas. Te responderemos en un máximo de 20 días hábiles.</p>
+      <p>Todos nuestros correos comerciales incluyen un enlace para darte de baja con un clic. Cuando te das de baja no volvemos a escribirte.</p>
+
+      <h2>6. Cuánto tiempo los guardamos</h2>
+      <p>Mientras dure la relación comercial o el seguimiento de tu solicitud. Si no se concreta, los eliminamos a más tardar 24 meses después del último contacto, o antes si nos lo pides. Conservamos únicamente tu correo en una lista de exclusión para respetar tu baja.</p>
+
+      <h2>7. Cookies</h2>
+      <p>Este sitio no usa cookies de publicidad. Usamos Google Analytics para medir de forma estadística cuántas personas visitan el sitio, qué páginas ven y desde qué campaña llegaron; Google Analytics usa cookies propias para ello. Además, durante tu visita guardamos en tu navegador la campaña de la que llegaste para asociarla a tu solicitud. Puedes bloquear o borrar las cookies desde la configuración de tu navegador.</p>
+
+      <h2>8. Cambios a este aviso</h2>
+      <p>Si cambiamos este aviso publicaremos la nueva versión en esta misma página, con su fecha de actualización.</p>
+
+      </Fragment>
+    ) : (
+      <Fragment>
+      <h2>1. Data controller</h2>
+      <p>Weddinvites, located in Cancún, Mexico, is responsible for processing your personal data under Mexico’s Federal Law on the Protection of Personal Data Held by Private Parties. For anything related to this notice, write to <a href="mailto:contacto@weddinvites.com">contacto@weddinvites.com</a>.</p>
+
+      <h2>2. Data we process</h2>
+      <ul>
+        <li><strong>If you request a trial, an invitation or contact us through this site:</strong> name, agency name, email, WhatsApp, city, approximate number of weddings per year, the plan and template you choose, the message you write and the campaign or page you came from.</li>
+        <li><strong>If we contact your business by email:</strong> the business name, website, city and the contact email the business itself publishes online (for example, on its website or Google Maps listing). We also record whether you opened a link in our emails and whether you replied or unsubscribed.</li>
+      </ul>
+      <p>We do not process sensitive personal data.</p>
+
+      <h2>3. Why we use it</h2>
+      <p><strong>Necessary purposes:</strong> giving you trial access to the platform or preparing your invitation, contacting you to follow up, answering your questions and, for businesses, presenting Weddinvites as a tool for their work.</p>
+      <p><strong>Secondary purposes:</strong> measuring which campaigns and pages work best to improve our communication. If you do not want us to use your data for this, email <a href="mailto:contacto@weddinvites.com">contacto@weddinvites.com</a>; it will not affect your request.</p>
+
+      <h2>4. Who we share it with</h2>
+      <p>We do not sell or rent your data. It is shared only with the providers that help us operate, exclusively for that purpose: database and website hosting, email delivery (Resend), email reception and visit measurement (Google Analytics). These providers may be outside Mexico and are required to protect the information.</p>
+
+      <h2>5. Your rights (ARCO) and how to unsubscribe</h2>
+      <p>You may request access to, rectification, cancellation of or objection to the use of your data, and revoke your consent, by writing to <a href="mailto:contacto@weddinvites.com">contacto@weddinvites.com</a> with your name, the email you registered with or that we contacted, and your request. We will reply within 20 business days.</p>
+      <p>Every commercial email we send includes a one-click unsubscribe link. Once you unsubscribe we will not write to you again.</p>
+
+      <h2>6. How long we keep it</h2>
+      <p>For as long as the business relationship or the follow-up of your request lasts. If it does not go ahead, we delete it no later than 24 months after the last contact, or sooner if you ask. We keep only your email on a suppression list to honor your unsubscribe request.</p>
+
+      <h2>7. Cookies</h2>
+      <p>This site does not use advertising cookies. We use Google Analytics to measure, statistically, how many people visit the site, which pages they view and which campaign they came from; Google Analytics uses its own cookies for this. During your visit we also store in your browser the campaign you came from, to link it to your request. You can block or delete cookies in your browser settings.</p>
+
+      <h2>8. Changes to this notice</h2>
+      <p>If we change this notice we will publish the new version on this page with its update date.</p>
+
+      </Fragment>
+    )}
+  </article>
+</Base>
+
+<style>
+  .legal { max-width: 760px; }
+  .legal h1 { margin-bottom: 8px; }
+  .legal__fecha { color: var(--texto-suave); font-size: .9rem; }
+  .legal h2 { font-size: 1.4rem; margin: 40px 0 12px; }
+  .legal p, .legal li { color: var(--texto-2); line-height: 1.75; }
+  .legal p + p { margin-top: 12px; }
+  .legal ul { padding-left: 20px; display: grid; gap: 10px; }
+  .legal a { color: var(--vino); }
+</style>

@@ -1,0 +1,254 @@
+---
+// Formulario del sitio, en tres variantes: prueba para agencias, invitación para novios y contacto. El navegador
+// lo manda directo a la API (POST /api/prospectos). Guarda los UTM con que llegó la visita
+// (p. ej. ?utm_source=leadhunter&utm_campaign=wp-cancun) y, en la de novios, la plantilla y el plan de la URL.
+import { CAL_URL, CORREO, ruta, type Idioma } from '../i18n'
+import { PLANTILLAS } from '../datos/plantillas'
+
+interface Props { idioma: Idioma; variante: 'agencias' | 'novios' | 'contacto' }
+const { idioma, variante } = Astro.props
+const api = (import.meta.env.PUBLIC_API_URL ?? 'https://api.weddinvites.com').replace(/\/$/, '')
+const es = idioma === 'es'
+
+const T = {
+  es: {
+    nombre: 'Tu nombre', agencia: 'Agencia', correo: 'Correo', whatsapp: 'WhatsApp', ciudad: 'Ciudad', opcional: '(opcional)',
+    bodas: 'Bodas al año', rango: 'Elige un rango', rangos: [['1-5', '1 a 5'], ['6-15', '6 a 15'], ['16-30', '16 a 30'], ['30+', 'Más de 30']],
+    plan: 'Plan', planes: [['', 'Aún no lo sé'], ['invitacion', 'Solo invitación · $999'], ['invitacion_agente', 'Invitación + asistente · $1,999']],
+    plantilla: 'Plantilla', sinPlantilla: 'Aún no la elijo',
+    mensaje: { agencias: '¿Algo que debamos saber?', novios: 'Cuéntanos de tu evento', contacto: '¿En qué te ayudamos?' },
+    ejemplo: { agencias: 'Por ejemplo: cuántas bodas tienes el próximo año o qué te gustaría resolver.', novios: 'Fecha, ciudad y número aproximado de invitados.', contacto: 'Escribe tu duda o lo que necesitas.' },
+    acepta: 'Acepto el', aviso: 'aviso de privacidad', aceptaFin: '. Usaremos tus datos solo para atender tu solicitud.',
+    boton: { agencias: 'Quiero mi prueba', novios: 'Quiero mi invitación', contacto: 'Enviar mensaje' },
+    nota: { agencias: 'Sin tarjeta. Te damos acceso en menos de un día hábil.', novios: 'Te escribimos en menos de un día hábil para empezar.', contacto: `También puedes escribirnos a ${CORREO}.` },
+    enviando: 'Enviando…',
+    errNombre: 'Escribe tu nombre.', errCorreo: 'Revisa tu correo.', errWhats: 'Revisa tu WhatsApp (10 dígitos).', errMensaje: 'Escribe tu mensaje.', errAcepta: 'Acepta el aviso de privacidad para continuar.',
+    errEnvio: 'No pudimos enviar tu solicitud. Inténtalo de nuevo.', errRed: `No pudimos conectarnos. Revisa tu internet o escríbenos a ${CORREO}.`,
+    recibido: { agencias: 'Solicitud recibida', novios: 'Solicitud recibida', contacto: 'Mensaje recibido' },
+    gracias: 'Gracias,', pronto: 'Te escribimos muy pronto.',
+    detalle: { agencias: 'En menos de un día hábil te mandamos tu acceso a', novios: 'En menos de un día hábil te escribimos a', contacto: 'Te respondemos en menos de un día hábil a' },
+    promos: 'Revisa también tu carpeta de promociones.',
+    demoTexto: '¿Prefieres que te lo mostremos en vivo? Agenda una demo de 20 minutos cuando te acomode.', demo: 'Agendar una demo'
+  },
+  en: {
+    nombre: 'Your name', agencia: 'Company', correo: 'Email', whatsapp: 'WhatsApp', ciudad: 'City', opcional: '(optional)',
+    bodas: 'Weddings per year', rango: 'Choose a range', rangos: [['1-5', '1 to 5'], ['6-15', '6 to 15'], ['16-30', '16 to 30'], ['30+', 'More than 30']],
+    plan: 'Plan', planes: [['', 'Not sure yet'], ['invitacion', 'Invitation only · $999 MXN'], ['invitacion_agente', 'Invitation + assistant · $1,999 MXN']],
+    plantilla: 'Template', sinPlantilla: 'Not chosen yet',
+    mensaje: { agencias: 'Anything we should know?', novios: 'Tell us about your event', contacto: 'How can we help?' },
+    ejemplo: { agencias: 'For example: how many weddings you have next year or what you would like to solve.', novios: 'Date, city and approximate number of guests.', contacto: 'Write your question or what you need.' },
+    acepta: 'I accept the', aviso: 'privacy notice', aceptaFin: '. We will only use your details to handle your request.',
+    boton: { agencias: 'Start my trial', novios: 'Get my invitation', contacto: 'Send message' },
+    nota: { agencias: 'No credit card. Access within one business day.', novios: 'We will reach out within one business day to get started.', contacto: `You can also email us at ${CORREO}.` },
+    enviando: 'Sending…',
+    errNombre: 'Please enter your name.', errCorreo: 'Please check your email.', errWhats: 'Please check your WhatsApp number (10 digits).', errMensaje: 'Please write your message.', errAcepta: 'Please accept the privacy notice to continue.',
+    errEnvio: 'We could not send your request. Please try again.', errRed: `We could not connect. Check your internet or email us at ${CORREO}.`,
+    recibido: { agencias: 'Request received', novios: 'Request received', contacto: 'Message received' },
+    gracias: 'Thank you,', pronto: 'We will be in touch soon.',
+    detalle: { agencias: 'Within one business day we will send your access to', novios: 'Within one business day we will write to', contacto: 'We will reply within one business day to' },
+    promos: 'Please also check your promotions folder.',
+    demoTexto: 'Would you rather see it live? Book a 20-minute demo at a time that suits you.', demo: 'Book a demo'
+  }
+}
+const t = T[idioma]
+const campo = (k: string) => `f-${variante}-${k}`
+---
+<form class="formulario tarjeta" method="post" data-formulario data-api={api} data-origen={variante} data-idioma={idioma}
+  data-errores={JSON.stringify({ nombre: t.errNombre, correo: t.errCorreo, whatsapp: t.errWhats, mensaje: t.errMensaje, acepta: t.errAcepta, envio: t.errEnvio, red: t.errRed, enviando: t.enviando })} novalidate>
+  <div class="formulario__campos">
+    <div class="campo">
+      <label for={campo('nombre')}>{t.nombre}</label>
+      <input id={campo('nombre')} name="nombre" autocomplete="name" required minlength="2" maxlength="100" />
+    </div>
+    {variante === 'agencias' && (
+      <div class="campo">
+        <label for={campo('agencia')}>{t.agencia} <span class="opcional">{t.opcional}</span></label>
+        <input id={campo('agencia')} name="agencia" autocomplete="organization" maxlength="120" />
+      </div>
+    )}
+    <div class="campo">
+      <label for={campo('correo')}>{t.correo}</label>
+      <input id={campo('correo')} name="correo" type="email" autocomplete="email" required maxlength="160" />
+    </div>
+    <div class="campo">
+      <label for={campo('whatsapp')}>{t.whatsapp} <span class="opcional">{t.opcional}</span></label>
+      <input id={campo('whatsapp')} name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="998 123 4567" />
+    </div>
+    {variante !== 'contacto' && (
+      <div class="campo">
+        <label for={campo('ciudad')}>{t.ciudad} <span class="opcional">{t.opcional}</span></label>
+        <input id={campo('ciudad')} name="ciudad" autocomplete="address-level2" maxlength="80" placeholder="Cancún" />
+      </div>
+    )}
+    {variante === 'agencias' && (
+      <div class="campo">
+        <label for={campo('bodas')}>{t.bodas} <span class="opcional">{t.opcional}</span></label>
+        <select id={campo('bodas')} name="bodas_anio">
+          <option value="">{t.rango}</option>
+          {t.rangos.map(([v, txt]) => <option value={v}>{txt}</option>)}
+        </select>
+      </div>
+    )}
+    {variante === 'novios' && (
+      <>
+        <div class="campo">
+          <label for={campo('plan')}>{t.plan}</label>
+          <select id={campo('plan')} name="plan">
+            {t.planes.map(([v, txt]) => <option value={v}>{txt}</option>)}
+          </select>
+        </div>
+        <div class="campo">
+          <label for={campo('plantilla')}>{t.plantilla}</label>
+          <select id={campo('plantilla')} name="plantilla">
+            <option value="">{t.sinPlantilla}</option>
+            {PLANTILLAS.map(p => <option value={p.clave}>{p.nombre}</option>)}
+          </select>
+        </div>
+      </>
+    )}
+    <div class="campo campo--ancho">
+      <label for={campo('mensaje')}>{t.mensaje[variante]} {variante !== 'contacto' && <span class="opcional">{t.opcional}</span>}</label>
+      <textarea id={campo('mensaje')} name="mensaje" rows={variante === 'contacto' ? 5 : 3} maxlength="1000" placeholder={t.ejemplo[variante]} required={variante === 'contacto'}></textarea>
+    </div>
+    <!-- Trampa para bots: las personas no lo ven ni lo llenan -->
+    <div class="visualmente-oculto" aria-hidden="true">
+      <label for={campo('trampa')}>Deja este campo vacío</label>
+      <input id={campo('trampa')} name="wi_comprobacion" type="text" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" />
+    </div>
+  </div>
+  <label class="acepta">
+    <input type="checkbox" name="acepta" required />
+    <span>{t.acepta} <a href={ruta('privacidad', idioma)} target="_blank">{t.aviso}</a>{t.aceptaFin}</span>
+  </label>
+  <p class="formulario__error" role="alert" hidden></p>
+  <button type="submit" class="boton boton--primario formulario__enviar">{t.boton[variante]}</button>
+  <p class="formulario__nota">{t.nota[variante]}</p>
+</form>
+
+<div class="gracias tarjeta" data-gracias hidden tabindex="-1">
+  <p class="antetitulo">{t.recibido[variante]}</p>
+  <h3>{t.gracias} <span data-nombre></span>. {t.pronto}</h3>
+  <p>{t.detalle[variante]} <strong data-correo></strong>. {t.promos}</p>
+  {variante === 'agencias' && (
+    <>
+      <p>{t.demoTexto}</p>
+      <a href={CAL_URL} class="boton boton--secundario" target="_blank" rel="noopener">{t.demo}</a>
+    </>
+  )}
+</div>
+
+<style>
+  .formulario { padding: clamp(24px, 4vw, 40px); }
+  .formulario__campos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 18px; }
+  @media (max-width: 640px) { .formulario__campos { grid-template-columns: 1fr; } }
+  .campo { display: flex; flex-direction: column; gap: 8px; }
+  .campo--ancho { grid-column: 1 / -1; }
+  label { font-size: .9rem; font-weight: 500; color: var(--texto); }
+  .opcional { font-weight: 400; color: var(--texto-suave); }
+  input:not([type=checkbox]), select, textarea {
+    width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid var(--borde); border-radius: var(--r-input);
+    background: var(--superficie); color: var(--texto); font: 400 1rem/1.4 var(--sans); transition: border-color .2s, box-shadow .2s;
+  }
+  textarea { resize: vertical; }
+  input::placeholder, textarea::placeholder { color: var(--texto-suave); }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--vino); box-shadow: 0 0 0 4px var(--vino-suave); }
+  [aria-invalid="true"] { border-color: var(--rosa) !important; background: var(--rosa-suave) !important; }
+  .acepta { display: flex; gap: 12px; align-items: flex-start; margin-top: 24px; font-weight: 400; font-size: .9rem; color: var(--texto-2); }
+  .acepta input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--vino); flex: none; }
+  .acepta a { color: var(--vino); }
+  .formulario__error { margin-top: 16px; padding: 12px 14px; border-radius: var(--r-input); background: var(--rosa-suave); color: #8a4f4f; font-size: .92rem; }
+  .formulario__enviar { width: 100%; margin-top: 24px; min-height: 56px; font-size: 1.05rem; }
+  .formulario__nota { margin-top: 12px; text-align: center; font-size: .85rem; color: var(--texto-suave); }
+  .gracias { padding: clamp(28px, 4vw, 44px); display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  .gracias:focus { outline: none; }
+  .gracias h3 { font-size: 1.6rem; }
+  .gracias p { color: var(--texto-2); }
+  .gracias .antetitulo { margin: 0; color: var(--salvia); }
+</style>
+
+<script>
+  const UTM = ['utm_source', 'utm_medium', 'utm_campaign']
+  const CLAVE = 'wi_utm'
+  const params = new URLSearchParams(location.search)
+  // Los UTM de la URL de llegada se guardan para la sesión (si recarga o navega, siguen ahí)
+  // Se recortan a 80 caracteres, el máximo que acepta la API (si no, el formulario fallaría toda la sesión)
+  const corto = (v: unknown) => String(v ?? '').trim().slice(0, 80)
+  const enUrl = Object.fromEntries(UTM.map(k => [k, corto(params.get(k))]).filter(([, v]) => v))
+  // Con cookies o almacenamiento bloqueados, sessionStorage lanza error: el formulario debe seguir funcionando
+  if (Object.keys(enUrl).length) { try { sessionStorage.setItem(CLAVE, JSON.stringify(enUrl)) } catch {} }
+  const utm = (() => {
+    try {
+      const guardado = JSON.parse(sessionStorage.getItem(CLAVE) ?? '{}')
+      return Object.fromEntries(UTM.map(k => [k, corto(guardado[k])]).filter(([, v]) => v))
+    } catch { return enUrl }
+  })()
+  const inicio = Date.now()
+
+  document.querySelectorAll<HTMLFormElement>('[data-formulario]').forEach((form) => {
+    const gracias = form.nextElementSibling as HTMLElement
+    const error = form.querySelector('.formulario__error') as HTMLElement
+    const boton = form.querySelector('button[type=submit]') as HTMLButtonElement
+    const textoBoton = boton.textContent
+    const msj = JSON.parse(form.dataset.errores!)
+
+    // Novios: la plantilla y el plan pueden venir en la URL (?plantilla=floral&plan=invitacion_agente)
+    for (const k of ['plantilla', 'plan']) {
+      const sel = form.elements.namedItem(k) as HTMLSelectElement | null
+      const v = params.get(k)
+      if (sel && v && [...sel.options].some(o => o.value === v)) sel.value = v
+    }
+
+    const mostrarError = (msg: string, campo?: string) => {
+      error.textContent = msg
+      error.hidden = false
+      const input = campo ? form.elements.namedItem(campo) as HTMLInputElement | null : null
+      if (input) { input.setAttribute('aria-invalid', 'true'); input.focus() }
+    }
+    form.addEventListener('input', (e) => (e.target as HTMLElement).removeAttribute('aria-invalid'))
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault()
+      error.hidden = true
+      const d = new FormData(form)
+      const texto = (k: string) => String(d.get(k) ?? '').trim()
+      // Validación rápida en el navegador; la API vuelve a validar todo
+      if (texto('nombre').length < 2) return mostrarError(msj.nombre, 'nombre')
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(texto('correo'))) return mostrarError(msj.correo, 'correo')
+      if (texto('whatsapp') && texto('whatsapp').replace(/\D/g, '').length < 10) return mostrarError(msj.whatsapp, 'whatsapp')
+      if (form.dataset.origen === 'contacto' && texto('mensaje').length < 2) return mostrarError(msj.mensaje, 'mensaje')
+      if (!d.get('acepta')) return mostrarError(msj.acepta, 'acepta')
+
+      const cuerpo = {
+        nombre: texto('nombre'), agencia: texto('agencia'), correo: texto('correo'), whatsapp: texto('whatsapp'),
+        ciudad: texto('ciudad'), bodas_anio: texto('bodas_anio') || null, mensaje: texto('mensaje'),
+        plan: texto('plan') || null, plantilla: texto('plantilla') || null,
+        origen: form.dataset.origen, idioma: form.dataset.idioma, acepta: true, sitio_web: texto('wi_comprobacion'), ms: Date.now() - inicio, ...utm
+      }
+      boton.disabled = true
+      boton.textContent = msj.enviando
+      try {
+        const res = await fetch(`${form.dataset.api}/api/prospectos`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo)
+        })
+        const datos = await res.json().catch(() => ({}))
+        if (!res.ok) {
+          // Los mensajes de la API vienen en español: en inglés se usan los propios
+          const campo = datos.errores?.[0]?.campo
+          const propio = campo && msj[campo]
+          return mostrarError(form.dataset.idioma === 'es' ? (datos.message ?? msj.envio) : (propio || msj.envio), campo)
+        }
+        gracias.querySelector('[data-nombre]')!.textContent = cuerpo.nombre.split(/\s+/)[0]
+        gracias.querySelector('[data-correo]')!.textContent = cuerpo.correo
+        form.hidden = true
+        gracias.hidden = false
+        gracias.focus()
+        document.dispatchEvent(new CustomEvent('wi:formulario-enviado', { detail: { origen: form.dataset.origen, idioma: form.dataset.idioma } }))
+      } catch {
+        mostrarError(msj.red)
+      } finally {
+        boton.disabled = false
+        boton.textContent = textoBoton
+      }
+    })
+  })
+</script>

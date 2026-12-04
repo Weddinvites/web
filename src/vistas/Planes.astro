@@ -1,0 +1,91 @@
+---
+// Planes y precios (aprobados 2026-11-24). El pago en línea llega después; por ahora cada botón abre la solicitud.
+import Base from '../layouts/Base.astro'
+import Preguntas from '../components/Preguntas.astro'
+import { comun, ruta, CAL_URL, type Idioma } from '../i18n'
+
+const { idioma } = Astro.props as { idioma: Idioma }
+const c = comun[idioma]
+const novios = ruta('novios', idioma)
+const T = {
+  es: {
+    titulo: 'Planes y precios · Weddinvites',
+    descripcion: 'Planes de Weddinvites en pesos mexicanos: Solo invitación $999, Invitación + asistente $1,999 por evento, y plan para agencias $2,999 al mes.',
+    ante: 'Planes', h1: 'Precios claros, en pesos mexicanos', sub: 'Un solo pago por evento si es tu boda; un plan mensual si organizas bodas. Sin costos por invitado.',
+    planes: [
+      { nombre: 'Solo invitación', para: 'Para tu evento', precio: '$999', periodo: 'MXN · pago único', incluye: ['Invitación con la plantilla que elijas', 'Tus colores, tipografías, fotos y música', 'Un pase personalizado por invitado', 'Confirmación por persona en tiempo real', 'Mesas y plano del salón', 'Avisos al celular de tus invitados', 'Dominio propio (opcional)'], cta: 'Elegir este plan', href: `${novios}?plan=invitacion#solicitud` },
+      { nombre: 'Invitación + asistente', para: 'Para tu evento', precio: '$1,999', periodo: 'MXN · pago único', incluye: ['Todo lo de Solo invitación', 'Asistente con IA que responde a tus invitados las 24 horas', 'Mensajes del asistente incluidos', 'Paquetes de mensajes extra si los necesitas'], cta: 'Elegir este plan', href: `${novios}?plan=invitacion_agente#solicitud`, destacado: true, etiqueta: 'Recomendado' },
+      { nombre: 'Agencias', para: 'Para wedding planners', precio: '$2,999', periodo: 'MXN al mes', incluye: ['Todas tus bodas y eventos en un panel', 'Asistente con IA en tus eventos, con mensajes incluidos al mes', 'Accesos para tu equipo y para los novios', 'Todas las plantillas y personalización', 'Acompañamiento en tu primer evento', 'Prueba gratuita, sin tarjeta'], cta: 'Quiero mi prueba', href: `${ruta('agencias', 'es')}#prueba` }
+    ],
+    nota: 'Precios en pesos mexicanos. El dominio propio lo compras tú con el proveedor que prefieras.',
+    faqAnte: 'Preguntas sobre los planes', faqTitulo: 'Antes de elegir', faqTexto: `¿Prefieres que te lo expliquemos? <a href="${CAL_URL}" target="_blank" rel="noopener">Agenda una llamada de 20 minutos</a>.`,
+    faq: [
+      { p: '¿Hay costo por invitado?', r: 'No. El precio es el mismo sin importar cuántos invitados tengas.' },
+      { p: '¿Qué pasa si se acaban los mensajes del asistente?', r: 'Puedes agregar un paquete de mensajes en cualquier momento. Si no lo haces, la invitación sigue funcionando; solo el asistente deja de responder.' },
+      { p: '¿Puedo cambiar de Solo invitación a Invitación + asistente?', r: 'Escríbenos antes de compartir tu invitación y lo vemos contigo; el plan se define al crear el evento.' },
+      { p: '¿Cómo pago?', r: 'Cuando confirmemos tu solicitud te enviamos las instrucciones de pago. Muy pronto podrás pagar en línea.' }
+    ]
+  },
+  en: {
+    titulo: 'Plans and pricing · Weddinvites',
+    descripcion: 'Weddinvites plans in Mexican pesos: Invitation only $999, Invitation + assistant $1,999 per event, and the agency plan at $2,999 per month.',
+    ante: 'Pricing', h1: 'Clear prices, in Mexican pesos', sub: 'One payment per event for your own celebration; a monthly plan if you plan weddings. No per-guest fees.',
+    planes: [
+      { nombre: 'Invitation only', para: 'For your event', precio: '$999', periodo: 'MXN · one-time', incluye: ['Invitation with the template you choose', 'Your colors, fonts, photos and music', 'A personalized pass for every guest', 'Real-time per-person RSVPs', 'Tables and floor plan', 'Notifications to your guests’ phones', 'Custom domain (optional)'], cta: 'Choose this plan', href: `${novios}?plan=invitacion#solicitud` },
+      { nombre: 'Invitation + assistant', para: 'For your event', precio: '$1,999', periodo: 'MXN · one-time', incluye: ['Everything in Invitation only', 'AI assistant answering your guests 24/7', 'Assistant messages included', 'Extra message packs if you need them'], cta: 'Choose this plan', href: `${novios}?plan=invitacion_agente#solicitud`, destacado: true, etiqueta: 'Recommended' },
+      { nombre: 'Agencies', para: 'For wedding planners', precio: '$2,999', periodo: 'MXN per month', incluye: ['All your weddings and events in one dashboard', 'AI assistant in your events, with monthly messages included', 'Access for your team and the couples', 'Every template and full customization', 'Help with your first event', 'Free trial, no credit card'], cta: 'Start my trial', href: `${ruta('agencias', 'en')}#prueba` }
+    ],
+    nota: 'Prices in Mexican pesos. You buy your custom domain from the provider you prefer.',
+    faqAnte: 'Plan questions', faqTitulo: 'Before you choose', faqTexto: `Would you rather talk it through? <a href="${CAL_URL}" target="_blank" rel="noopener">Book a 20-minute call</a>.`,
+    faq: [
+      { p: 'Is there a per-guest fee?', r: 'No. The price is the same no matter how many guests you have.' },
+      { p: 'What if the assistant runs out of messages?', r: 'You can add a message pack at any time. If you do not, the invitation keeps working; only the assistant stops replying.' },
+      { p: 'Can I upgrade from Invitation only to Invitation + assistant?', r: 'Write to us before sharing your invitation and we will sort it out with you; the plan is set when the event is created.' },
+      { p: 'How do I pay?', r: 'Once we confirm your request we send you the payment instructions. Online payment is coming soon.' }
+    ]
+  }
+}
+const t = T[idioma]
+---
+<Base idioma={idioma} pagina="planes" titulo={t.titulo} descripcion={t.descripcion}>
+  <section class="contenedor cabecera-pagina intro intro--centro">
+    <p class="antetitulo">{t.ante}</p>
+    <h1>{t.h1}</h1>
+    <p>{t.sub}</p>
+  </section>
+
+  <section class="contenedor">
+    <div class="planes">
+      {t.planes.map(p => (
+        <article class={`plan tarjeta ${p.destacado ? 'plan--destacado' : ''}`}>
+          {p.etiqueta && <span class="plan__etiqueta">{p.etiqueta}</span>}
+          <p class="plan__para">{p.para}</p>
+          <h2>{p.nombre}</h2>
+          <p class="plan__precio">{p.precio} <span>{p.periodo}</span></p>
+          <ul class="lista-check">{p.incluye.map(i => <li>{i}</li>)}</ul>
+          <a href={p.href} class={`boton ${p.destacado ? 'boton--primario' : 'boton--secundario'}`}>{p.cta}</a>
+        </article>
+      ))}
+    </div>
+    <p class="planes__nota">{t.nota}</p>
+  </section>
+
+  <section class="seccion">
+    <Preguntas antetitulo={t.faqAnte} titulo={t.faqTitulo} texto={t.faqTexto} preguntas={t.faq} />
+  </section>
+</Base>
+
+<style>
+  .planes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+  @media (max-width: 960px) { .planes { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; } }
+  .plan { position: relative; padding: 36px 32px; display: flex; flex-direction: column; gap: 14px; }
+  .plan--destacado { border-color: var(--vino); box-shadow: var(--sombra-alta); }
+  .plan__etiqueta { position: absolute; top: -13px; left: 32px; background: var(--vino); color: #fff; font-size: .75rem; font-weight: 600; letter-spacing: .04em; padding: 5px 12px; border-radius: 999px; }
+  .plan__para { font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--texto-suave); }
+  .plan h2 { font-size: 1.6rem; }
+  .plan__precio { font: 600 2.8rem/1.1 var(--serif); margin: 4px 0 8px; }
+  .plan__precio span { font: 400 .9rem var(--sans); color: var(--texto-suave); }
+  .plan .lista-check { margin-bottom: 16px; font-size: .95rem; }
+  .plan .boton { margin-top: auto; width: 100%; }
+  .planes__nota { margin-top: 28px; text-align: center; font-size: .9rem; color: var(--texto-suave); }
+</style>

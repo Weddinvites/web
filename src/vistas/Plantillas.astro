@@ -1,0 +1,85 @@
+---
+// Catálogo de plantillas: cada una con su demo y el botón para pedirla (lleva la plantilla al formulario).
+import Base from '../layouts/Base.astro'
+import Telefono from '../components/Telefono.astro'
+import { PLANTILLAS, demoUrl } from '../datos/plantillas'
+import { comun, ruta, type Idioma } from '../i18n'
+
+const { idioma } = Astro.props as { idioma: Idioma }
+const c = comun[idioma]
+const T = {
+  es: {
+    titulo: 'Plantillas de invitaciones digitales · Weddinvites',
+    descripcion: 'Plantillas de invitaciones digitales para bodas y bautizos, con demos funcionando. Colores, tipografías, fotos y música editables.',
+    ante: 'Plantillas', h1: 'Diseños con reglas propias, listos para tu evento',
+    sub: 'Cada plantilla respeta su propio estilo y se adapta a tus colores, tipografías, fotos y música. Abre su demo: es una invitación real, con todo funcionando.',
+    tipos: { boda: 'Boda', bautizo: 'Bautizo' },
+    plannerTitulo: '¿Eres wedding planner?', plannerTexto: 'Todas las plantillas están incluidas en el plan para agencias. Pruébalas con tu próxima boda.'
+  },
+  en: {
+    titulo: 'Digital invitation templates · Weddinvites',
+    descripcion: 'Digital invitation templates for weddings and baptisms, with working demos. Editable colors, fonts, photos and music.',
+    ante: 'Templates', h1: 'Designs with their own rules, ready for your event',
+    sub: 'Each template keeps its own style and adapts to your colors, fonts, photos and music. Open the demo: it is a real invitation, fully working.',
+    tipos: { boda: 'Wedding', bautizo: 'Baptism' },
+    plannerTitulo: 'Are you a wedding planner?', plannerTexto: 'Every template is included in the agency plan. Try them with your next wedding.'
+  }
+}
+const t = T[idioma]
+---
+<Base idioma={idioma} pagina="plantillas" titulo={t.titulo} descripcion={t.descripcion}>
+  <section class="contenedor cabecera-pagina intro intro--centro">
+    <p class="antetitulo">{t.ante}</p>
+    <h1>{t.h1}</h1>
+    <p>{t.sub}</p>
+  </section>
+
+  <section class="contenedor catalogo">
+    {PLANTILLAS.map((p, i) => (
+      <article class="modelo">
+        <a href={demoUrl(p.clave)} target="_blank" rel="noopener" class="modelo__foto" aria-label={`${c.verDemo}: ${p.nombre}`}>
+          <Telefono clave={p.clave} alt={c.enCelular(p.nombre)} carga={i < 3 ? 'eager' : 'lazy'} />
+        </a>
+        <div class="modelo__texto">
+          <span class="modelo__tipo">{t.tipos[p.tipo]}</span>
+          <h2>{p.nombre}</h2>
+          <p>{p.descripcion[idioma]}</p>
+          <div class="modelo__acciones">
+            <a href={demoUrl(p.clave)} target="_blank" rel="noopener" class="boton boton--secundario">{c.verDemo} ↗</a>
+            <a href={`${ruta('novios', idioma)}?plantilla=${p.clave}#solicitud`} class="boton boton--primario">{c.usar}</a>
+          </div>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor">
+      <div class="planner tarjeta">
+        <div>
+          <h2>{t.plannerTitulo}</h2>
+          <p>{t.plannerTexto}</p>
+        </div>
+        <a href={`${ruta('agencias', idioma)}#prueba`} class="boton boton--primario">{c.ctaPrueba}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .catalogo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 40px; padding-bottom: 32px; }
+  @media (max-width: 1000px) { .catalogo { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 620px) { .catalogo { grid-template-columns: 1fr; } }
+  .modelo { display: flex; flex-direction: column; gap: 24px; }
+  .modelo__foto { display: block; width: min(260px, 80%); margin: 0 auto; transition: transform .3s; }
+  .modelo__foto:hover { transform: translateY(-6px); }
+  .modelo__texto { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .modelo__tipo { font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--vino); background: var(--vino-suave); padding: 4px 10px; border-radius: 999px; }
+  .modelo h2 { font-size: 1.6rem; }
+  .modelo p { color: var(--texto-2); max-width: 320px; }
+  .modelo__acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
+  .modelo__acciones .boton { min-height: 46px; padding: 0 18px; font-size: .92rem; }
+  .planner { padding: clamp(28px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; background: var(--vino-suave); border-color: #eedadd; }
+  .planner h2 { font-size: 1.7rem; }
+  .planner p { margin-top: 8px; color: var(--texto-2); }
+</style>

@@ -1,0 +1,67 @@
+---
+import '@fontsource-variable/inter'
+import '@fontsource-variable/playfair-display'
+import '../styles/global.css'
+import Encabezado from '../components/Encabezado.astro'
+import Pie from '../components/Pie.astro'
+import { ruta, type Idioma, type Pagina } from '../i18n'
+
+interface Props { idioma: Idioma; pagina: Pagina; titulo: string; descripcion: string; imagen?: string; landing?: boolean }
+const { idioma, pagina, titulo, descripcion, imagen = '/og-agencias.jpg', landing = false } = Astro.props
+const url = (p: string) => new URL(p, Astro.site).href
+const noindex = import.meta.env.PUBLIC_NOINDEX === '1'
+// Google Analytics: la misma propiedad del sitio anterior, para no perder el histórico
+const GA_ID = import.meta.env.PUBLIC_GA_ID ?? 'G-X4FTRVT1FV'
+---
+<!doctype html>
+<html lang={idioma === 'es' ? 'es-MX' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={url(ruta(pagina, idioma))} />
+    <link rel="alternate" hreflang="es-MX" href={url(ruta(pagina, 'es'))} />
+    <link rel="alternate" hreflang="en" href={url(ruta(pagina, 'en'))} />
+    <link rel="alternate" hreflang="x-default" href={url(ruta(pagina, 'es'))} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#FAF8F5" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={idioma === 'es' ? 'es_MX' : 'en_US'} />
+    <meta property="og:site_name" content="Weddinvites" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={url(ruta(pagina, idioma))} />
+    <meta property="og:image" content={url(imagen)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {GA_ID && (
+      <script is:inline define:vars={{ GA_ID }}>
+        // Solo mide en el sitio público (dominio raíz; www es el mismo sitio, al que redirige la raíz).
+        // Cualquier otro host (new., *.vercel.app, localhost) es un entorno que no es producción.
+        if (location.hostname === 'weddinvites.com' || location.hostname === 'www.weddinvites.com') {
+          window.dataLayer = window.dataLayer || []
+          window.gtag = function () { dataLayer.push(arguments) }
+          gtag('js', new Date())
+          gtag('config', GA_ID)
+          const s = document.createElement('script')
+          s.async = true
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID
+          document.head.appendChild(s)
+          // Cada solicitud enviada desde un formulario cuenta como lead (con su página de origen)
+          document.addEventListener('wi:formulario-enviado', (e) => {
+            gtag('event', 'generate_lead', { origen: e.detail?.origen, idioma: e.detail?.idioma })
+          })
+        }
+      </script>
+    )}
+  </head>
+  <body>
+    <Encabezado idioma={idioma} pagina={pagina} landing={landing} />
+    <main><slot /></main>
+    <Pie idioma={idioma} />
+    <slot name="final" />
+  </body>
+</html>

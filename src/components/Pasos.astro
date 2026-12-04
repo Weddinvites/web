@@ -1,0 +1,21 @@
+---
+interface Props { pasos: { titulo: string; texto: string }[] }
+const { pasos } = Astro.props
+---
+<ol class="pasos">
+  {pasos.map((p, i) => (
+    <li class="paso">
+      <span class="paso__num">{i + 1}</span>
+      <h3>{p.titulo}</h3>
+      <p>{p.texto}</p>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .pasos { list-style: none; padding: 0; margin: 56px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .paso { text-align: center; }
+  .paso__num { display: inline-grid; place-items: center; width: 48px; height: 48px; margin-bottom: 20px; border-radius: 50%; border: 1px solid var(--borde); background: var(--superficie); font: 500 1.2rem var(--serif); color: var(--vino); }
+  .paso p { margin-top: 10px; color: var(--texto-2); }
+  @media (max-width: 760px) { .pasos { grid-template-columns: 1fr; gap: 32px; } }
+</style>

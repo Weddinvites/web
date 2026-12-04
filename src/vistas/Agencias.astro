@@ -1,0 +1,231 @@
+---
+// Landing de la campaña para wedding planners (trial_url de LeadHunter): un solo objetivo, pedir la prueba.
+import Base from '../layouts/Base.astro'
+import HeroVisual from '../components/HeroVisual.astro'
+import CarruselPlantillas from '../components/CarruselPlantillas.astro'
+import Pasos from '../components/Pasos.astro'
+import Preguntas from '../components/Preguntas.astro'
+import Formulario from '../components/Formulario.astro'
+import { CAL_URL, CORREO, comun, type Idioma } from '../i18n'
+
+const { idioma } = Astro.props as { idioma: Idioma }
+const c = comun[idioma]
+const T = {
+  es: {
+    titulo: 'Weddinvites para wedding planners · Invitaciones con asistente IA',
+    descripcion: 'Invitaciones digitales para agencias de bodas en Cancún y la Riviera Maya: confirmación por persona, mesas, avisos y un asistente con IA que contesta las dudas de los invitados. Pide tu prueba.',
+    ante: 'Para wedding planners de Cancún y la Riviera Maya',
+    h1a: 'Tus invitados preguntan.', h1b: 'La invitación responde.',
+    sub: 'Invitaciones digitales para agencias, con confirmación por persona en tiempo real y un asistente con IA que contesta las dudas de los invitados las 24 horas. Tú te dedicas a la boda, no al WhatsApp.',
+    demo: 'Agendar una demo de 20 min', nota: 'Sin tarjeta · Acceso en menos de un día hábil',
+    problemaAnte: 'El trabajo que nadie ve', problema: 'Organizar la boda es tu trabajo. Contestar el mismo mensaje 150 veces, no.',
+    dolores: [
+      { pregunta: '«¿A qué hora es la ceremonia?»', texto: 'La misma pregunta, por WhatsApp, de 150 invitados distintos.' },
+      { pregunta: '«¿Ya confirmó la tía Lupe?»', texto: 'Una lista en Excel que nunca cuadra con lo que dicen los novios.' },
+      { pregunta: '«¿Dónde me siento?»', texto: 'Un plano de mesas que cambia diez veces y nadie tiene la última versión.' }
+    ],
+    benAnte: 'Lo que cambia con Weddinvites', benTitulo: 'Una invitación que trabaja para tu agencia', benTexto: 'Todo lo que hoy resuelves a mano, dentro de la invitación que ya iban a recibir los invitados.',
+    beneficios: [
+      { titulo: 'Un asistente que contesta por ti', texto: 'Cada invitación trae un asistente con IA que responde horarios, ubicaciones, código de vestimenta, hospedaje y regalos con la información de esa boda, a cualquier hora. Si no sabe algo, lo dice y manda al invitado con los novios.' },
+      { titulo: 'Confirmación por persona, en tiempo real', texto: 'Cada invitado confirma quién de su pase asiste. Tú y los novios ven la lista real al momento, sin perseguir a nadie.' },
+      { titulo: 'Mesas y plano del salón', texto: 'Acomodas las mesas en el panel y cada invitado ve la suya en su invitación el día del evento.' },
+      { titulo: 'Avisos directo al celular', texto: 'La invitación se instala como app. Avisa un cambio de horario, el transporte o un recordatorio con un clic.' },
+      { titulo: 'Diseños que respetan cada boda', texto: 'Plantillas de diseñador con colores y tipografías editables, música, galería y dominio propio como camilayjoaquin.com.' },
+      { titulo: 'Todas tus bodas en un solo panel', texto: 'Tu equipo y los novios entran con su propio acceso y sus permisos. Tú ves todo; ellos, solo lo suyo.' }
+    ],
+    plantAnte: 'Plantillas', plantTitulo: 'Diseños a la altura de tus bodas', plantTexto: 'Cada plantilla tiene sus propias reglas de diseño. Desliza para verlas y abre su demo: son invitaciones reales, con todo funcionando.',
+    pasosAnte: 'Cómo funciona', pasosTitulo: 'De la solicitud a tu primera boda, en tres pasos',
+    pasos: [
+      { titulo: 'Pides tu prueba', texto: 'Llenas el formulario en dos minutos. Sin tarjeta.' },
+      { titulo: 'Te damos acceso', texto: 'En menos de un día hábil recibes tu cuenta y te acompañamos con tu primer evento.' },
+      { titulo: 'Tus novios la comparten', texto: 'Cada invitado recibe su invitación personalizada y el asistente empieza a contestar.' }
+    ],
+    faqAnte: 'Preguntas frecuentes', faqTitulo: 'Lo que nos preguntan los planners', faqTexto: `¿Tienes otra duda? Escríbenos a <a href="mailto:${CORREO}">${CORREO}</a>.`,
+    faq: [
+      { p: '¿Cuánto cuesta?', r: 'Durante la prueba no pagas nada ni dejas tarjeta. Después, el plan para agencias cuesta $2,999 MXN al mes: un precio fijo, sin cobro por invitado.' },
+      { p: '¿Los invitados tienen que descargar algo?', r: 'No. La invitación se abre desde el enlace en cualquier celular. Si quieren recibir avisos pueden instalarla como app desde el navegador, pero es opcional.' },
+      { p: '¿Qué tan bien contesta el asistente?', r: 'Responde solo con la información que cargas en el evento: horarios, lugares, vestimenta, hospedaje, regalos y lo que agregues. Cuando no sabe algo, lo dice y sugiere contactar a los novios; no inventa.' },
+      { p: '¿Puedo personalizar el diseño?', r: 'Sí: eliges la plantilla y ajustas colores, tipografías, textos, fotos y música para cada boda. Si tu agencia tiene un estilo propio, cuéntanos en el formulario.' },
+      { p: '¿Los novios pueden editar su invitación?', r: 'Si tú quieres, sí. Les das acceso a su evento para que carguen invitados o fotos, y tú conservas el control de todo.' },
+      { p: '¿Funciona para eventos que no son bodas?', r: 'Sí, ya hay plantillas para bautizos y vamos sumando más tipos de evento.' }
+    ],
+    pruebaAnte: 'Prueba gratuita', pruebaTitulo: 'Pruébalo con tu próxima boda', pruebaTexto: 'Déjanos tus datos y en menos de un día hábil te damos acceso. Te acompañamos a montar tu primer evento.',
+    lista: ['Sin tarjeta y sin compromiso', 'Todas las plantillas y el asistente con IA', 'Acompañamiento personal en tu primer evento'],
+    calA: '¿Prefieres verlo en vivo?', calB: 'Agenda una demo de 20 minutos'
+  },
+  en: {
+    titulo: 'Weddinvites for wedding planners · Invitations with an AI assistant',
+    descripcion: 'Digital invitations for wedding agencies in Cancún and the Riviera Maya: per-person RSVPs, seating, notifications and an AI assistant that answers guests’ questions. Start your trial.',
+    ante: 'For wedding planners in Cancún and the Riviera Maya',
+    h1a: 'Your guests ask.', h1b: 'The invitation answers.',
+    sub: 'Digital invitations for agencies, with real-time per-person RSVPs and an AI assistant that answers guests’ questions 24/7. You focus on the wedding, not on WhatsApp.',
+    demo: 'Book a 20-min demo', nota: 'No credit card · Access within one business day',
+    problemaAnte: 'The work nobody sees', problema: 'Planning the wedding is your job. Answering the same message 150 times is not.',
+    dolores: [
+      { pregunta: '“What time is the ceremony?”', texto: 'The same question, over WhatsApp, from 150 different guests.' },
+      { pregunta: '“Has Aunt Lupe confirmed yet?”', texto: 'A spreadsheet that never matches what the couple says.' },
+      { pregunta: '“Where am I sitting?”', texto: 'A seating chart that changes ten times and nobody has the latest version.' }
+    ],
+    benAnte: 'What changes with Weddinvites', benTitulo: 'An invitation that works for your agency', benTexto: 'Everything you handle by hand today, inside the invitation your guests were going to get anyway.',
+    beneficios: [
+      { titulo: 'An assistant that answers for you', texto: 'Every invitation includes an AI assistant that answers schedules, locations, dress code, lodging and registry questions with that wedding’s details, at any hour. If it does not know something, it says so and points the guest to the couple.' },
+      { titulo: 'Per-person RSVPs in real time', texto: 'Each guest confirms who on their pass is coming. You and the couple see the real list instantly, without chasing anyone.' },
+      { titulo: 'Tables and floor plan', texto: 'Arrange the tables in the dashboard and every guest sees theirs in the invitation on the big day.' },
+      { titulo: 'Notifications to their phone', texto: 'The invitation installs like an app. Announce a schedule change, transportation or a reminder with one click.' },
+      { titulo: 'Designs that honor every wedding', texto: 'Designer templates with editable colors and fonts, music, gallery and a custom domain like camilayjoaquin.com.' },
+      { titulo: 'All your weddings in one dashboard', texto: 'Your team and the couples sign in with their own access and permissions. You see everything; they see only theirs.' }
+    ],
+    plantAnte: 'Templates', plantTitulo: 'Designs worthy of your weddings', plantTexto: 'Each template follows its own design rules. Swipe through them and open the demo: they are real invitations, fully working.',
+    pasosAnte: 'How it works', pasosTitulo: 'From request to your first wedding in three steps',
+    pasos: [
+      { titulo: 'Request your trial', texto: 'Fill out the form in two minutes. No credit card.' },
+      { titulo: 'We give you access', texto: 'Within one business day you get your account and we help you set up your first event.' },
+      { titulo: 'Your couples share it', texto: 'Every guest gets a personalized invitation and the assistant starts answering.' }
+    ],
+    faqAnte: 'FAQ', faqTitulo: 'What planners ask us', faqTexto: `Another question? Email us at <a href="mailto:${CORREO}">${CORREO}</a>.`,
+    faq: [
+      { p: 'How much does it cost?', r: 'The trial is free and needs no credit card. After that, the agency plan is $2,999 MXN per month: a flat price, with no per-guest fees.' },
+      { p: 'Do guests need to download anything?', r: 'No. The invitation opens from the link on any phone. If they want notifications they can install it as an app from the browser, but it is optional.' },
+      { p: 'How good is the assistant?', r: 'It answers only with the information you load into the event: schedules, venues, dress code, lodging, registry and anything you add. When it does not know something, it says so and suggests contacting the couple; it does not make things up.' },
+      { p: 'Can I customize the design?', r: 'Yes: choose the template and adjust colors, fonts, copy, photos and music for each wedding. If your agency has its own style, tell us in the form.' },
+      { p: 'Can couples edit their invitation?', r: 'If you want them to. Give them access to their event to upload guests or photos, while you keep full control.' },
+      { p: 'Does it work for events other than weddings?', r: 'Yes, there are already templates for baptisms and we keep adding more event types.' }
+    ],
+    pruebaAnte: 'Free trial', pruebaTitulo: 'Try it with your next wedding', pruebaTexto: 'Leave your details and within one business day we will give you access. We will help you set up your first event.',
+    lista: ['No credit card, no commitment', 'Every template and the AI assistant', 'Personal help with your first event'],
+    calA: 'Would you rather see it live?', calB: 'Book a 20-minute demo'
+  }
+}
+const t = T[idioma]
+---
+<Base idioma={idioma} pagina="agencias" titulo={t.titulo} descripcion={t.descripcion} landing>
+  <section class="hero">
+    <div class="contenedor hero__rejilla">
+      <div>
+        <p class="antetitulo">{t.ante}</p>
+        <h1>{t.h1a} <em>{t.h1b}</em></h1>
+        <p class="hero__sub">{t.sub}</p>
+        <div class="acciones">
+          <a href="#prueba" class="boton boton--primario">{c.ctaPrueba}</a>
+          <a href={CAL_URL} class="boton boton--secundario" target="_blank" rel="noopener">{t.demo}</a>
+        </div>
+        <p class="hero__nota">{t.nota}</p>
+      </div>
+      <HeroVisual idioma={idioma} />
+    </div>
+  </section>
+
+  <section class="seccion seccion--crema">
+    <div class="contenedor">
+      <div class="intro">
+        <p class="antetitulo">{t.problemaAnte}</p>
+        <h2>{t.problema}</h2>
+      </div>
+      <div class="dolores">
+        {t.dolores.map(d => (
+          <div class="dolor">
+            <p class="dolor__pregunta">{d.pregunta}</p>
+            <p class="dolor__texto">{d.texto}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="beneficios">
+    <div class="contenedor">
+      <div class="intro intro--centro">
+        <p class="antetitulo">{t.benAnte}</p>
+        <h2>{t.benTitulo}</h2>
+        <p>{t.benTexto}</p>
+      </div>
+      <div class="beneficios">
+        {t.beneficios.map((b, i) => (
+          <article class={`ficha tarjeta ${i === 0 ? 'beneficio--destacado' : ''}`}>
+            <span class="ficha__num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{b.titulo}</h3>
+            <p>{b.texto}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--crema" id="plantillas">
+    <div class="contenedor">
+      <div class="intro intro--centro">
+        <p class="antetitulo">{t.plantAnte}</p>
+        <h2>{t.plantTitulo}</h2>
+        <p>{t.plantTexto}</p>
+      </div>
+    </div>
+    <CarruselPlantillas idioma={idioma} />
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor">
+      <div class="intro intro--centro">
+        <p class="antetitulo">{t.pasosAnte}</p>
+        <h2>{t.pasosTitulo}</h2>
+      </div>
+      <Pasos pasos={t.pasos} />
+    </div>
+  </section>
+
+  <section class="seccion seccion--crema" id="preguntas">
+    <Preguntas antetitulo={t.faqAnte} titulo={t.faqTitulo} texto={t.faqTexto} preguntas={t.faq} />
+  </section>
+
+  <section class="seccion" id="prueba">
+    <div class="contenedor prueba">
+      <div class="intro">
+        <p class="antetitulo">{t.pruebaAnte}</p>
+        <h2>{t.pruebaTitulo}</h2>
+        <p>{t.pruebaTexto}</p>
+        <ul class="lista-check prueba__lista">{t.lista.map(l => <li>{l}</li>)}</ul>
+        <p class="prueba__cal">{t.calA} <a href={CAL_URL} target="_blank" rel="noopener">{t.calB}</a>.</p>
+      </div>
+      <div><Formulario idioma={idioma} variante="agencias" /></div>
+    </div>
+  </section>
+
+  <a slot="final" href="#prueba" class="cta-movil boton boton--primario" id="cta-movil">{c.ctaPrueba}</a>
+</Base>
+
+<style>
+  .dolores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 56px; }
+  .dolor { border-top: 1px solid var(--borde); padding-top: 24px; }
+  .dolor__pregunta { font: italic 500 1.35rem/1.35 var(--serif); color: var(--vino); }
+  .dolor__texto { margin-top: 12px; color: var(--texto-2); }
+  @media (max-width: 760px) { .dolores { grid-template-columns: 1fr; gap: 28px; } }
+
+  .beneficios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
+  .beneficio--destacado { grid-column: span 2; grid-row: span 2; justify-content: center; padding: 48px; background: var(--vino-suave); border-color: #eedadd; }
+  .beneficio--destacado h3 { font-size: 1.7rem; }
+  .beneficio--destacado p { font-size: 1.08rem; max-width: 560px; }
+  @media (max-width: 920px) { .beneficios { grid-template-columns: 1fr 1fr; } .beneficio--destacado { grid-row: auto; padding: 32px; } }
+  @media (max-width: 620px) { .beneficios { grid-template-columns: 1fr; } .beneficio--destacado { grid-column: auto; } .beneficio--destacado h3 { font-size: 1.45rem; } }
+
+  .prueba { display: grid; grid-template-columns: .85fr 1.15fr; gap: 56px; align-items: start; }
+  .prueba__lista { margin-top: 28px; }
+  .prueba__cal { margin-top: 28px; font-size: .95rem; color: var(--texto-2); }
+  .prueba__cal a { color: var(--vino); }
+  @media (max-width: 920px) { .prueba { grid-template-columns: 1fr; gap: 36px; } }
+
+  /* CTA fijo en celular: se oculta con la portada o el formulario a la vista, y al enviar */
+  .cta-movil { display: none; }
+  @media (max-width: 760px) {
+    .cta-movil { display: flex; position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 30; transition: transform .3s, opacity .3s; }
+    .cta-movil.oculto { transform: translateY(140%); opacity: 0; pointer-events: none; }
+  }
+</style>
+
+<script>
+  const cta = document.getElementById('cta-movil')!
+  let heroVisible = true, pruebaVisible = false, enviada = false
+  const actualizar = () => cta.classList.toggle('oculto', heroVisible || pruebaVisible || enviada)
+  new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; actualizar() }).observe(document.querySelector('.hero')!)
+  new IntersectionObserver(([e]) => { pruebaVisible = e.isIntersecting; actualizar() }, { threshold: 0.05 }).observe(document.getElementById('prueba')!)
+  document.addEventListener('wi:formulario-enviado', () => { enviada = true; actualizar() })
+  actualizar()
+</script>

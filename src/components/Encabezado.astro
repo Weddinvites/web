@@ -1,0 +1,82 @@
+---
+// Cabecera: logo, menú del sitio, cambio de idioma y el botón principal. En la landing de la campaña
+// (`landing`) el menú se reduce a las secciones de la página, para no distraer del formulario.
+import { comun, ruta, type Idioma, type Pagina } from '../i18n'
+
+interface Props { idioma: Idioma; pagina: Pagina; landing?: boolean }
+const { idioma, pagina, landing = false } = Astro.props
+const t = comun[idioma]
+const otro: Idioma = idioma === 'es' ? 'en' : 'es'
+const paginas: Pagina[] = ['agencias', 'novios', 'plantillas', 'planes', 'caracteristicas', 'contacto']
+const enlaces = landing
+  ? (idioma === 'es'
+      ? [['#beneficios', 'Beneficios'], ['#plantillas', 'Plantillas'], ['#preguntas', 'Preguntas']]
+      : [['#beneficios', 'Benefits'], ['#plantillas', 'Templates'], ['#preguntas', 'FAQ']])
+  : paginas.map(p => [ruta(p, idioma), t.nav[p], p === pagina] as const)
+const cta = pagina === 'novios' || pagina === 'plantillas'
+  ? { href: `${ruta('novios', idioma)}#solicitud`, texto: t.ctaInvitacion }
+  : { href: landing ? '#prueba' : `${ruta('agencias', idioma)}#prueba`, texto: t.ctaPrueba }
+---
+<header class="encabezado">
+  <div class="contenedor encabezado__fila">
+    <a href={ruta('inicio', idioma)} class="marca"><img src="/logo-weddinvites.webp" width="369" height="261" alt="Weddinvites" /></a>
+    <nav class="encabezado__nav" id="menu-principal" aria-label={t.menu}>
+      {enlaces.map(([href, texto, actual]) => <a href={href} class="encabezado__enlace" aria-current={actual ? 'page' : undefined}>{texto}</a>)}
+      <a href={ruta(pagina, otro)} class="encabezado__enlace encabezado__idioma" hreflang={otro} lang={otro}>{t.otroIdioma}</a>
+    </nav>
+    <div class="encabezado__acciones">
+      <a href={cta.href} class="boton boton--primario encabezado__cta">{cta.texto}</a>
+      <button type="button" class="encabezado__menu" aria-controls="menu-principal" aria-expanded="false" aria-label={t.menu} data-abrir={t.menu} data-cerrar={t.cerrar}>
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .encabezado { position: sticky; top: 0; z-index: 40; background: rgb(250 248 245 / 0.9); backdrop-filter: blur(10px); }
+  .encabezado__fila { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 88px; }
+  .marca { display: block; flex: none; }
+  .marca img { height: 68px; width: auto; }
+  .encabezado__nav { display: flex; align-items: center; gap: 26px; margin-left: auto; }
+  .encabezado__enlace { font-size: .93rem; color: var(--texto-2); text-decoration: none; white-space: nowrap; }
+  .encabezado__enlace:hover, .encabezado__enlace[aria-current="page"] { color: var(--vino); }
+  .encabezado__idioma { padding-left: 22px; border-left: 1px solid var(--borde); }
+  .encabezado__acciones { display: flex; align-items: center; gap: 12px; }
+  .encabezado__cta { min-height: 42px; padding: 0 18px; font-size: .92rem; box-shadow: none; white-space: nowrap; }
+  .encabezado__menu { display: none; width: 44px; height: 44px; border: 1px solid var(--borde); border-radius: 12px; background: var(--superficie); cursor: pointer; position: relative; }
+  .encabezado__menu span { position: absolute; left: 13px; right: 13px; height: 1.5px; background: var(--texto); transition: transform .25s, top .25s; }
+  .encabezado__menu span:first-child { top: 17px; }
+  .encabezado__menu span:last-child { top: 25px; }
+  .encabezado__menu[aria-expanded="true"] span:first-child { top: 21px; transform: rotate(45deg); }
+  .encabezado__menu[aria-expanded="true"] span:last-child { top: 21px; transform: rotate(-45deg); }
+
+  @media (max-width: 1080px) {
+    .encabezado__menu { display: block; }
+    .encabezado__nav {
+      position: fixed; inset: 88px 0 auto 0; flex-direction: column; align-items: stretch; gap: 0;
+      padding: 8px var(--margen) 24px; background: var(--fondo); border-bottom: 1px solid var(--borde); box-shadow: var(--sombra-alta);
+      visibility: hidden; opacity: 0; transform: translateY(-8px); transition: opacity .2s, transform .2s, visibility .2s;
+    }
+    .encabezado__nav.abierto { visibility: visible; opacity: 1; transform: none; }
+    .encabezado__enlace { padding: 14px 0; font-size: 1.05rem; border-bottom: 1px solid var(--borde); }
+    .encabezado__idioma { padding-left: 0; border-left: 0; border-bottom: 0; }
+  }
+  @media (max-width: 480px) {
+    .marca img { height: 56px; }
+    .encabezado__cta { padding: 0 14px; font-size: .86rem; }
+  }
+</style>
+
+<script>
+  const boton = document.querySelector<HTMLButtonElement>('.encabezado__menu')!
+  const nav = document.getElementById('menu-principal')!
+  const poner = (abierto: boolean) => {
+    nav.classList.toggle('abierto', abierto)
+    boton.setAttribute('aria-expanded', String(abierto))
+    boton.setAttribute('aria-label', abierto ? boton.dataset.cerrar! : boton.dataset.abrir!)
+  }
+  boton.addEventListener('click', () => poner(!nav.classList.contains('abierto')))
+  nav.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) poner(false) })
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') poner(false) })
+</script>

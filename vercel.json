@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/wedding-planer", "destination": "/agencias", "permanent": true },
+    { "source": "/en/wedding-planer", "destination": "/en/agencies", "permanent": true },
+    { "source": "/politicas-privacidad", "destination": "/aviso-de-privacidad", "permanent": true },
+    { "source": "/preguntas-frecuentes", "destination": "/agencias", "permanent": true },
+    { "source": "/en/faqs", "destination": "/en/agencies", "permanent": true },
+    { "source": "/en/privacy-politics", "destination": "/en/privacy", "permanent": true }
+  ]
+}
