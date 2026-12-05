@@ -1,0 +1,53 @@
+---
+// Beneficios en formato reportaje: la nota principal (el asistente) con el teléfono a un lado y capitular,
+// y el resto como «breves» de revista en columnas de texto corrido con título en línea (sin tarjetas).
+import HeroVisual from '../HeroVisual.astro'
+import type { Idioma } from '../../i18n'
+
+interface Props {
+  idioma: Idioma; sena: string; titulo: string; entradilla?: string
+  principal: { titulo: string; texto: string }; breves: { titulo: string; texto: string }[]; clave?: string
+}
+const { idioma, sena, titulo, entradilla, principal, breves, clave } = Astro.props
+---
+<section class="bloque reportaje" id="beneficios">
+  <div class="reticula">
+    <header class="reportaje__cabeza">
+      <p class="sena">{sena}</p>
+      <h2>{titulo}</h2>
+      {entradilla && <p class="entradilla">{entradilla}</p>}
+    </header>
+    <div class="reportaje__visual"><HeroVisual idioma={idioma} clave={clave} /></div>
+    <article class="reportaje__nota">
+      <h3>{principal.titulo}</h3>
+      <p class="capitular">{principal.texto}</p>
+    </article>
+    <div class="reportaje__breves">
+      {breves.map(b => <p class="breve"><strong>{b.titulo}.</strong> {b.texto}</p>)}
+    </div>
+    <div class="reportaje__pie"><slot /></div>
+  </div>
+</section>
+
+<style>
+  .reportaje__cabeza { grid-column: 1 / 9; margin-bottom: clamp(48px, 6vw, 80px); }
+  .reportaje__cabeza .entradilla { margin-top: 20px; }
+  /* Los globos del chat salen del teléfono: se recortan aquí para no desplazar la página en celulares angostos */
+  .reportaje__visual { grid-column: 1 / 6; align-self: center; overflow-x: clip; overflow-clip-margin: 0; padding-block: 8px; }
+  .reportaje__nota { grid-column: 7 / -1; align-self: center; }
+  .reportaje__nota h3 { font-size: clamp(1.7rem, 2.8vw, 2.4rem); line-height: 1.12; }
+  .reportaje__nota p { margin-top: 20px; font-size: 1.12rem; line-height: 1.7; color: var(--texto-2); }
+
+  .reportaje__breves {
+    grid-column: 1 / -1; margin-top: clamp(56px, 7vw, 96px); padding-top: 32px; border-top: 1px solid var(--tinta);
+    columns: 3 260px; column-gap: calc(var(--gutter) * 2); column-rule: 1px solid var(--borde);
+  }
+  .breve { margin: 0 0 22px; break-inside: avoid; color: var(--texto-2); line-height: 1.65; max-width: none; }
+  .breve strong { font: 600 1.06rem var(--serif); color: var(--tinta); }
+  .reportaje__pie { grid-column: 1 / -1; margin-top: 12px; }
+
+  @media (max-width: 860px) {
+    .reportaje__cabeza, .reportaje__visual, .reportaje__nota { grid-column: 1 / -1; }
+    .reportaje__nota { margin-top: 40px; }
+  }
+</style>

@@ -1,6 +1,7 @@
 ---
 // Catálogo de plantillas: cada una con su demo y el botón para pedirla (lleva la plantilla al formulario).
 import Base from '../layouts/Base.astro'
+import Cabecera from '../components/editorial/Cabecera.astro'
 import Telefono from '../components/Telefono.astro'
 import { PLANTILLAS, demoUrl } from '../datos/plantillas'
 import { comun, ruta, type Idioma } from '../i18n'
@@ -28,58 +29,63 @@ const T = {
 const t = T[idioma]
 ---
 <Base idioma={idioma} pagina="plantillas" titulo={t.titulo} descripcion={t.descripcion}>
-  <section class="contenedor cabecera-pagina intro intro--centro">
-    <p class="antetitulo">{t.ante}</p>
-    <h1>{t.h1}</h1>
-    <p>{t.sub}</p>
-  </section>
+  <div class="ed">
+    <Cabecera sena={t.ante} titulo={t.h1} entradilla={t.sub} />
 
-  <section class="contenedor catalogo">
-    {PLANTILLAS.map((p, i) => (
-      <article class="modelo">
-        <a href={demoUrl(p.clave)} target="_blank" rel="noopener" class="modelo__foto" aria-label={`${c.verDemo}: ${p.nombre}`}>
-          <Telefono clave={p.clave} alt={c.enCelular(p.nombre)} carga={i < 3 ? 'eager' : 'lazy'} />
-        </a>
-        <div class="modelo__texto">
-          <span class="modelo__tipo">{t.tipos[p.tipo]}</span>
-          <h2>{p.nombre}</h2>
-          <p>{p.descripcion[idioma]}</p>
-          <div class="modelo__acciones">
-            <a href={demoUrl(p.clave)} target="_blank" rel="noopener" class="boton boton--secundario">{c.verDemo} ↗</a>
-            <a href={`${ruta('novios', idioma)}?plantilla=${p.clave}#solicitud`} class="boton boton--primario">{c.usar}</a>
+    <section class="reticula catalogo">
+      {PLANTILLAS.map((p, i) => (
+        <article class={`modelo ${i % 2 ? 'modelo--par' : ''}`}>
+          <a href={demoUrl(p.clave)} target="_blank" rel="noopener" class="modelo__foto" aria-label={`${c.verDemo}: ${p.nombre}`}>
+            <Telefono clave={p.clave} alt={c.enCelular(p.nombre)} carga={i < 2 ? 'eager' : 'lazy'} />
+          </a>
+          <div class="modelo__texto">
+            <p class="sena">{t.tipos[p.tipo]}</p>
+            <h2>{p.nombre}</h2>
+            <p class="modelo__desc">{p.descripcion[idioma]}</p>
+            <div class="modelo__acciones">
+              <a href={`${ruta('novios', idioma)}?plantilla=${p.clave}#solicitud`} class="boton boton--primario">{c.usar}</a>
+              <a href={demoUrl(p.clave)} target="_blank" rel="noopener" class="enlace">{c.verDemo}</a>
+            </div>
           </div>
-        </div>
-      </article>
-    ))}
-  </section>
+        </article>
+      ))}
+    </section>
 
-  <section class="seccion">
-    <div class="contenedor">
-      <div class="planner tarjeta">
-        <div>
-          <h2>{t.plannerTitulo}</h2>
-          <p>{t.plannerTexto}</p>
+    <section class="bloque bloque--papel planner">
+      <div class="reticula">
+        <h2 class="planner__titulo">{t.plannerTitulo}</h2>
+        <div class="planner__texto">
+          <p class="entradilla">{t.plannerTexto}</p>
+          <a href={`${ruta('agencias', idioma)}#prueba`} class="boton boton--primario">{c.ctaPrueba}</a>
         </div>
-        <a href={`${ruta('agencias', idioma)}#prueba`} class="boton boton--primario">{c.ctaPrueba}</a>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </Base>
 
 <style>
-  .catalogo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 40px; padding-bottom: 32px; }
-  @media (max-width: 1000px) { .catalogo { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 620px) { .catalogo { grid-template-columns: 1fr; } }
-  .modelo { display: flex; flex-direction: column; gap: 24px; }
-  .modelo__foto { display: block; width: min(260px, 80%); margin: 0 auto; transition: transform .3s; }
+  /* Catálogo en dos columnas escalonadas, como un índice de revista: teléfono y texto lado a lado */
+  .catalogo { row-gap: clamp(56px, 8vw, 112px); padding-bottom: clamp(72px, 10vw, 128px); }
+  .modelo { grid-column: span 6; display: grid; grid-template-columns: minmax(150px, 2fr) 3fr; gap: clamp(20px, 2.5vw, 36px); align-items: end; }
+  .modelo--par { transform: translateY(clamp(40px, 7vw, 120px)); }
+  .modelo__foto { display: block; transition: transform .3s; }
   .modelo__foto:hover { transform: translateY(-6px); }
-  .modelo__texto { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-  .modelo__tipo { font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--vino); background: var(--vino-suave); padding: 4px 10px; border-radius: 999px; }
-  .modelo h2 { font-size: 1.6rem; }
-  .modelo p { color: var(--texto-2); max-width: 320px; }
-  .modelo__acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
-  .modelo__acciones .boton { min-height: 46px; padding: 0 18px; font-size: .92rem; }
-  .planner { padding: clamp(28px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; background: var(--vino-suave); border-color: #eedadd; }
-  .planner h2 { font-size: 1.7rem; }
-  .planner p { margin-top: 8px; color: var(--texto-2); }
+  .modelo__texto .sena { margin-bottom: 8px; }
+  .modelo h2 { font-size: clamp(1.8rem, 2.8vw, 2.5rem); line-height: 1.05; }
+  .modelo__desc { margin-top: 12px; color: var(--texto-2); }
+  .modelo__acciones { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+  .catalogo + .planner { margin-top: clamp(40px, 7vw, 120px); }
+
+  .planner__titulo { grid-column: 1 / 7; }
+  .planner__texto { grid-column: 8 / -1; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+  .planner__texto .entradilla { margin: 0; }
+
+  @media (max-width: 860px) {
+    .modelo { grid-column: 1 / -1; }
+    .modelo--par { transform: none; }
+    .planner__titulo, .planner__texto { grid-column: 1 / -1; }
+    .planner__texto { margin-top: 20px; }
+  }
+  .modelo__acciones .boton { white-space: nowrap; }
+  @media (max-width: 480px) { .modelo { grid-template-columns: 118px 1fr; } .modelo__acciones .boton { min-height: 44px; padding: 0 16px; font-size: .9rem; } }
 </style>

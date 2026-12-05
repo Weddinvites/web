@@ -1,0 +1,73 @@
+---
+// Portada de revista: foto real a sangre a la derecha y un titular grande cuyas líneas se recortan sobre la
+// foto (fondo de papel solo detrás del texto). Es el único momento con movimiento de la página.
+import type { Foto } from '../../datos/fotos'
+import type { Idioma } from '../../i18n'
+
+interface Props { idioma: Idioma; foto: Foto; lineas: string[]; entradilla: string; sena?: string }
+const { idioma, foto, lineas, entradilla, sena } = Astro.props
+---
+<section class="portada">
+  <div class="reticula portada__rejilla">
+    <figure class="portada__foto">
+      <div class="foto">
+        <img src={foto.src} width={foto.ancho} height={foto.alto} alt={foto.alt[idioma]} loading="eager" fetchpriority="high" decoding="async" />
+      </div>
+      <figcaption>{foto.pie[idioma]}</figcaption>
+    </figure>
+    <div class="portada__texto">
+      {sena && <p class="sena">{sena}</p>}
+      <h1>{lineas.map((l, i) => <span class="portada__linea" style={`--i:${i}`}><span>{l}</span></span>)}</h1>
+      <p class="entradilla portada__entradilla">{entradilla}</p>
+      <div class="portada__acciones"><slot /></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .portada { padding-block: clamp(24px, 4vw, 56px) clamp(64px, 9vw, 120px); overflow: hidden; }
+  .portada__rejilla { align-items: end; }
+
+  .portada__foto { grid-column: 6 / -1; grid-row: 1; margin-right: calc(-1 * max(var(--margen), (100vw - var(--ancho-ed)) / 2)); }
+  .portada__foto .foto { height: min(84vh, 820px); min-height: 520px; }
+  .portada__foto figcaption { padding-right: var(--margen); text-align: right; }
+
+  .portada__texto { grid-column: 1 / 9; grid-row: 1; position: relative; z-index: 1; padding-bottom: clamp(40px, 6vw, 88px); }
+  .portada h1 { margin: 0; font-size: clamp(3rem, 7.4vw, 7rem); line-height: 1.1; font-weight: 500; letter-spacing: -0.025em; text-wrap: initial; }
+  /* Cada línea es un bloque; el fondo de papel solo cubre el texto (88 % de alto, centrado, para que las
+     líneas no se tapen entre sí), así el titular se «recorta» sobre la foto */
+  .portada__linea { display: block; }
+  .portada__linea > span {
+    background: linear-gradient(var(--fondo), var(--fondo)) 0 55% / 100% 88% no-repeat;
+    box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 .18em 0 0;
+  }
+
+  /* Entradilla y acciones quedan en la columna de papel, sin montarse sobre la foto */
+  .portada__entradilla { margin-top: 32px; max-width: min(44ch, 100%); }
+  .portada__acciones { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; max-width: 34rem; }
+  .portada__acciones :global(.nota) { flex-basis: 100%; margin: 4px 0 0; font-size: .88rem; color: var(--texto-suave); }
+
+  /* Movimiento: la foto se asienta y las líneas del titular suben una tras otra */
+  @media (prefers-reduced-motion: no-preference) {
+    .portada__foto img { animation: asentar 1.6s cubic-bezier(.2, .7, .2, 1) both; }
+    .portada__linea { animation: subir .9s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(.15s + var(--i) * .12s); }
+    .portada__entradilla, .portada__acciones { animation: aparecer .8s ease both .7s; }
+  }
+  @keyframes asentar { from { transform: scale(1.06); } to { transform: none; } }
+  @keyframes subir { from { clip-path: inset(0 0 100% 0); transform: translateY(.35em); } to { clip-path: inset(-20% -10% -30% 0); transform: none; } }
+  @keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+
+  @media (max-width: 860px) {
+    .portada { padding-top: 0; }
+    .portada__foto { grid-column: 1 / -1; margin-inline: calc(-1 * var(--margen)); }
+    .portada__foto .foto { height: 62vh; min-height: 380px; }
+    /* En celular el titular se monta sobre el pie de la foto: el pie se omite */
+    .portada__foto figcaption { display: none; }
+    /* El titular muerde la foto; la seña baja debajo del titular para no quedar sobre la imagen */
+    .portada__texto { grid-column: 1 / -1; grid-row: 2; margin-top: -64px; padding-bottom: 0; display: flex; flex-direction: column; }
+    .portada__texto .sena { order: 1; margin: 20px 0 0; }
+    .portada__entradilla { order: 2; margin-top: 16px; }
+    .portada__acciones { order: 3; }
+    .portada h1 { font-size: clamp(2.6rem, 11.5vw, 4.4rem); }
+  }
+</style>

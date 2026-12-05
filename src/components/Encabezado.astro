@@ -14,7 +14,7 @@ const enlaces = landing
       : [['#beneficios', 'Benefits'], ['#plantillas', 'Templates'], ['#preguntas', 'FAQ']])
   : paginas.map(p => [ruta(p, idioma), t.nav[p], p === pagina] as const)
 const cta = pagina === 'novios' || pagina === 'plantillas'
-  ? { href: `${ruta('novios', idioma)}#solicitud`, texto: t.ctaInvitacion }
+  ? { href: pagina === 'novios' ? '#solicitud' : `${ruta('novios', idioma)}#solicitud`, texto: t.ctaInvitacion }
   : { href: landing ? '#prueba' : `${ruta('agencias', idioma)}#prueba`, texto: t.ctaPrueba }
 ---
 <header class="encabezado">
@@ -65,6 +65,17 @@ const cta = pagina === 'novios' || pagina === 'plantillas'
   @media (max-width: 480px) {
     .marca img { height: 56px; }
     .encabezado__cta { padding: 0 14px; font-size: .86rem; }
+    .encabezado__acciones { gap: 8px; }
+  }
+  /* Celulares muy angostos: logo y botón más compactos para que quepa «Quiero mi invitación» */
+  @media (max-width: 360px) {
+    .marca img { height: 46px; }
+    .encabezado__cta { padding: 0 10px; font-size: .8rem; }
+    .encabezado__menu { width: 40px; height: 40px; }
+    .encabezado__menu span { left: 11px; right: 11px; }
+    .encabezado__menu span:first-child { top: 15px; }
+    .encabezado__menu span:last-child { top: 23px; }
+    .encabezado__menu[aria-expanded="true"] span:first-child, .encabezado__menu[aria-expanded="true"] span:last-child { top: 19px; }
   }
 </style>
 

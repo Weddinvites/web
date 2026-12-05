@@ -2,9 +2,11 @@
 // Novios y festejados: la invitación para un solo evento. Mientras no hay pago en línea, el botón abre la
 // solicitud (con la plantilla y el plan que traiga la URL) y Weddinvites da seguimiento.
 import Base from '../layouts/Base.astro'
-import HeroVisual from '../components/HeroVisual.astro'
 import CarruselPlantillas from '../components/CarruselPlantillas.astro'
-import Pasos from '../components/Pasos.astro'
+import Portada from '../components/editorial/Portada.astro'
+import Reportaje from '../components/editorial/Reportaje.astro'
+import Capitulos from '../components/editorial/Capitulos.astro'
+import { FOTOS } from '../datos/fotos'
 import Preguntas from '../components/Preguntas.astro'
 import Formulario from '../components/Formulario.astro'
 import { comun, ruta, CORREO, type Idioma } from '../i18n'
@@ -18,7 +20,7 @@ const T = {
     ante: 'Para novios y festejados',
     h1a: 'Tu invitación digital,', h1b: 'con alguien que conteste por ti.',
     sub: 'Un diseño a tu gusto, la confirmación de cada invitado y un asistente que responde sus dudas mientras tú disfrutas los preparativos.',
-    verPlantillas: 'Ver plantillas', nota: 'Pago único por evento · desde $999 MXN',
+    verPlantillas: 'Ver plantillas', nota: 'Un solo pago por evento, desde $999 MXN.',
     benAnte: 'Lo que recibe cada invitado', benTitulo: 'Una invitación que se siente tuya',
     beneficios: [
       { titulo: 'Diseño a tu gusto', texto: 'Elige la plantilla y la ajustamos con tus colores, fotos, textos y tu canción.' },
@@ -34,7 +36,7 @@ const T = {
       { nombre: 'Solo invitación', precio: '$999', texto: 'Tu invitación completa con confirmación por persona, mesas, música y avisos.', plan: 'invitacion' },
       { nombre: 'Invitación + asistente', precio: '$1,999', texto: 'Todo lo anterior y el asistente con IA que responde a tus invitados.', plan: 'invitacion_agente', destacado: true }
     ],
-    mxn: 'MXN · pago único', elegir: 'Elegir este plan', verPlanes: 'Comparar planes',
+    mxn: 'MXN, pago único', elegir: 'Elegir este plan', verPlanes: 'Comparar planes',
     pasosAnte: 'Cómo funciona', pasosTitulo: 'Tu invitación, en tres pasos',
     pasos: [
       { titulo: 'Elige tu plantilla y tu plan', texto: 'Mándanos tu solicitud con el diseño que te gustó.' },
@@ -57,7 +59,7 @@ const T = {
     ante: 'For couples and hosts',
     h1a: 'Your digital invitation,', h1b: 'with someone to answer for you.',
     sub: 'A design you love, RSVPs from every guest and an assistant that answers their questions while you enjoy the planning.',
-    verPlantillas: 'See templates', nota: 'One-time payment per event · from $999 MXN',
+    verPlantillas: 'See templates', nota: 'One payment per event, from $999 MXN.',
     benAnte: 'What every guest gets', benTitulo: 'An invitation that feels like yours',
     beneficios: [
       { titulo: 'Designed your way', texto: 'Choose the template and we adjust it with your colors, photos, copy and your song.' },
@@ -73,7 +75,7 @@ const T = {
       { nombre: 'Invitation only', precio: '$999', texto: 'Your complete invitation with per-person RSVPs, seating, music and notifications.', plan: 'invitacion' },
       { nombre: 'Invitation + assistant', precio: '$1,999', texto: 'Everything above plus the AI assistant that answers your guests.', plan: 'invitacion_agente', destacado: true }
     ],
-    mxn: 'MXN · one-time', elegir: 'Choose this plan', verPlanes: 'Compare plans',
+    mxn: 'MXN, one-time', elegir: 'Choose this plan', verPlanes: 'Compare plans',
     pasosAnte: 'How it works', pasosTitulo: 'Your invitation in three steps',
     pasos: [
       { titulo: 'Pick your template and plan', texto: 'Send us your request with the design you liked.' },
@@ -94,109 +96,84 @@ const T = {
 const t = T[idioma]
 ---
 <Base idioma={idioma} pagina="novios" titulo={t.titulo} descripcion={t.descripcion}>
-  <section class="hero">
-    <div class="contenedor hero__rejilla">
-      <div>
-        <p class="antetitulo">{t.ante}</p>
-        <h1>{t.h1a} <em>{t.h1b}</em></h1>
-        <p class="hero__sub">{t.sub}</p>
-        <div class="acciones">
-          <a href="#solicitud" class="boton boton--primario">{c.ctaInvitacion}</a>
-          <a href={ruta('plantillas', idioma)} class="boton boton--secundario">{t.verPlantillas}</a>
-        </div>
-        <p class="hero__nota">{t.nota}</p>
-      </div>
-      <HeroVisual idioma={idioma} clave="clasica" />
-    </div>
-  </section>
+  <div class="ed">
+    <Portada idioma={idioma} foto={FOTOS.velo} sena={t.ante} lineas={[t.h1a, t.h1b]} entradilla={t.sub}>
+      <a href="#solicitud" class="boton boton--primario">{c.ctaInvitacion}</a>
+      <a href={ruta('plantillas', idioma)} class="enlace">{t.verPlantillas}</a>
+      <p class="nota">{t.nota}</p>
+    </Portada>
 
-  <section class="seccion seccion--crema">
-    <div class="contenedor">
-      <div class="intro intro--centro">
-        <p class="antetitulo">{t.benAnte}</p>
-        <h2>{t.benTitulo}</h2>
-      </div>
-      <div class="rejilla rejilla--3">
-        {t.beneficios.map((b, i) => (
-          <article class="ficha tarjeta">
-            <span class="ficha__num">{String(i + 1).padStart(2, '0')}</span>
-            <h3>{b.titulo}</h3>
-            <p>{b.texto}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
+    <Reportaje idioma={idioma} sena={t.benAnte} titulo={t.benTitulo} principal={t.beneficios[3]} breves={t.beneficios.filter((_, i) => i !== 3)} clave="clasica" />
 
-  <section class="seccion">
-    <div class="contenedor">
-      <div class="intro intro--centro">
-        <p class="antetitulo">{t.plantAnte}</p>
-        <h2>{t.plantTitulo}</h2>
-        <p>{t.plantTexto}</p>
+    <section class="bloque bloque--papel">
+      <div class="reticula plantillas-cabeza">
+        <div class="plantillas-cabeza__titulo"><p class="sena">{t.plantAnte}</p><h2>{t.plantTitulo}</h2></div>
+        <div class="plantillas-cabeza__texto"><p class="entradilla">{t.plantTexto}</p><a href={ruta('plantillas', idioma)} class="enlace">{t.verPlantillas}</a></div>
       </div>
-    </div>
-    <CarruselPlantillas idioma={idioma} />
-  </section>
+      <CarruselPlantillas idioma={idioma} />
+    </section>
 
-  <section class="seccion seccion--crema">
-    <div class="contenedor">
-      <div class="intro intro--centro">
-        <p class="antetitulo">{t.preciosAnte}</p>
-        <h2>{t.preciosTitulo}</h2>
-      </div>
-      <div class="rejilla rejilla--2 precios">
-        {t.precios.map(p => (
-          <article class={`precio tarjeta ${p.destacado ? 'precio--destacado' : ''}`}>
+    <section class="bloque precios-ed">
+      <div class="reticula">
+        <header class="precios-ed__cabeza"><p class="sena">{t.preciosAnte}</p><h2>{t.preciosTitulo}</h2></header>
+        {t.precios.map((p, i) => (
+          <article class={`precio-ed precio-ed--${i + 1}`}>
             <h3>{p.nombre}</h3>
-            <p class="precio__cifra">{p.precio} <span>{t.mxn}</span></p>
-            <p>{p.texto}</p>
+            <p class="precio-ed__cifra">{p.precio}<span>{t.mxn}</span></p>
+            <p class="precio-ed__texto">{p.texto}</p>
             <a href={`?plan=${p.plan}#solicitud`} class={`boton ${p.destacado ? 'boton--primario' : 'boton--secundario'}`} data-plan={p.plan}>{t.elegir}</a>
           </article>
         ))}
+        <p class="precios-ed__pie"><a href={ruta('planes', idioma)} class="enlace">{t.verPlanes}</a></p>
       </div>
-      <div class="acciones acciones--centro"><a href={ruta('planes', idioma)} class="enlace">{t.verPlanes} →</a></div>
-    </div>
-  </section>
+    </section>
 
-  <section class="seccion">
-    <div class="contenedor">
-      <div class="intro intro--centro">
-        <p class="antetitulo">{t.pasosAnte}</p>
-        <h2>{t.pasosTitulo}</h2>
+    <Capitulos idioma={idioma} sena={t.pasosAnte} titulo={t.pasosTitulo} foto={FOTOS.burbujas} pasos={t.pasos} />
+
+    <section class="bloque bloque--papel">
+      <Preguntas antetitulo={t.faqAnte} titulo={t.faqTitulo} texto={t.faqTexto} preguntas={t.faq} />
+    </section>
+
+    <section class="bloque" id="solicitud">
+      <div class="reticula solicitud">
+        <div class="solicitud__texto">
+          <p class="sena">{t.solAnte}</p>
+          <h2>{t.solTitulo}</h2>
+          <p class="entradilla">{t.solTexto}</p>
+        </div>
+        <div class="solicitud__form"><Formulario idioma={idioma} variante="novios" /></div>
       </div>
-      <Pasos pasos={t.pasos} />
-    </div>
-  </section>
-
-  <section class="seccion seccion--crema">
-    <Preguntas antetitulo={t.faqAnte} titulo={t.faqTitulo} texto={t.faqTexto} preguntas={t.faq} />
-  </section>
-
-  <section class="seccion" id="solicitud">
-    <div class="contenedor solicitud">
-      <div class="intro">
-        <p class="antetitulo">{t.solAnte}</p>
-        <h2>{t.solTitulo}</h2>
-        <p>{t.solTexto}</p>
-      </div>
-      <div><Formulario idioma={idioma} variante="novios" /></div>
-    </div>
-  </section>
+    </section>
+  </div>
 </Base>
 
 <style>
-  .precios { max-width: 820px; margin-left: auto; margin-right: auto; }
-  .precio { padding: 36px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
-  .precio > p:not(.precio__cifra) { color: var(--texto-2); }
-  .precio .boton { margin-top: auto; }
-  .precio__cifra { font: 600 2.6rem/1.1 var(--serif); }
-  .precio__cifra span { font: 400 .9rem var(--sans); color: var(--texto-suave); }
-  .precio--destacado { border-color: var(--vino); box-shadow: var(--sombra-alta); }
-  .enlace { color: var(--vino); font-weight: 500; text-decoration: none; }
-  .enlace:hover { text-decoration: underline; }
-  .solicitud { display: grid; grid-template-columns: .85fr 1.15fr; gap: 56px; align-items: start; }
-  @media (max-width: 920px) { .solicitud { grid-template-columns: 1fr; gap: 36px; } }
+  .plantillas-cabeza { align-items: end; margin-bottom: clamp(32px, 4vw, 48px); }
+  .plantillas-cabeza__titulo { grid-column: 1 / 7; }
+  .plantillas-cabeza__texto { grid-column: 8 / -1; }
+  .plantillas-cabeza__texto .entradilla { margin: 0 0 12px; }
+
+  /* Precios como una carta: dos columnas separadas por un filete, la cifra manda */
+  .precios-ed__cabeza { grid-column: 1 / 8; margin-bottom: clamp(40px, 5vw, 64px); }
+  .precio-ed { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding-top: 28px; border-top: 1px solid var(--tinta); }
+  .precio-ed--1 { grid-column: 1 / 6; }
+  .precio-ed--2 { grid-column: 7 / 12; border-top: 3px solid var(--vino); }
+  .precio-ed__cifra { font: 400 clamp(3.6rem, 7vw, 5.6rem)/.95 var(--serif); letter-spacing: -0.03em; color: var(--tinta); }
+  .precio-ed__cifra span { display: block; margin-top: 10px; font: 400 .95rem var(--sans); letter-spacing: 0; color: var(--texto-suave); }
+  .precio-ed__texto { color: var(--texto-2); }
+  .precio-ed .boton { margin-top: 8px; }
+  .precios-ed__pie { grid-column: 1 / -1; margin-top: 40px; }
+
+  .solicitud { align-items: start; row-gap: 40px; }
+  .solicitud__texto { grid-column: 1 / 6; }
+  .solicitud__texto .entradilla { margin-top: 20px; }
+  .solicitud__form { grid-column: 7 / -1; }
+
+  @media (max-width: 860px) {
+    .plantillas-cabeza__titulo, .plantillas-cabeza__texto, .precios-ed__cabeza, .precio-ed--1, .precio-ed--2, .solicitud__texto, .solicitud__form { grid-column: 1 / -1; }
+    .plantillas-cabeza__texto { margin-top: 16px; }
+    .precio-ed--2 { margin-top: 48px; }
+  }
 </style>
 
 <script>
@@ -209,6 +186,9 @@ const t = T[idioma]
     e.preventDefault()
     sel.value = a.dataset.plan!
     destino.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
-    history.replaceState(null, '', '#solicitud')
+    const url = new URL(location.href)
+    url.searchParams.set('plan', a.dataset.plan!)
+    url.hash = 'solicitud'
+    history.replaceState(null, '', url)
   }))
 </script>

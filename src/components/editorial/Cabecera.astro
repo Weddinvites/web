@@ -1,0 +1,24 @@
+---
+// Cabecera de página interior: titular grande alineado a la izquierda, entradilla y un filete que la cierra.
+interface Props { sena: string; titulo: string; entradilla?: string }
+const { sena, titulo, entradilla } = Astro.props
+---
+<header class="cabecera-ed">
+  <div class="reticula">
+    <p class="sena cabecera-ed__sena">{sena}</p>
+    <h1 class="cabecera-ed__titulo">{titulo}</h1>
+    {entradilla && <p class="entradilla cabecera-ed__entradilla">{entradilla}</p>}
+    <div class="cabecera-ed__extra"><slot /></div>
+  </div>
+</header>
+
+<style>
+  .cabecera-ed { padding-block: clamp(48px, 8vw, 112px) clamp(40px, 6vw, 72px); }
+  .cabecera-ed__sena { grid-column: 1 / -1; }
+  .cabecera-ed__titulo { grid-column: 1 / 10; margin: 0; font-size: clamp(2.8rem, 6.4vw, 5.8rem); line-height: 1.02; font-weight: 500; letter-spacing: -0.025em; }
+  .cabecera-ed__entradilla { grid-column: 1 / 8; margin-top: 28px; }
+  .cabecera-ed__extra { grid-column: 1 / -1; }
+  .cabecera-ed__extra:empty { display: none; }
+  .cabecera-ed .reticula::after { content: ''; grid-column: 1 / -1; margin-top: clamp(40px, 6vw, 64px); border-top: 1px solid var(--tinta); }
+  @media (max-width: 860px) { .cabecera-ed__titulo, .cabecera-ed__entradilla { grid-column: 1 / -1; } }
+</style>

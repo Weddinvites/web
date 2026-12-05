@@ -14,7 +14,7 @@ const T = {
   es: {
     nombre: 'Tu nombre', agencia: 'Agencia', correo: 'Correo', whatsapp: 'WhatsApp', ciudad: 'Ciudad', opcional: '(opcional)',
     bodas: 'Bodas al año', rango: 'Elige un rango', rangos: [['1-5', '1 a 5'], ['6-15', '6 a 15'], ['16-30', '16 a 30'], ['30+', 'Más de 30']],
-    plan: 'Plan', planes: [['', 'Aún no lo sé'], ['invitacion', 'Solo invitación · $999'], ['invitacion_agente', 'Invitación + asistente · $1,999']],
+    plan: 'Plan', planes: [['', 'Aún no lo sé'], ['invitacion', 'Solo invitación ($999)'], ['invitacion_agente', 'Invitación + asistente ($1,999)']],
     plantilla: 'Plantilla', sinPlantilla: 'Aún no la elijo',
     mensaje: { agencias: '¿Algo que debamos saber?', novios: 'Cuéntanos de tu evento', contacto: '¿En qué te ayudamos?' },
     ejemplo: { agencias: 'Por ejemplo: cuántas bodas tienes el próximo año o qué te gustaría resolver.', novios: 'Fecha, ciudad y número aproximado de invitados.', contacto: 'Escribe tu duda o lo que necesitas.' },
@@ -23,7 +23,7 @@ const T = {
     nota: { agencias: 'Sin tarjeta. Te damos acceso en menos de un día hábil.', novios: 'Te escribimos en menos de un día hábil para empezar.', contacto: `También puedes escribirnos a ${CORREO}.` },
     enviando: 'Enviando…',
     errNombre: 'Escribe tu nombre.', errCorreo: 'Revisa tu correo.', errWhats: 'Revisa tu WhatsApp (10 dígitos).', errMensaje: 'Escribe tu mensaje.', errAcepta: 'Acepta el aviso de privacidad para continuar.',
-    errEnvio: 'No pudimos enviar tu solicitud. Inténtalo de nuevo.', errRed: `No pudimos conectarnos. Revisa tu internet o escríbenos a ${CORREO}.`,
+    errEnvio: 'No pudimos enviar tu solicitud. Inténtalo de nuevo.', errLimite: `Recibimos varias solicitudes desde tu conexión. Intenta de nuevo en una hora o escríbenos a ${CORREO}.`, errRed: `No pudimos conectarnos. Revisa tu internet o escríbenos a ${CORREO}.`,
     recibido: { agencias: 'Solicitud recibida', novios: 'Solicitud recibida', contacto: 'Mensaje recibido' },
     gracias: 'Gracias,', pronto: 'Te escribimos muy pronto.',
     detalle: { agencias: 'En menos de un día hábil te mandamos tu acceso a', novios: 'En menos de un día hábil te escribimos a', contacto: 'Te respondemos en menos de un día hábil a' },
@@ -33,7 +33,7 @@ const T = {
   en: {
     nombre: 'Your name', agencia: 'Company', correo: 'Email', whatsapp: 'WhatsApp', ciudad: 'City', opcional: '(optional)',
     bodas: 'Weddings per year', rango: 'Choose a range', rangos: [['1-5', '1 to 5'], ['6-15', '6 to 15'], ['16-30', '16 to 30'], ['30+', 'More than 30']],
-    plan: 'Plan', planes: [['', 'Not sure yet'], ['invitacion', 'Invitation only · $999 MXN'], ['invitacion_agente', 'Invitation + assistant · $1,999 MXN']],
+    plan: 'Plan', planes: [['', 'Not sure yet'], ['invitacion', 'Invitation only ($999 MXN)'], ['invitacion_agente', 'Invitation + assistant ($1,999 MXN)']],
     plantilla: 'Template', sinPlantilla: 'Not chosen yet',
     mensaje: { agencias: 'Anything we should know?', novios: 'Tell us about your event', contacto: 'How can we help?' },
     ejemplo: { agencias: 'For example: how many weddings you have next year or what you would like to solve.', novios: 'Date, city and approximate number of guests.', contacto: 'Write your question or what you need.' },
@@ -42,7 +42,7 @@ const T = {
     nota: { agencias: 'No credit card. Access within one business day.', novios: 'We will reach out within one business day to get started.', contacto: `You can also email us at ${CORREO}.` },
     enviando: 'Sending…',
     errNombre: 'Please enter your name.', errCorreo: 'Please check your email.', errWhats: 'Please check your WhatsApp number (10 digits).', errMensaje: 'Please write your message.', errAcepta: 'Please accept the privacy notice to continue.',
-    errEnvio: 'We could not send your request. Please try again.', errRed: `We could not connect. Check your internet or email us at ${CORREO}.`,
+    errEnvio: 'We could not send your request. Please try again.', errLimite: `We received several requests from your connection. Please try again in an hour or email us at ${CORREO}.`, errRed: `We could not connect. Check your internet or email us at ${CORREO}.`,
     recibido: { agencias: 'Request received', novios: 'Request received', contacto: 'Message received' },
     gracias: 'Thank you,', pronto: 'We will be in touch soon.',
     detalle: { agencias: 'Within one business day we will send your access to', novios: 'Within one business day we will write to', contacto: 'We will reply within one business day to' },
@@ -54,7 +54,7 @@ const t = T[idioma]
 const campo = (k: string) => `f-${variante}-${k}`
 ---
 <form class="formulario tarjeta" method="post" data-formulario data-api={api} data-origen={variante} data-idioma={idioma}
-  data-errores={JSON.stringify({ nombre: t.errNombre, correo: t.errCorreo, whatsapp: t.errWhats, mensaje: t.errMensaje, acepta: t.errAcepta, envio: t.errEnvio, red: t.errRed, enviando: t.enviando })} novalidate>
+  data-errores={JSON.stringify({ nombre: t.errNombre, correo: t.errCorreo, whatsapp: t.errWhats, mensaje: t.errMensaje, acepta: t.errAcepta, envio: t.errEnvio, limite: t.errLimite, red: t.errRed, enviando: t.enviando })} novalidate>
   <div class="formulario__campos">
     <div class="campo">
       <label for={campo('nombre')}>{t.nombre}</label>
@@ -232,6 +232,7 @@ const campo = (k: string) => `f-${variante}-${k}`
         })
         const datos = await res.json().catch(() => ({}))
         if (!res.ok) {
+          if (res.status === 429) return mostrarError(msj.limite)
           // Los mensajes de la API vienen en español: en inglés se usan los propios
           const campo = datos.errores?.[0]?.campo
           const propio = campo && msj[campo]

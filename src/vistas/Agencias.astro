@@ -1,9 +1,11 @@
 ---
-// Landing de la campaña para wedding planners (trial_url de LeadHunter): un solo objetivo, pedir la prueba.
+// Landing para wedding planners (versión B, editorial): un solo objetivo, pedir la prueba.
 import Base from '../layouts/Base.astro'
-import HeroVisual from '../components/HeroVisual.astro'
 import CarruselPlantillas from '../components/CarruselPlantillas.astro'
-import Pasos from '../components/Pasos.astro'
+import Portada from '../components/editorial/Portada.astro'
+import Reportaje from '../components/editorial/Reportaje.astro'
+import Capitulos from '../components/editorial/Capitulos.astro'
+import { FOTOS } from '../datos/fotos'
 import Preguntas from '../components/Preguntas.astro'
 import Formulario from '../components/Formulario.astro'
 import { CAL_URL, CORREO, comun, type Idioma } from '../i18n'
@@ -17,7 +19,7 @@ const T = {
     ante: 'Para wedding planners de Cancún y la Riviera Maya',
     h1a: 'Tus invitados preguntan.', h1b: 'La invitación responde.',
     sub: 'Invitaciones digitales para agencias, con confirmación por persona en tiempo real y un asistente con IA que contesta las dudas de los invitados las 24 horas. Tú te dedicas a la boda, no al WhatsApp.',
-    demo: 'Agendar una demo de 20 min', nota: 'Sin tarjeta · Acceso en menos de un día hábil',
+    demo: 'Agendar una demo de 20 min', nota: 'Sin tarjeta. Tienes acceso en menos de un día hábil.',
     problemaAnte: 'El trabajo que nadie ve', problema: 'Organizar la boda es tu trabajo. Contestar el mismo mensaje 150 veces, no.',
     dolores: [
       { pregunta: '«¿A qué hora es la ceremonia?»', texto: 'La misma pregunta, por WhatsApp, de 150 invitados distintos.' },
@@ -59,7 +61,7 @@ const T = {
     ante: 'For wedding planners in Cancún and the Riviera Maya',
     h1a: 'Your guests ask.', h1b: 'The invitation answers.',
     sub: 'Digital invitations for agencies, with real-time per-person RSVPs and an AI assistant that answers guests’ questions 24/7. You focus on the wedding, not on WhatsApp.',
-    demo: 'Book a 20-min demo', nota: 'No credit card · Access within one business day',
+    demo: 'Book a 20-min demo', nota: 'No credit card. You get access within one business day.',
     problemaAnte: 'The work nobody sees', problema: 'Planning the wedding is your job. Answering the same message 150 times is not.',
     dolores: [
       { pregunta: '“What time is the ceremony?”', texto: 'The same question, over WhatsApp, from 150 different guests.' },
@@ -99,118 +101,92 @@ const T = {
 const t = T[idioma]
 ---
 <Base idioma={idioma} pagina="agencias" titulo={t.titulo} descripcion={t.descripcion} landing>
-  <section class="hero">
-    <div class="contenedor hero__rejilla">
-      <div>
-        <p class="antetitulo">{t.ante}</p>
-        <h1>{t.h1a} <em>{t.h1b}</em></h1>
-        <p class="hero__sub">{t.sub}</p>
-        <div class="acciones">
-          <a href="#prueba" class="boton boton--primario">{c.ctaPrueba}</a>
-          <a href={CAL_URL} class="boton boton--secundario" target="_blank" rel="noopener">{t.demo}</a>
+  <div class="ed">
+    <Portada idioma={idioma} foto={FOTOS.mesa} sena={t.ante} lineas={[t.h1a, t.h1b]} entradilla={t.sub}>
+      <a href="#prueba" class="boton boton--primario">{c.ctaPrueba}</a>
+      <a href={CAL_URL} class="enlace" target="_blank" rel="noopener">{t.demo}</a>
+      <p class="nota">{t.nota}</p>
+    </Portada>
+
+    <section class="bloque bloque--papel preguntas-invitados">
+      <div class="reticula">
+        <p class="sena preguntas-invitados__sena">{t.problemaAnte}</p>
+        <ol class="preguntas-invitados__lista">
+          {t.dolores.map((d, i) => (
+            <li class={`pregunta pregunta--${i + 1}`}>
+              <q>{d.pregunta.replace(/^[«“]|[»”]$/g, '')}</q>
+              <span>{d.texto}</span>
+            </li>
+          ))}
+        </ol>
+        <h2 class="preguntas-invitados__remate">{t.problema}</h2>
+      </div>
+    </section>
+
+    <Reportaje idioma={idioma} sena={t.benAnte} titulo={t.benTitulo} entradilla={t.benTexto} principal={t.beneficios[0]} breves={t.beneficios.slice(1)} />
+
+    <section class="bloque bloque--papel" id="plantillas">
+      <div class="reticula plantillas-cabeza">
+        <div class="plantillas-cabeza__titulo"><p class="sena">{t.plantAnte}</p><h2>{t.plantTitulo}</h2></div>
+        <p class="entradilla plantillas-cabeza__texto">{t.plantTexto}</p>
+      </div>
+      <CarruselPlantillas idioma={idioma} />
+    </section>
+
+    <Capitulos idioma={idioma} sena={t.pasosAnte} titulo={t.pasosTitulo} foto={FOTOS.altar} pasos={t.pasos} />
+
+    <section class="bloque bloque--papel" id="preguntas">
+      <Preguntas antetitulo={t.faqAnte} titulo={t.faqTitulo} texto={t.faqTexto} preguntas={t.faq} />
+    </section>
+
+    <section class="bloque" id="prueba">
+      <div class="reticula prueba">
+        <div class="prueba__texto">
+          <p class="sena">{t.pruebaAnte}</p>
+          <h2>{t.pruebaTitulo}</h2>
+          <p class="entradilla">{t.pruebaTexto}</p>
+          <ul class="renglones prueba__lista">{t.lista.map(l => <li>{l}</li>)}</ul>
+          <p class="prueba__cal">{t.calA} <a href={CAL_URL} class="enlace" target="_blank" rel="noopener">{t.calB}</a>.</p>
         </div>
-        <p class="hero__nota">{t.nota}</p>
+        <div class="prueba__form"><Formulario idioma={idioma} variante="agencias" /></div>
       </div>
-      <HeroVisual idioma={idioma} />
-    </div>
-  </section>
-
-  <section class="seccion seccion--crema">
-    <div class="contenedor">
-      <div class="intro">
-        <p class="antetitulo">{t.problemaAnte}</p>
-        <h2>{t.problema}</h2>
-      </div>
-      <div class="dolores">
-        {t.dolores.map(d => (
-          <div class="dolor">
-            <p class="dolor__pregunta">{d.pregunta}</p>
-            <p class="dolor__texto">{d.texto}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="seccion" id="beneficios">
-    <div class="contenedor">
-      <div class="intro intro--centro">
-        <p class="antetitulo">{t.benAnte}</p>
-        <h2>{t.benTitulo}</h2>
-        <p>{t.benTexto}</p>
-      </div>
-      <div class="beneficios">
-        {t.beneficios.map((b, i) => (
-          <article class={`ficha tarjeta ${i === 0 ? 'beneficio--destacado' : ''}`}>
-            <span class="ficha__num">{String(i + 1).padStart(2, '0')}</span>
-            <h3>{b.titulo}</h3>
-            <p>{b.texto}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="seccion seccion--crema" id="plantillas">
-    <div class="contenedor">
-      <div class="intro intro--centro">
-        <p class="antetitulo">{t.plantAnte}</p>
-        <h2>{t.plantTitulo}</h2>
-        <p>{t.plantTexto}</p>
-      </div>
-    </div>
-    <CarruselPlantillas idioma={idioma} />
-  </section>
-
-  <section class="seccion">
-    <div class="contenedor">
-      <div class="intro intro--centro">
-        <p class="antetitulo">{t.pasosAnte}</p>
-        <h2>{t.pasosTitulo}</h2>
-      </div>
-      <Pasos pasos={t.pasos} />
-    </div>
-  </section>
-
-  <section class="seccion seccion--crema" id="preguntas">
-    <Preguntas antetitulo={t.faqAnte} titulo={t.faqTitulo} texto={t.faqTexto} preguntas={t.faq} />
-  </section>
-
-  <section class="seccion" id="prueba">
-    <div class="contenedor prueba">
-      <div class="intro">
-        <p class="antetitulo">{t.pruebaAnte}</p>
-        <h2>{t.pruebaTitulo}</h2>
-        <p>{t.pruebaTexto}</p>
-        <ul class="lista-check prueba__lista">{t.lista.map(l => <li>{l}</li>)}</ul>
-        <p class="prueba__cal">{t.calA} <a href={CAL_URL} target="_blank" rel="noopener">{t.calB}</a>.</p>
-      </div>
-      <div><Formulario idioma={idioma} variante="agencias" /></div>
-    </div>
-  </section>
+    </section>
+  </div>
 
   <a slot="final" href="#prueba" class="cta-movil boton boton--primario" id="cta-movil">{c.ctaPrueba}</a>
 </Base>
 
 <style>
-  .dolores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 56px; }
-  .dolor { border-top: 1px solid var(--borde); padding-top: 24px; }
-  .dolor__pregunta { font: italic 500 1.35rem/1.35 var(--serif); color: var(--vino); }
-  .dolor__texto { margin-top: 12px; color: var(--texto-2); }
-  @media (max-width: 760px) { .dolores { grid-template-columns: 1fr; gap: 28px; } }
+  /* Las preguntas de los invitados, en tipografía grande y escalonada: el problema contado con sus palabras */
+  .preguntas-invitados__sena { grid-column: 1 / -1; }
+  .preguntas-invitados__lista { grid-column: 1 / -1; list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: subgrid; row-gap: clamp(28px, 4vw, 48px); }
+  .pregunta { display: grid; gap: 10px; }
+  .pregunta q { quotes: '«' '»' '“' '”'; font: italic 400 clamp(2rem, 4.6vw, 4rem)/1.04 var(--serif); color: var(--tinta); letter-spacing: -0.015em; }
+  .pregunta span { max-width: 38ch; color: var(--texto-2); }
+  .pregunta--1 { grid-column: 1 / 9; }
+  .pregunta--2 { grid-column: 4 / 12; }
+  .pregunta--3 { grid-column: 2 / 10; }
+  .preguntas-invitados__remate { grid-column: 7 / -1; margin-top: clamp(48px, 7vw, 96px); padding-top: 24px; border-top: 1px solid var(--tinta); font-size: clamp(1.5rem, 2.6vw, 2.2rem); line-height: 1.2; }
+  :global(html[lang="en"]) .pregunta q { quotes: '“' '”' '‘' '’'; }
 
-  .beneficios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
-  .beneficio--destacado { grid-column: span 2; grid-row: span 2; justify-content: center; padding: 48px; background: var(--vino-suave); border-color: #eedadd; }
-  .beneficio--destacado h3 { font-size: 1.7rem; }
-  .beneficio--destacado p { font-size: 1.08rem; max-width: 560px; }
-  @media (max-width: 920px) { .beneficios { grid-template-columns: 1fr 1fr; } .beneficio--destacado { grid-row: auto; padding: 32px; } }
-  @media (max-width: 620px) { .beneficios { grid-template-columns: 1fr; } .beneficio--destacado { grid-column: auto; } .beneficio--destacado h3 { font-size: 1.45rem; } }
+  .plantillas-cabeza { align-items: end; margin-bottom: clamp(32px, 4vw, 48px); }
+  .plantillas-cabeza__titulo { grid-column: 1 / 7; }
+  .plantillas-cabeza__texto { grid-column: 8 / -1; margin: 0; }
 
-  .prueba { display: grid; grid-template-columns: .85fr 1.15fr; gap: 56px; align-items: start; }
+  .prueba { align-items: start; row-gap: 40px; }
+  .prueba__texto { grid-column: 1 / 6; }
+  .prueba__texto .entradilla { margin-top: 20px; }
   .prueba__lista { margin-top: 28px; }
-  .prueba__cal { margin-top: 28px; font-size: .95rem; color: var(--texto-2); }
-  .prueba__cal a { color: var(--vino); }
-  @media (max-width: 920px) { .prueba { grid-template-columns: 1fr; gap: 36px; } }
+  .prueba__cal { margin-top: 24px; color: var(--texto-2); }
+  .prueba__form { grid-column: 7 / -1; }
+
+  @media (max-width: 860px) {
+    .pregunta--1, .pregunta--2, .pregunta--3, .preguntas-invitados__remate { grid-column: 1 / -1; }
+    .pregunta--2 { padding-left: 12%; }
+    .plantillas-cabeza__titulo, .plantillas-cabeza__texto { grid-column: 1 / -1; }
+    .plantillas-cabeza__texto { margin-top: 16px; }
+    .prueba__texto, .prueba__form { grid-column: 1 / -1; }
+  }
 
   /* CTA fijo en celular: se oculta con la portada o el formulario a la vista, y al enviar */
   .cta-movil { display: none; }
@@ -222,9 +198,9 @@ const t = T[idioma]
 
 <script>
   const cta = document.getElementById('cta-movil')!
-  let heroVisible = true, pruebaVisible = false, enviada = false
-  const actualizar = () => cta.classList.toggle('oculto', heroVisible || pruebaVisible || enviada)
-  new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; actualizar() }).observe(document.querySelector('.hero')!)
+  let portadaVisible = true, pruebaVisible = false, enviada = false
+  const actualizar = () => cta.classList.toggle('oculto', portadaVisible || pruebaVisible || enviada)
+  new IntersectionObserver(([e]) => { portadaVisible = e.isIntersecting; actualizar() }).observe(document.querySelector('.portada')!)
   new IntersectionObserver(([e]) => { pruebaVisible = e.isIntersecting; actualizar() }, { threshold: 0.05 }).observe(document.getElementById('prueba')!)
   document.addEventListener('wi:formulario-enviado', () => { enviada = true; actualizar() })
   actualizar()

@@ -1,6 +1,8 @@
 ---
 // Características: todo lo que hace la plataforma, por grupos.
 import Base from '../layouts/Base.astro'
+import Cabecera from '../components/editorial/Cabecera.astro'
+import { FOTOS } from '../datos/fotos'
 import { comun, ruta, type Idioma } from '../i18n'
 
 const { idioma } = Astro.props as { idioma: Idioma }
@@ -38,39 +40,64 @@ const T = {
 const t = T[idioma]
 ---
 <Base idioma={idioma} pagina="caracteristicas" titulo={t.titulo} descripcion={t.descripcion}>
-  <section class="contenedor cabecera-pagina intro intro--centro">
-    <p class="antetitulo">{t.ante}</p>
-    <h1>{t.h1}</h1>
-    <p>{t.sub}</p>
-  </section>
+  <div class="ed">
+    <Cabecera sena={t.ante} titulo={t.h1} entradilla={t.sub} />
 
-  <section class="contenedor">
-    <div class="rejilla rejilla--3 grupos">
+    <section class="reticula grupos">
       {t.grupos.map((g, i) => (
-        <article class="ficha tarjeta">
-          <span class="ficha__num">{String(i + 1).padStart(2, '0')}</span>
-          <h2>{g.titulo}</h2>
-          <p>{g.texto}</p>
-          <ul class="lista-check">{g.puntos.map(p => <li>{p}</li>)}</ul>
-        </article>
+        <>
+          <article class="grupo">
+            <div class="grupo__cabeza">
+              <h2>{g.titulo}</h2>
+              <p>{g.texto}</p>
+            </div>
+            <ul class="grupo__puntos">{g.puntos.map(p => <li>{p}</li>)}</ul>
+          </article>
+          {i === 2 && (
+            <figure class="grupos__foto">
+              <div class="foto"><img src={FOTOS.anillos.src} width={FOTOS.anillos.ancho} height={FOTOS.anillos.alto} alt={FOTOS.anillos.alt[idioma]} loading="lazy" decoding="async" /></div>
+              <figcaption>{FOTOS.anillos.pie[idioma]}</figcaption>
+            </figure>
+          )}
+        </>
       ))}
-    </div>
-  </section>
+    </section>
 
-  <section class="seccion">
-    <div class="contenedor cierre">
-      <h2>{t.cierreTitulo}</h2>
-      <p>{t.cierreTexto}</p>
-      <div class="acciones acciones--centro">
-        <a href={ruta('plantillas', idioma)} class="boton boton--secundario">{t.verPlantillas}</a>
-        <a href={`${ruta('novios', idioma)}#solicitud`} class="boton boton--primario">{c.ctaInvitacion}</a>
+    <section class="bloque bloque--papel">
+      <div class="reticula cierre-car">
+        <h2 class="cierre-car__titulo">{t.cierreTitulo}</h2>
+        <div class="cierre-car__texto">
+          <p class="entradilla">{t.cierreTexto}</p>
+          <div class="cierre-car__acciones">
+            <a href={`${ruta('novios', idioma)}#solicitud`} class="boton boton--primario">{c.ctaInvitacion}</a>
+            <a href={ruta('plantillas', idioma)} class="enlace">{t.verPlantillas}</a>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </Base>
 
 <style>
-  .grupos { margin-top: 0; }
-  .grupos h2 { font-size: 1.45rem; }
-  .grupos .lista-check { margin-top: 8px; font-size: .95rem; }
+  .grupos { padding-bottom: clamp(72px, 10vw, 128px); }
+  .grupo { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; padding-block: clamp(32px, 4vw, 48px); border-bottom: 1px solid var(--borde); }
+  .grupo__cabeza { grid-column: 1 / 6; }
+  .grupo__cabeza h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.08; }
+  .grupo__cabeza p { margin-top: 12px; color: var(--texto-2); }
+  .grupo__puntos { grid-column: 7 / -1; list-style: none; padding: 0; margin: 0; columns: 2 200px; column-gap: var(--gutter); }
+  .grupo__puntos li { break-inside: avoid; padding: 10px 0; border-top: 1px solid var(--borde); color: var(--texto); }
+  .grupos__foto { grid-column: 1 / -1; padding-block: clamp(32px, 4vw, 48px); border-bottom: 1px solid var(--borde); }
+  .grupos__foto .foto { aspect-ratio: 21 / 7; }
+
+  .cierre-car__titulo { grid-column: 1 / 7; }
+  .cierre-car__texto { grid-column: 8 / -1; }
+  .cierre-car__texto .entradilla { margin: 0; }
+  .cierre-car__acciones { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+
+  @media (max-width: 860px) {
+    .grupo__cabeza, .grupo__puntos, .cierre-car__titulo, .cierre-car__texto { grid-column: 1 / -1; }
+    .grupo__puntos { margin-top: 20px; }
+    .grupos__foto .foto { aspect-ratio: 4 / 3; }
+    .cierre-car__texto { margin-top: 20px; }
+  }
 </style>

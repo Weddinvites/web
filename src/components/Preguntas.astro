@@ -1,17 +1,17 @@
 ---
-// Preguntas frecuentes con <details> (funcionan sin JavaScript).
+// Preguntas frecuentes con <details> (funcionan sin JavaScript), en la retícula editorial.
 interface Props { titulo: string; antetitulo: string; texto?: string; preguntas: { p: string; r: string }[] }
 const { titulo, antetitulo, texto, preguntas } = Astro.props
 ---
-<div class="contenedor preguntas">
-  <div class="intro">
-    <p class="antetitulo">{antetitulo}</p>
+<div class="reticula preguntas">
+  <div class="preguntas__intro">
+    <p class="sena">{antetitulo}</p>
     <h2>{titulo}</h2>
-    {texto && <p set:html={texto} />}
+    {texto && <p class="preguntas__texto" set:html={texto} />}
   </div>
-  <div>
+  <div class="preguntas__lista">
     {preguntas.map(q => (
-      <details class="pregunta">
+      <details class="pregunta-faq">
         <summary>{q.p}</summary>
         <p>{q.r}</p>
       </details>
@@ -20,13 +20,16 @@ const { titulo, antetitulo, texto, preguntas } = Astro.props
 </div>
 
 <style>
-  .preguntas { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: start; }
-  .preguntas :global(.intro a) { color: var(--vino); }
-  .pregunta { border-bottom: 1px solid var(--borde); }
-  .pregunta summary { list-style: none; cursor: pointer; padding: 22px 36px 22px 0; position: relative; font-weight: 500; font-size: 1.05rem; }
-  .pregunta summary::-webkit-details-marker { display: none; }
-  .pregunta summary::after { content: '+'; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font: 300 1.6rem/1 var(--sans); color: var(--vino); transition: transform .2s; }
-  .pregunta[open] summary::after { transform: translateY(-50%) rotate(45deg); }
-  .pregunta p { padding: 0 0 24px; color: var(--texto-2); line-height: 1.7; }
-  @media (max-width: 860px) { .preguntas { grid-template-columns: 1fr; gap: 32px; } }
+  .preguntas { align-items: start; row-gap: 32px; }
+  .preguntas__intro { grid-column: 1 / 5; position: sticky; top: 112px; }
+  .preguntas__texto { margin-top: 20px; color: var(--texto-2); }
+  .preguntas__texto :global(a) { color: var(--vino); }
+  .preguntas__lista { grid-column: 6 / -1; border-top: 1px solid var(--tinta); }
+  .pregunta-faq { border-bottom: 1px solid var(--borde); }
+  .pregunta-faq summary { list-style: none; cursor: pointer; padding: 24px 44px 24px 0; position: relative; font: 500 clamp(1.15rem, 1.6vw, 1.35rem)/1.35 var(--serif); color: var(--texto); }
+  .pregunta-faq summary::-webkit-details-marker { display: none; }
+  .pregunta-faq summary::after { content: '+'; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font: 300 1.7rem/1 var(--sans); color: var(--vino); transition: transform .2s; }
+  .pregunta-faq[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+  .pregunta-faq p { padding: 0 0 26px; color: var(--texto-2); line-height: 1.75; max-width: 60ch; }
+  @media (max-width: 860px) { .preguntas__intro, .preguntas__lista { grid-column: 1 / -1; position: static; } }
 </style>

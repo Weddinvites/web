@@ -1,0 +1,52 @@
+---
+// «Cómo funciona» como capítulos: una foto ancha que abre la sección y tres pasos con numeral grande.
+// Los números sí informan: es una secuencia real (pedir, recibir acceso, compartir).
+import type { Foto } from '../../datos/fotos'
+import type { Idioma } from '../../i18n'
+
+interface Props { idioma: Idioma; sena: string; titulo: string; foto: Foto; pasos: { titulo: string; texto: string }[] }
+const { idioma, sena, titulo, foto, pasos } = Astro.props
+---
+<section class="bloque capitulos">
+  <div class="reticula">
+    <header class="capitulos__cabeza">
+      <p class="sena">{sena}</p>
+      <h2>{titulo}</h2>
+    </header>
+    <figure class="capitulos__foto">
+      <div class="foto"><img src={foto.src} width={foto.ancho} height={foto.alto} alt={foto.alt[idioma]} loading="lazy" decoding="async" /></div>
+      <figcaption>{foto.pie[idioma]}</figcaption>
+    </figure>
+    <ol class="capitulos__lista">
+      {pasos.map((p, i) => (
+        <li class="capitulo">
+          <span class="capitulo__num" aria-hidden="true">{i + 1}</span>
+          <h3>{p.titulo}</h3>
+          <p>{p.texto}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .capitulos__cabeza { grid-column: 1 / 8; }
+  .capitulos__foto { grid-column: 1 / -1; margin-top: clamp(40px, 6vw, 72px); }
+  .capitulos__foto .foto { aspect-ratio: 21 / 8; }
+  .capitulos__lista { grid-column: 1 / -1; list-style: none; padding: 0; margin: clamp(40px, 5vw, 64px) 0 0; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--gutter); counter-reset: none; }
+  .capitulo { position: relative; padding: 0 clamp(8px, 2vw, 32px) 0 0; border-left: 1px solid var(--borde); padding-left: clamp(16px, 2vw, 28px); }
+  .capitulo:first-child { border-left: 0; padding-left: 0; }
+  .capitulo__num { display: block; font: 400 clamp(4.5rem, 8vw, 7.5rem)/.8 var(--serif); color: var(--vino); letter-spacing: -0.04em; margin-bottom: 20px; }
+  .capitulo p { margin-top: 10px; color: var(--texto-2); }
+
+  @media (max-width: 860px) {
+    .capitulos__cabeza { grid-column: 1 / -1; }
+    .capitulos__foto { margin-inline: calc(-1 * var(--margen)); }
+    .capitulos__foto .foto { aspect-ratio: 4 / 3; }
+    .capitulos__foto figcaption { padding-inline: var(--margen); }
+    .capitulos__lista { grid-template-columns: 1fr; row-gap: 36px; }
+    .capitulo, .capitulo:first-child { border-left: 0; padding: 0 0 0 0; display: grid; grid-template-columns: auto 1fr; column-gap: 20px; }
+    .capitulo__num { grid-row: span 2; font-size: 4.2rem; margin: 0; }
+    .capitulo p { margin-top: 6px; }
+  }
+</style>

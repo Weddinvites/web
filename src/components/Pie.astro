@@ -19,16 +19,18 @@ const paginas: Pagina[] = ['agencias', 'novios', 'plantillas', 'planes', 'caract
       <a href={ruta('privacidad', idioma)}>{t.privacidad}</a>
     </div>
   </div>
-  <p class="contenedor pie__legal">© {new Date().getFullYear()} Weddinvites</p>
+  <p class="contenedor pie__legal">© <span data-anio>{new Date().getFullYear()}</span> Weddinvites</p>
+  <script is:inline>document.querySelectorAll('[data-anio]').forEach(e => { e.textContent = new Date().getFullYear() })</script>
 </footer>
 
 <style>
   .pie { border-top: 1px solid var(--borde); padding: 56px 0 32px; background: var(--fondo); }
   .pie__rejilla { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; }
+  .pie__rejilla > * { min-width: 0; }
   .pie__logo { height: 76px; width: auto; }
   .pie__texto { margin-top: 10px; font-size: .9rem; color: var(--texto-2); max-width: 300px; }
   .pie__enlaces { display: flex; flex-direction: column; gap: 12px; font-size: .92rem; }
-  .pie__enlaces a { color: var(--texto-2); text-decoration: none; width: fit-content; }
+  .pie__enlaces a { color: var(--texto-2); text-decoration: none; width: fit-content; max-width: 100%; overflow-wrap: anywhere; }
   .pie__enlaces a:hover { color: var(--vino); }
   .pie__legal { margin-top: 40px; font-size: .8rem; color: var(--texto-suave); }
   @media (max-width: 760px) { .pie__rejilla { grid-template-columns: 1fr 1fr; } .pie__rejilla > div:first-child { grid-column: 1 / -1; } }

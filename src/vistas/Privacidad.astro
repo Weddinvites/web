@@ -11,10 +11,14 @@ const T = {
 const t = T[idioma]
 ---
 <Base idioma={idioma} pagina="privacidad" titulo={t.titulo} descripcion={t.descripcion}>
-  <article class="contenedor legal seccion">
-    <p class="antetitulo">{t.ante}</p>
-    <h1>{t.h1}</h1>
-    <p class="legal__fecha">{t.fecha}</p>
+  <div class="ed">
+  <article class="reticula legal">
+    <header class="legal__cabeza">
+      <p class="sena">{t.ante}</p>
+      <h1>{t.h1}</h1>
+      <p class="legal__fecha">{t.fecha}</p>
+    </header>
+    <div class="legal__cuerpo">
     {idioma === 'es' ? (
       <Fragment>
       <h2>1. Responsable</h2>
@@ -82,14 +86,21 @@ const t = T[idioma]
 
       </Fragment>
     )}
+    </div>
   </article>
+  </div>
 </Base>
 
 <style>
-  .legal { max-width: 760px; }
-  .legal h1 { margin-bottom: 8px; }
-  .legal__fecha { color: var(--texto-suave); font-size: .9rem; }
-  .legal h2 { font-size: 1.4rem; margin: 40px 0 12px; }
+  /* Texto legal a una columna de lectura, con el titular en la columna de la izquierda en escritorio */
+  .legal { padding-block: clamp(48px, 8vw, 112px) clamp(72px, 10vw, 128px); align-items: start; }
+  .legal__cabeza { grid-column: 1 / 5; position: sticky; top: 112px; }
+  .legal__cabeza h1 { font-size: clamp(2.4rem, 4.4vw, 3.8rem); line-height: 1.04; font-weight: 500; }
+  .legal__fecha { margin-top: 16px; color: var(--texto-suave); font-size: .9rem; }
+  .legal__cuerpo { grid-column: 6 / -1; border-top: 1px solid var(--tinta); }
+  .legal__cuerpo > :first-child { margin-top: 28px; }
+  .legal h2 { font-size: 1.45rem; margin: 44px 0 12px; }
+  @media (max-width: 860px) { .legal__cabeza, .legal__cuerpo { grid-column: 1 / -1; position: static; } .legal__cuerpo { margin-top: 32px; } }
   .legal p, .legal li { color: var(--texto-2); line-height: 1.75; }
   .legal p + p { margin-top: 12px; }
   .legal ul { padding-left: 20px; display: grid; gap: 10px; }

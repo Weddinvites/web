@@ -1,8 +1,10 @@
 ---
-// Inicio: presenta la plataforma y separa los dos caminos (agencias y novios).
+// Inicio (versión B, editorial): presenta la plataforma y separa los dos caminos (agencias y novios).
 import Base from '../layouts/Base.astro'
-import HeroVisual from '../components/HeroVisual.astro'
 import CarruselPlantillas from '../components/CarruselPlantillas.astro'
+import Portada from '../components/editorial/Portada.astro'
+import Reportaje from '../components/editorial/Reportaje.astro'
+import { FOTOS } from '../datos/fotos'
 import { comun, ruta, type Idioma } from '../i18n'
 
 const { idioma } = Astro.props as { idioma: Idioma }
@@ -15,12 +17,12 @@ const T = {
     h1a: 'Invitaciones que se ven hermosas', h1b: 'y trabajan por ti.',
     sub: 'Diseños elegantes para bodas y eventos, con confirmación de cada invitado en tiempo real y un asistente que contesta sus dudas a cualquier hora.',
     soyPlanner: 'Soy wedding planner', soyNovio: 'Quiero mi invitación',
-    caminosAnte: 'Elige tu camino', caminosTitulo: '¿Para quién es Weddinvites?',
+    caminosAnte: 'Dos maneras de usarlo', caminosTitulo: '¿Para quién es Weddinvites?',
     caminos: [
       { titulo: '¿Eres wedding planner?', texto: 'Gestiona todas tus bodas desde un panel, con tu equipo y los novios dentro. El asistente responde a los invitados por ti y tú ves cada confirmación al momento.', puntos: ['Eventos de todos tus clientes en un solo lugar', 'Plan mensual fijo, sin cobro por invitado', 'Prueba gratuita con acompañamiento'], cta: 'Conoce el plan para agencias', href: ruta('agencias', 'es') },
       { titulo: '¿Necesitas la invitación para tu evento?', texto: 'Elige una plantilla, la personalizamos contigo y la compartes con tus invitados por WhatsApp. Ellos confirman en segundos y tú sabes quién viene.', puntos: ['Pago único por evento, desde $999 MXN', 'Personalizada con tus fotos, colores y música', 'Asistente con IA opcional'], cta: 'Quiero mi invitación', href: ruta('novios', 'es') }
     ],
-    incluyeAnte: 'Lo que incluye', incluyeTitulo: 'Todo lo que tu evento necesita, en una invitación',
+    incluyeAnte: 'Lo que incluye', incluyeTitulo: 'Todo lo que tu evento necesita, en una invitación', principal: { titulo: 'Un asistente que contesta por ti', texto: 'Cada invitación trae un asistente con IA que responde horarios, ubicaciones, código de vestimenta, hospedaje y regalos con la información de tu evento, a cualquier hora. Si no sabe algo, lo dice y manda al invitado contigo.' },
     incluye: [
       { titulo: 'Asistente con IA', texto: 'Responde horarios, ubicaciones, vestimenta y hospedaje con la información de tu evento.' },
       { titulo: 'Confirmación por persona', texto: 'Cada invitado confirma quién de su pase asiste; la lista se actualiza sola.' },
@@ -40,12 +42,12 @@ const T = {
     h1a: 'Invitations that look beautiful', h1b: 'and work for you.',
     sub: 'Elegant designs for weddings and events, with real-time RSVPs from every guest and an assistant that answers their questions at any hour.',
     soyPlanner: 'I am a wedding planner', soyNovio: 'Get my invitation',
-    caminosAnte: 'Choose your path', caminosTitulo: 'Who is Weddinvites for?',
+    caminosAnte: 'Two ways to use it', caminosTitulo: 'Who is Weddinvites for?',
     caminos: [
       { titulo: 'Are you a wedding planner?', texto: 'Manage all your weddings from one dashboard, with your team and the couples inside. The assistant answers guests for you and you see every RSVP instantly.', puntos: ['All your clients’ events in one place', 'Flat monthly plan, no per-guest fees', 'Free trial with hands-on help'], cta: 'See the agency plan', href: ruta('agencias', 'en') },
       { titulo: 'Need the invitation for your event?', texto: 'Pick a template, we customize it with you and you share it with your guests over WhatsApp. They RSVP in seconds and you know who is coming.', puntos: ['One-time payment per event, from $999 MXN', 'Personalized with your photos, colors and music', 'Optional AI assistant'], cta: 'Get my invitation', href: ruta('novios', 'en') }
     ],
-    incluyeAnte: 'What’s included', incluyeTitulo: 'Everything your event needs, in one invitation',
+    incluyeAnte: 'What’s included', incluyeTitulo: 'Everything your event needs, in one invitation', principal: { titulo: 'An assistant that answers for you', texto: 'Every invitation includes an AI assistant that answers schedules, locations, dress code, lodging and registry questions with your event’s details, at any hour. If it does not know something, it says so and points the guest to you.' },
     incluye: [
       { titulo: 'AI assistant', texto: 'Answers schedules, locations, dress code and lodging with your event’s details.' },
       { titulo: 'Per-person RSVPs', texto: 'Each guest confirms who on their pass is coming; the list updates itself.' },
@@ -62,89 +64,94 @@ const T = {
 const t = T[idioma]
 ---
 <Base idioma={idioma} pagina="inicio" titulo={t.titulo} descripcion={t.descripcion}>
-  <section class="hero">
-    <div class="contenedor hero__rejilla">
-      <div>
-        <p class="antetitulo">{t.ante}</p>
-        <h1>{t.h1a} <em>{t.h1b}</em></h1>
-        <p class="hero__sub">{t.sub}</p>
-        <div class="acciones">
-          <a href={ruta('agencias', idioma)} class="boton boton--primario">{t.soyPlanner}</a>
-          <a href={ruta('novios', idioma)} class="boton boton--secundario">{t.soyNovio}</a>
+  <div class="ed">
+    <Portada idioma={idioma} foto={FOTOS.salida} sena={t.ante} lineas={[t.h1a, t.h1b]} entradilla={t.sub}>
+      <a href={ruta('agencias', idioma)} class="boton boton--primario">{t.soyPlanner}</a>
+      <a href={ruta('novios', idioma)} class="boton boton--secundario">{t.soyNovio}</a>
+    </Portada>
+
+    <section class="bloque bloque--papel caminos">
+      <div class="reticula">
+        <header class="caminos__cabeza"><p class="sena">{t.caminosAnte}</p><h2>{t.caminosTitulo}</h2></header>
+        {t.caminos.map((k, i) => {
+          const foto = i === 0 ? FOTOS.mesa : FOTOS.manos
+          return (
+            <article class={`camino camino--${i + 1}`}>
+              <figure class="camino__foto">
+                <div class="foto"><img src={foto.src} width={foto.ancho} height={foto.alto} alt={foto.alt[idioma]} loading="lazy" decoding="async" /></div>
+              </figure>
+              <h3>{k.titulo}</h3>
+              <p>{k.texto}</p>
+              <ul class="renglones">{k.puntos.map(p => <li>{p}</li>)}</ul>
+              <a href={k.href} class={`boton ${i === 0 ? 'boton--primario' : 'boton--secundario'}`}>{k.cta}</a>
+            </article>
+          )
+        })}
+      </div>
+    </section>
+
+    <Reportaje idioma={idioma} sena={t.incluyeAnte} titulo={t.incluyeTitulo} principal={t.principal} breves={t.incluye.slice(1)} clave="floral">
+      <a href={ruta('caracteristicas', idioma)} class="enlace">{t.verTodo}</a>
+    </Reportaje>
+
+    <section class="bloque bloque--papel">
+      <div class="reticula plantillas-cabeza">
+        <div class="plantillas-cabeza__titulo"><p class="sena">{t.plantAnte}</p><h2>{t.plantTitulo}</h2></div>
+        <div class="plantillas-cabeza__texto"><p class="entradilla">{t.plantTexto}</p><a href={ruta('plantillas', idioma)} class="enlace">{t.verPlantillas}</a></div>
+      </div>
+      <CarruselPlantillas idioma={idioma} />
+    </section>
+
+    <section class="cierre-ed">
+      <figure class="cierre-ed__foto foto">
+        <img src={FOTOS.baile.src} width={FOTOS.baile.ancho} height={FOTOS.baile.alto} alt={FOTOS.baile.alt[idioma]} loading="lazy" decoding="async" />
+      </figure>
+      <div class="cierre-ed__texto">
+        <p class="sena">{t.cierreAnte}</p>
+        <h2>{t.cierreTitulo}</h2>
+        <p class="entradilla">{t.cierreTexto}</p>
+        <div class="cierre-ed__acciones">
+          <a href={`${ruta('agencias', idioma)}#prueba`} class="boton boton--primario">{c.ctaPrueba}</a>
+          <a href={`${ruta('novios', idioma)}#solicitud`} class="boton boton--secundario">{c.ctaInvitacion}</a>
         </div>
       </div>
-      <HeroVisual idioma={idioma} />
-    </div>
-  </section>
-
-  <section class="seccion seccion--crema">
-    <div class="contenedor">
-      <div class="intro intro--centro">
-        <p class="antetitulo">{t.caminosAnte}</p>
-        <h2>{t.caminosTitulo}</h2>
-      </div>
-      <div class="rejilla rejilla--2">
-        {t.caminos.map((k, i) => (
-          <article class={`camino tarjeta ${i === 0 ? 'camino--agencias' : ''}`}>
-            <h3>{k.titulo}</h3>
-            <p>{k.texto}</p>
-            <ul class="lista-check">{k.puntos.map(p => <li>{p}</li>)}</ul>
-            <a href={k.href} class={`boton ${i === 0 ? 'boton--primario' : 'boton--secundario'}`}>{k.cta} →</a>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="seccion">
-    <div class="contenedor">
-      <div class="intro intro--centro">
-        <p class="antetitulo">{t.incluyeAnte}</p>
-        <h2>{t.incluyeTitulo}</h2>
-      </div>
-      <div class="rejilla rejilla--3">
-        {t.incluye.map((b, i) => (
-          <article class="ficha tarjeta">
-            <span class="ficha__num">{String(i + 1).padStart(2, '0')}</span>
-            <h3>{b.titulo}</h3>
-            <p>{b.texto}</p>
-          </article>
-        ))}
-      </div>
-      <div class="acciones acciones--centro"><a href={ruta('caracteristicas', idioma)} class="boton boton--secundario">{t.verTodo}</a></div>
-    </div>
-  </section>
-
-  <section class="seccion seccion--crema">
-    <div class="contenedor">
-      <div class="intro intro--centro">
-        <p class="antetitulo">{t.plantAnte}</p>
-        <h2>{t.plantTitulo}</h2>
-        <p>{t.plantTexto}</p>
-      </div>
-    </div>
-    <CarruselPlantillas idioma={idioma} />
-    <div class="acciones acciones--centro"><a href={ruta('plantillas', idioma)} class="boton boton--secundario">{t.verPlantillas}</a></div>
-  </section>
-
-  <section class="seccion">
-    <div class="contenedor cierre">
-      <p class="antetitulo">{t.cierreAnte}</p>
-      <h2>{t.cierreTitulo}</h2>
-      <p>{t.cierreTexto}</p>
-      <div class="acciones acciones--centro">
-        <a href={`${ruta('agencias', idioma)}#prueba`} class="boton boton--primario">{c.ctaPrueba}</a>
-        <a href={`${ruta('novios', idioma)}#solicitud`} class="boton boton--secundario">{c.ctaInvitacion}</a>
-      </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </Base>
 
 <style>
-  .camino { padding: clamp(28px, 4vw, 44px); display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
-  .camino h3 { font-size: 1.65rem; }
+  .caminos__cabeza { grid-column: 1 / 8; margin-bottom: clamp(40px, 5vw, 64px); }
+  .camino { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  /* Asimetría: el camino de agencias es más ancho y baja menos; el de novios, más angosto y desplazado */
+  .camino--1 { grid-column: 1 / 7; }
+  .camino--2 { grid-column: 8 / -1; margin-top: clamp(48px, 9vw, 140px); }
+  .camino__foto { width: 100%; margin-bottom: 12px; }
+  .camino--1 .foto { aspect-ratio: 4 / 3; }
+  .camino--2 .foto { aspect-ratio: 4 / 5; }
+  .camino h3 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); }
   .camino > p { color: var(--texto-2); }
-  .camino .lista-check { margin: 4px 0 8px; }
-  .camino .boton { margin-top: auto; }
-  .camino--agencias { background: var(--vino-suave); border-color: #eedadd; }
+  .camino .renglones { width: 100%; margin: 4px 0 12px; }
+
+  .plantillas-cabeza { align-items: end; margin-bottom: clamp(32px, 4vw, 48px); }
+  .plantillas-cabeza__titulo { grid-column: 1 / 7; }
+  .plantillas-cabeza__texto { grid-column: 8 / -1; }
+  .plantillas-cabeza__texto .entradilla { margin: 0 0 12px; }
+
+  /* Cierre: foto vertical del primer baile y el texto montado sobre papel */
+  .cierre-ed { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; padding-block: clamp(72px, 10vw, 128px); width: min(var(--ancho-ed), 100% - 2 * var(--margen)); margin-inline: auto; column-gap: var(--gutter); }
+  .cierre-ed__foto { grid-column: 1 / 6; grid-row: 1; aspect-ratio: 4 / 5; }
+  .cierre-ed__texto { grid-column: 5 / -1; grid-row: 1; position: relative; background: var(--fondo); padding: clamp(28px, 4vw, 56px); }
+  .cierre-ed__texto .entradilla { margin-top: 16px; }
+  .cierre-ed__acciones { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 860px) {
+    .caminos__cabeza, .camino--1, .camino--2 { grid-column: 1 / -1; }
+    .camino--2 { margin-top: 56px; }
+    .camino--2 .foto { aspect-ratio: 4 / 3; }
+    .plantillas-cabeza__titulo, .plantillas-cabeza__texto { grid-column: 1 / -1; }
+    .plantillas-cabeza__texto { margin-top: 16px; }
+    .cierre-ed { grid-template-columns: 1fr; }
+    .cierre-ed__foto { grid-column: 1; aspect-ratio: 4 / 3; }
+    .cierre-ed__texto { grid-column: 1; grid-row: 2; margin: -64px 16px 0; }
+  }
 </style>

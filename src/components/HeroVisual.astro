@@ -3,14 +3,14 @@
 // asistente y el resumen de confirmaciones. Es decorativa (los datos son de la demo Camila & Joaquín).
 import Telefono from './Telefono.astro'
 import type { Idioma } from '../i18n'
-const { idioma, clave = 'floral' } = Astro.props as { idioma: Idioma; clave?: string }
+const { idioma, clave = 'floral', carga = 'lazy' } = Astro.props as { idioma: Idioma; clave?: string; carga?: 'eager' | 'lazy' }
 const t = {
   es: { invitado: 'Invitado · 23:41', pregunta: '¿Hay estacionamiento en la recepción?', asistente: 'Asistente de Camila & Joaquín', respuesta: 'Sí, el Jardín tiene estacionamiento con valet sin costo. Te dejo la ubicación 📍', confirmaciones: 'Confirmaciones', de: 'de 180', si: '142 asisten', no: '11 no asisten' },
   en: { invitado: 'Guest · 11:41 pm', pregunta: 'Is there parking at the reception?', asistente: "Camila & Joaquín's assistant", respuesta: 'Yes, the garden has free valet parking. Here is the location 📍', confirmaciones: 'RSVPs', de: 'of 180', si: '142 attending', no: '11 declined' }
 }[idioma]
 ---
 <div class="hero-visual" aria-hidden="true">
-  <Telefono clave={clave} alt="" carga="eager" />
+  <Telefono clave={clave} alt="" carga={carga} />
   <div class="burbuja burbuja--pregunta tarjeta"><span class="burbuja__quien">{t.invitado}</span>{t.pregunta}</div>
   <div class="burbuja burbuja--respuesta tarjeta"><span class="burbuja__quien">{t.asistente}</span>{t.respuesta}</div>
   <div class="mini-panel tarjeta">

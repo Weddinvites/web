@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro'
+import Cabecera from '../components/editorial/Cabecera.astro'
 import Formulario from '../components/Formulario.astro'
 import { CAL_URL, CORREO, ruta, type Idioma } from '../i18n'
 
@@ -27,34 +28,31 @@ const T = {
 const t = T[idioma]
 ---
 <Base idioma={idioma} pagina="contacto" titulo={t.titulo} descripcion={t.descripcion}>
-  <section class="contenedor cabecera-pagina">
-    <p class="antetitulo">{t.ante}</p>
-    <h1>{t.h1}</h1>
-    <p>{t.sub}</p>
-  </section>
-  <section class="contenedor contacto">
-    <div class="vias">
-      {t.vias.map(v => (
-        <div class="via">
-          <h2>{v.titulo}</h2>
-          <p>{v.texto}</p>
-          <a href={v.href} target={v.href.startsWith('http') ? '_blank' : undefined} rel="noopener">{v.enlace}</a>
-        </div>
-      ))}
-    </div>
-    <div><Formulario idioma={idioma} variante="contacto" /></div>
-  </section>
-  <div class="espacio"></div>
+  <div class="ed">
+    <Cabecera sena={t.ante} titulo={t.h1} entradilla={t.sub} />
+    <section class="reticula contacto">
+      <div class="vias">
+        {t.vias.map(v => (
+          <div class="via">
+            <h2>{v.titulo}</h2>
+            <p>{v.texto}</p>
+            <a href={v.href} class="enlace" target={v.href.startsWith('http') ? '_blank' : undefined} rel="noopener">{v.enlace}</a>
+          </div>
+        ))}
+      </div>
+      <div class="contacto__form"><Formulario idioma={idioma} variante="contacto" /></div>
+    </section>
+  </div>
 </Base>
 
 <style>
-  .contacto { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: start; }
-  @media (max-width: 920px) { .contacto { grid-template-columns: 1fr; gap: 40px; } }
-  .vias { display: grid; gap: 28px; }
-  .via { border-top: 1px solid var(--borde); padding-top: 20px; }
-  .via h2 { font-size: 1.3rem; }
+  .contacto { align-items: start; row-gap: 48px; padding-bottom: clamp(72px, 10vw, 128px); }
+  .vias { grid-column: 1 / 5; }
+  .via { padding-block: 22px; border-bottom: 1px solid var(--borde); }
+  .via:first-child { padding-top: 0; }
+  .via h2 { font-size: 1.45rem; }
   .via p { margin-top: 6px; color: var(--texto-2); }
-  .via a { display: inline-block; margin-top: 8px; color: var(--vino); font-weight: 500; text-decoration: none; }
-  .via a:hover { text-decoration: underline; }
-  .espacio { height: clamp(64px, 10vw, 112px); }
+  .via .enlace { display: inline-block; margin-top: 10px; }
+  .contacto__form { grid-column: 6 / -1; }
+  @media (max-width: 860px) { .vias, .contacto__form { grid-column: 1 / -1; } }
 </style>
