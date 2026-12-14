@@ -6,6 +6,7 @@
     { "source": "/politicas-privacidad", "destination": "/aviso-de-privacidad", "permanent": true },
     { "source": "/preguntas-frecuentes", "destination": "/agencias", "permanent": true },
     { "source": "/en/faqs", "destination": "/en/agencies", "permanent": true },
-    { "source": "/en/privacy-politics", "destination": "/en/privacy", "permanent": true }
+    { "source": "/en/privacy-politics", "destination": "/en/privacy", "permanent": true },
+    { "source": "/sitemap.xml", "destination": "/sitemap-index.xml", "permanent": true }
   ]
 }
