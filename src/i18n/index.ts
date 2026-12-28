@@ -16,11 +16,15 @@ const RUTAS: Record<Pagina, Record<Idioma, string>> = {
 export const ruta = (pagina: Pagina, idioma: Idioma) => RUTAS[pagina][idioma]
 export const CAL_URL = import.meta.env.PUBLIC_CAL_URL || 'https://cal.com/weddinvites-xgzygn'
 export const CORREO = 'contacto@weddinvites.com'
+/** Alta con pago en línea (admin). Los enlaces llevan data-registro para sumarles los UTM de la visita. */
+export const REGISTRO_URL = `${(import.meta.env.PUBLIC_ADMIN_URL || 'https://admin.weddinvites.com').replace(/\/$/, '')}/registro`
+export const registro = (plan: 'invitacion' | 'invitacion_agente' | 'agencia', plantilla?: string) =>
+  `${REGISTRO_URL}?plan=${plan}${plantilla ? `&plantilla=${encodeURIComponent(plantilla)}` : ''}`
 
 export const comun = {
   es: {
     nav: { agencias: 'Para agencias', novios: 'Para novios', plantillas: 'Plantillas', planes: 'Planes', caracteristicas: 'Características', contacto: 'Contacto' },
-    ctaPrueba: 'Quiero mi prueba',
+    ctaPrueba: 'Empezar 14 días gratis',
     ctaInvitacion: 'Quiero mi invitación',
     demo: 'Agendar una demo',
     menu: 'Menú',
@@ -37,7 +41,7 @@ export const comun = {
   },
   en: {
     nav: { agencias: 'For planners', novios: 'For couples', plantillas: 'Templates', planes: 'Pricing', caracteristicas: 'Features', contacto: 'Contact' },
-    ctaPrueba: 'Start my trial',
+    ctaPrueba: 'Start 14 days free',
     ctaInvitacion: 'Get my invitation',
     demo: 'Book a demo',
     menu: 'Menu',

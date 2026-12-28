@@ -64,5 +64,25 @@ const GA_ID = import.meta.env.PUBLIC_GA_ID ?? 'G-X4FTRVT1FV'
     <main><slot /></main>
     <Pie idioma={idioma} />
     <slot name="final" />
+    <script>
+      // UTM de la visita: se guardan en la sesión y se suman a los enlaces al registro en línea (data-registro),
+      // así una visita que llega de LeadHunter a /agencias conserva su canal si compra desde /planes.
+      const UTM = ['utm_source', 'utm_medium', 'utm_campaign']
+      const CLAVE = 'wi_utm'
+      const params = new URLSearchParams(location.search)
+      const enUrl = Object.fromEntries(UTM.filter(k => params.get(k)).map(k => [k, params.get(k)!.slice(0, 100)]))
+      let utm: Record<string, string> = enUrl
+      try {
+        if (Object.keys(enUrl).length) sessionStorage.setItem(CLAVE, JSON.stringify(enUrl))
+        else utm = JSON.parse(sessionStorage.getItem(CLAVE) ?? '{}')
+      } catch {}
+      if (Object.keys(utm).length) {
+        document.querySelectorAll<HTMLAnchorElement>('a[data-registro]').forEach(a => {
+          const url = new URL(a.href)
+          for (const [k, v] of Object.entries(utm)) if (UTM.includes(k) && !url.searchParams.has(k)) url.searchParams.set(k, String(v))
+          a.href = url.toString()
+        })
+      }
+    </script>
   </body>
 </html>

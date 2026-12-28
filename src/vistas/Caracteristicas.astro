@@ -3,7 +3,7 @@
 import Base from '../layouts/Base.astro'
 import Cabecera from '../components/editorial/Cabecera.astro'
 import { FOTOS } from '../datos/fotos'
-import { comun, ruta, type Idioma } from '../i18n'
+import { comun, registro, ruta, type Idioma } from '../i18n'
 
 const { idioma } = Astro.props as { idioma: Idioma }
 const c = comun[idioma]
@@ -69,7 +69,7 @@ const t = T[idioma]
         <div class="cierre-car__texto">
           <p class="entradilla">{t.cierreTexto}</p>
           <div class="cierre-car__acciones">
-            <a href={`${ruta('novios', idioma)}#solicitud`} class="boton boton--primario">{c.ctaInvitacion}</a>
+            <a href={registro('invitacion_agente')} data-registro class="boton boton--primario">{c.ctaInvitacion}</a>
             <a href={ruta('plantillas', idioma)} class="enlace">{t.verPlantillas}</a>
           </div>
         </div>

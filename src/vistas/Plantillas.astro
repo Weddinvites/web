@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro'
 import Cabecera from '../components/editorial/Cabecera.astro'
 import Telefono from '../components/Telefono.astro'
 import { PLANTILLAS, demoUrl } from '../datos/plantillas'
-import { comun, ruta, type Idioma } from '../i18n'
+import { comun, registro, ruta, type Idioma } from '../i18n'
 
 const { idioma } = Astro.props as { idioma: Idioma }
 const c = comun[idioma]
@@ -43,7 +43,7 @@ const t = T[idioma]
             <h2>{p.nombre}</h2>
             <p class="modelo__desc">{p.descripcion[idioma]}</p>
             <div class="modelo__acciones">
-              <a href={`${ruta('novios', idioma)}?plantilla=${p.clave}#solicitud`} class="boton boton--primario">{c.usar}</a>
+              <a href={registro('invitacion_agente', p.clave)} data-registro class="boton boton--primario">{c.usar}</a>
               <a href={demoUrl(p.clave)} target="_blank" rel="noopener" class="enlace">{c.verDemo}</a>
             </div>
           </div>
@@ -56,7 +56,7 @@ const t = T[idioma]
         <h2 class="planner__titulo">{t.plannerTitulo}</h2>
         <div class="planner__texto">
           <p class="entradilla">{t.plannerTexto}</p>
-          <a href={`${ruta('agencias', idioma)}#prueba`} class="boton boton--primario">{c.ctaPrueba}</a>
+          <a href={registro('agencia')} data-registro class="boton boton--primario">{c.ctaPrueba}</a>
         </div>
       </div>
     </section>

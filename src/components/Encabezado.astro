@@ -1,7 +1,7 @@
 ---
 // Cabecera: logo, menú del sitio, cambio de idioma y el botón principal. En la landing de la campaña
 // (`landing`) el menú se reduce a las secciones de la página, para no distraer del formulario.
-import { comun, ruta, type Idioma, type Pagina } from '../i18n'
+import { comun, registro, ruta, type Idioma, type Pagina } from '../i18n'
 
 interface Props { idioma: Idioma; pagina: Pagina; landing?: boolean }
 const { idioma, pagina, landing = false } = Astro.props
@@ -13,9 +13,10 @@ const enlaces = landing
       ? [['#beneficios', 'Beneficios'], ['#plantillas', 'Plantillas'], ['#preguntas', 'Preguntas']]
       : [['#beneficios', 'Benefits'], ['#plantillas', 'Templates'], ['#preguntas', 'FAQ']])
   : paginas.map(p => [ruta(p, idioma), t.nav[p], p === pagina] as const)
+// El botón principal lleva al alta con pago en línea (admin); data-registro le suma los UTM de la visita.
 const cta = pagina === 'novios' || pagina === 'plantillas'
-  ? { href: pagina === 'novios' ? '#solicitud' : `${ruta('novios', idioma)}#solicitud`, texto: t.ctaInvitacion }
-  : { href: landing ? '#prueba' : `${ruta('agencias', idioma)}#prueba`, texto: t.ctaPrueba }
+  ? { href: registro('invitacion_agente'), texto: t.ctaInvitacion }
+  : { href: registro('agencia'), texto: t.ctaPrueba }
 ---
 <header class="encabezado">
   <div class="contenedor encabezado__fila">
@@ -25,7 +26,7 @@ const cta = pagina === 'novios' || pagina === 'plantillas'
       <a href={ruta(pagina, otro)} class="encabezado__enlace encabezado__idioma" hreflang={otro} lang={otro}>{t.otroIdioma}</a>
     </nav>
     <div class="encabezado__acciones">
-      <a href={cta.href} class="boton boton--primario encabezado__cta">{cta.texto}</a>
+      <a href={cta.href} data-registro class="boton boton--primario encabezado__cta">{cta.texto}</a>
       <button type="button" class="encabezado__menu" aria-controls="menu-principal" aria-expanded="false" aria-label={t.menu} data-abrir={t.menu} data-cerrar={t.cerrar}>
         <span></span><span></span>
       </button>

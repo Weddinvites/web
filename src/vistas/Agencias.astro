@@ -8,7 +8,7 @@ import Capitulos from '../components/editorial/Capitulos.astro'
 import { FOTOS } from '../datos/fotos'
 import Preguntas from '../components/Preguntas.astro'
 import Formulario from '../components/Formulario.astro'
-import { CAL_URL, CORREO, comun, type Idioma } from '../i18n'
+import { CAL_URL, CORREO, comun, registro, type Idioma } from '../i18n'
 
 const { idioma } = Astro.props as { idioma: Idioma }
 const c = comun[idioma]
@@ -19,7 +19,7 @@ const T = {
     ante: 'Para wedding planners de Cancún y la Riviera Maya',
     h1a: 'Tus invitados preguntan.', h1b: 'La invitación responde.',
     sub: 'Invitaciones digitales para agencias, con confirmación por persona en tiempo real y un asistente con IA que contesta las dudas de los invitados las 24 horas. Tú te dedicas a la boda, no al WhatsApp.',
-    demo: 'Agendar una demo de 20 min', nota: 'Sin tarjeta. Tienes acceso en menos de un día hábil.',
+    demo: 'Agendar una demo de 20 min', nota: '14 días gratis. Entras al panel al momento y cancelas cuando quieras.', cta: 'Empezar 14 días gratis',
     problemaAnte: 'El trabajo que nadie ve', problema: 'Organizar la boda es tu trabajo. Contestar el mismo mensaje 150 veces, no.',
     dolores: [
       { pregunta: '«¿A qué hora es la ceremonia?»', texto: 'La misma pregunta, por WhatsApp, de 150 invitados distintos.' },
@@ -36,23 +36,23 @@ const T = {
       { titulo: 'Todas tus bodas en un solo panel', texto: 'Tu equipo y los novios entran con su propio acceso y sus permisos. Tú ves todo; ellos, solo lo suyo.' }
     ],
     plantAnte: 'Plantillas', plantTitulo: 'Diseños a la altura de tus bodas', plantTexto: 'Cada plantilla tiene sus propias reglas de diseño. Desliza para verlas y abre su demo: son invitaciones reales, con todo funcionando.',
-    pasosAnte: 'Cómo funciona', pasosTitulo: 'De la solicitud a tu primera boda, en tres pasos',
+    pasosAnte: 'Cómo funciona', pasosTitulo: 'De tu registro a tu primera boda, en tres pasos',
     pasos: [
-      { titulo: 'Pides tu prueba', texto: 'Llenas el formulario en dos minutos. Sin tarjeta.' },
-      { titulo: 'Te damos acceso', texto: 'En menos de un día hábil recibes tu cuenta y te acompañamos con tu primer evento.' },
+      { titulo: 'Creas tu cuenta', texto: 'En dos minutos, con tu tarjeta. Durante 14 días no se cobra nada.' },
+      { titulo: 'Entras al panel', texto: 'Al momento, sin esperar a nadie. Y si quieres, te acompañamos con tu primer evento.' },
       { titulo: 'Tus novios la comparten', texto: 'Cada invitado recibe su invitación personalizada y el asistente empieza a contestar.' }
     ],
     faqAnte: 'Preguntas frecuentes', faqTitulo: 'Lo que nos preguntan los planners', faqTexto: `¿Tienes otra duda? Escríbenos a <a href="mailto:${CORREO}">${CORREO}</a>.`,
     faq: [
-      { p: '¿Cuánto cuesta?', r: 'Durante la prueba no pagas nada ni dejas tarjeta. Después, el plan para agencias cuesta $2,999 MXN al mes: un precio fijo, sin cobro por invitado.' },
+      { p: '¿Cuánto cuesta?', r: 'Los primeros 14 días son gratis. Dejas tu tarjeta al crear la cuenta, pero el primer cargo de $2,999 MXN + IVA llega hasta el día 15; si cancelas antes, no pagas nada. Es un precio fijo al mes, sin cobro por invitado.' },
       { p: '¿Los invitados tienen que descargar algo?', r: 'No. La invitación se abre desde el enlace en cualquier celular. Si quieren recibir avisos pueden instalarla como app desde el navegador, pero es opcional.' },
       { p: '¿Qué tan bien contesta el asistente?', r: 'Responde solo con la información que cargas en el evento: horarios, lugares, vestimenta, hospedaje, regalos y lo que agregues. Cuando no sabe algo, lo dice y sugiere contactar a los novios; no inventa.' },
       { p: '¿Puedo personalizar el diseño?', r: 'Sí: eliges la plantilla y ajustas colores, tipografías, textos, fotos y música para cada boda. Si tu agencia tiene un estilo propio, cuéntanos en el formulario.' },
       { p: '¿Los novios pueden editar su invitación?', r: 'Si tú quieres, sí. Les das acceso a su evento para que carguen invitados o fotos, y tú conservas el control de todo.' },
       { p: '¿Funciona para eventos que no son bodas?', r: 'Sí, ya hay plantillas para bautizos y vamos sumando más tipos de evento.' }
     ],
-    pruebaAnte: 'Prueba gratuita', pruebaTitulo: 'Pruébalo con tu próxima boda', pruebaTexto: 'Déjanos tus datos y en menos de un día hábil te damos acceso. Te acompañamos a montar tu primer evento.',
-    lista: ['Sin tarjeta y sin compromiso', 'Todas las plantillas y el asistente con IA', 'Acompañamiento personal en tu primer evento'],
+    pruebaAnte: '¿Prefieres hablar primero?', pruebaTitulo: 'Te contactamos nosotros', pruebaTexto: 'Si antes de crear tu cuenta quieres resolver dudas, déjanos tus datos y te escribimos en menos de un día hábil.',
+    lista: ['Sin compromiso', 'Todas las plantillas y el asistente con IA', 'Acompañamiento personal en tu primer evento'],
     calA: '¿Prefieres verlo en vivo?', calB: 'Agenda una demo de 20 minutos'
   },
   en: {
@@ -61,7 +61,7 @@ const T = {
     ante: 'For wedding planners in Cancún and the Riviera Maya',
     h1a: 'Your guests ask.', h1b: 'The invitation answers.',
     sub: 'Digital invitations for agencies, with real-time per-person RSVPs and an AI assistant that answers guests’ questions 24/7. You focus on the wedding, not on WhatsApp.',
-    demo: 'Book a 20-min demo', nota: 'No credit card. You get access within one business day.',
+    demo: 'Book a 20-min demo', nota: '14 days free. Get into your dashboard right away and cancel anytime.', cta: 'Start 14 days free',
     problemaAnte: 'The work nobody sees', problema: 'Planning the wedding is your job. Answering the same message 150 times is not.',
     dolores: [
       { pregunta: '“What time is the ceremony?”', texto: 'The same question, over WhatsApp, from 150 different guests.' },
@@ -78,23 +78,23 @@ const T = {
       { titulo: 'All your weddings in one dashboard', texto: 'Your team and the couples sign in with their own access and permissions. You see everything; they see only theirs.' }
     ],
     plantAnte: 'Templates', plantTitulo: 'Designs worthy of your weddings', plantTexto: 'Each template follows its own design rules. Swipe through them and open the demo: they are real invitations, fully working.',
-    pasosAnte: 'How it works', pasosTitulo: 'From request to your first wedding in three steps',
+    pasosAnte: 'How it works', pasosTitulo: 'From sign-up to your first wedding in three steps',
     pasos: [
-      { titulo: 'Request your trial', texto: 'Fill out the form in two minutes. No credit card.' },
-      { titulo: 'We give you access', texto: 'Within one business day you get your account and we help you set up your first event.' },
+      { titulo: 'Create your account', texto: 'In two minutes, with your card. Nothing is charged for 14 days.' },
+      { titulo: 'Get into your dashboard', texto: 'Right away, no waiting. And if you like, we help you set up your first event.' },
       { titulo: 'Your couples share it', texto: 'Every guest gets a personalized invitation and the assistant starts answering.' }
     ],
     faqAnte: 'FAQ', faqTitulo: 'What planners ask us', faqTexto: `Another question? Email us at <a href="mailto:${CORREO}">${CORREO}</a>.`,
     faq: [
-      { p: 'How much does it cost?', r: 'The trial is free and needs no credit card. After that, the agency plan is $2,999 MXN per month: a flat price, with no per-guest fees.' },
+      { p: 'How much does it cost?', r: 'The first 14 days are free. You add your card when you sign up, but the first charge of $2,999 MXN + VAT only comes on day 15; cancel before that and you pay nothing. It is a flat monthly price, with no per-guest fees.' },
       { p: 'Do guests need to download anything?', r: 'No. The invitation opens from the link on any phone. If they want notifications they can install it as an app from the browser, but it is optional.' },
       { p: 'How good is the assistant?', r: 'It answers only with the information you load into the event: schedules, venues, dress code, lodging, registry and anything you add. When it does not know something, it says so and suggests contacting the couple; it does not make things up.' },
       { p: 'Can I customize the design?', r: 'Yes: choose the template and adjust colors, fonts, copy, photos and music for each wedding. If your agency has its own style, tell us in the form.' },
       { p: 'Can couples edit their invitation?', r: 'If you want them to. Give them access to their event to upload guests or photos, while you keep full control.' },
       { p: 'Does it work for events other than weddings?', r: 'Yes, there are already templates for baptisms and we keep adding more event types.' }
     ],
-    pruebaAnte: 'Free trial', pruebaTitulo: 'Try it with your next wedding', pruebaTexto: 'Leave your details and within one business day we will give you access. We will help you set up your first event.',
-    lista: ['No credit card, no commitment', 'Every template and the AI assistant', 'Personal help with your first event'],
+    pruebaAnte: 'Rather talk first?', pruebaTitulo: 'We will reach out', pruebaTexto: 'If you have questions before you sign up, leave your details and we will write to you within one business day.',
+    lista: ['No commitment', 'Every template and the AI assistant', 'Personal help with your first event'],
     calA: 'Would you rather see it live?', calB: 'Book a 20-minute demo'
   }
 }
@@ -103,7 +103,7 @@ const t = T[idioma]
 <Base idioma={idioma} pagina="agencias" titulo={t.titulo} descripcion={t.descripcion} landing>
   <div class="ed">
     <Portada idioma={idioma} foto={FOTOS.mesa} sena={t.ante} lineas={[t.h1a, t.h1b]} entradilla={t.sub}>
-      <a href="#prueba" class="boton boton--primario">{c.ctaPrueba}</a>
+      <a href={registro('agencia')} data-registro class="boton boton--primario">{t.cta}</a>
       <a href={CAL_URL} class="enlace" target="_blank" rel="noopener">{t.demo}</a>
       <p class="nota">{t.nota}</p>
     </Portada>
@@ -153,7 +153,7 @@ const t = T[idioma]
     </section>
   </div>
 
-  <a slot="final" href="#prueba" class="cta-movil boton boton--primario" id="cta-movil">{c.ctaPrueba}</a>
+  <a slot="final" href={registro('agencia')} data-registro class="cta-movil boton boton--primario" id="cta-movil">{t.cta}</a>
 </Base>
 
 <style>

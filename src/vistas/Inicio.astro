@@ -5,7 +5,7 @@ import CarruselPlantillas from '../components/CarruselPlantillas.astro'
 import Portada from '../components/editorial/Portada.astro'
 import Reportaje from '../components/editorial/Reportaje.astro'
 import { FOTOS } from '../datos/fotos'
-import { comun, ruta, type Idioma } from '../i18n'
+import { comun, registro, ruta, type Idioma } from '../i18n'
 
 const { idioma } = Astro.props as { idioma: Idioma }
 const c = comun[idioma]
@@ -20,7 +20,7 @@ const T = {
     caminosAnte: 'Dos maneras de usarlo', caminosTitulo: '¿Para quién es Weddinvites?',
     caminos: [
       { titulo: '¿Eres wedding planner?', texto: 'Gestiona todas tus bodas desde un panel, con tu equipo y los novios dentro. El asistente responde a los invitados por ti y tú ves cada confirmación al momento.', puntos: ['Eventos de todos tus clientes en un solo lugar', 'Plan mensual fijo, sin cobro por invitado', 'Prueba gratuita con acompañamiento'], cta: 'Conoce el plan para agencias', href: ruta('agencias', 'es') },
-      { titulo: '¿Necesitas la invitación para tu evento?', texto: 'Elige una plantilla, la personalizamos contigo y la compartes con tus invitados por WhatsApp. Ellos confirman en segundos y tú sabes quién viene.', puntos: ['Pago único por evento, desde $999 MXN', 'Personalizada con tus fotos, colores y música', 'Asistente con IA opcional'], cta: 'Quiero mi invitación', href: ruta('novios', 'es') }
+      { titulo: '¿Necesitas la invitación para tu evento?', texto: 'Elige una plantilla, la personalizamos contigo y la compartes con tus invitados por WhatsApp. Ellos confirman en segundos y tú sabes quién viene.', puntos: ['Pago único por evento, desde $999 MXN + IVA', 'Personalizada con tus fotos, colores y música', 'Asistente con IA opcional'], cta: 'Quiero mi invitación', href: ruta('novios', 'es') }
     ],
     incluyeAnte: 'Lo que incluye', incluyeTitulo: 'Todo lo que tu evento necesita, en una invitación', principal: { titulo: 'Un asistente que contesta por ti', texto: 'Cada invitación trae un asistente con IA que responde horarios, ubicaciones, código de vestimenta, hospedaje y regalos con la información de tu evento, a cualquier hora. Si no sabe algo, lo dice y manda al invitado contigo.' },
     incluye: [
@@ -45,7 +45,7 @@ const T = {
     caminosAnte: 'Two ways to use it', caminosTitulo: 'Who is Weddinvites for?',
     caminos: [
       { titulo: 'Are you a wedding planner?', texto: 'Manage all your weddings from one dashboard, with your team and the couples inside. The assistant answers guests for you and you see every RSVP instantly.', puntos: ['All your clients’ events in one place', 'Flat monthly plan, no per-guest fees', 'Free trial with hands-on help'], cta: 'See the agency plan', href: ruta('agencias', 'en') },
-      { titulo: 'Need the invitation for your event?', texto: 'Pick a template, we customize it with you and you share it with your guests over WhatsApp. They RSVP in seconds and you know who is coming.', puntos: ['One-time payment per event, from $999 MXN', 'Personalized with your photos, colors and music', 'Optional AI assistant'], cta: 'Get my invitation', href: ruta('novios', 'en') }
+      { titulo: 'Need the invitation for your event?', texto: 'Pick a template, we customize it with you and you share it with your guests over WhatsApp. They RSVP in seconds and you know who is coming.', puntos: ['One-time payment per event, from $999 MXN + VAT', 'Personalized with your photos, colors and music', 'Optional AI assistant'], cta: 'Get my invitation', href: ruta('novios', 'en') }
     ],
     incluyeAnte: 'What’s included', incluyeTitulo: 'Everything your event needs, in one invitation', principal: { titulo: 'An assistant that answers for you', texto: 'Every invitation includes an AI assistant that answers schedules, locations, dress code, lodging and registry questions with your event’s details, at any hour. If it does not know something, it says so and points the guest to you.' },
     incluye: [
@@ -111,8 +111,8 @@ const t = T[idioma]
         <h2>{t.cierreTitulo}</h2>
         <p class="entradilla">{t.cierreTexto}</p>
         <div class="cierre-ed__acciones">
-          <a href={`${ruta('agencias', idioma)}#prueba`} class="boton boton--primario">{c.ctaPrueba}</a>
-          <a href={`${ruta('novios', idioma)}#solicitud`} class="boton boton--secundario">{c.ctaInvitacion}</a>
+          <a href={registro('agencia')} data-registro class="boton boton--primario">{c.ctaPrueba}</a>
+          <a href={registro('invitacion_agente')} data-registro class="boton boton--secundario">{c.ctaInvitacion}</a>
         </div>
       </div>
     </section>

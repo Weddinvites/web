@@ -1,6 +1,6 @@
 ---
-// Novios y festejados: la invitación para un solo evento. Mientras no hay pago en línea, el botón abre la
-// solicitud (con la plantilla y el plan que traiga la URL) y Weddinvites da seguimiento.
+// Novios y festejados: la invitación para un solo evento. Los botones llevan al alta con pago en línea (admin);
+// la solicitud de abajo queda para quien prefiere hablar primero (con la plantilla y el plan que traiga la URL).
 import Base from '../layouts/Base.astro'
 import CarruselPlantillas from '../components/CarruselPlantillas.astro'
 import Portada from '../components/editorial/Portada.astro'
@@ -9,18 +9,18 @@ import Capitulos from '../components/editorial/Capitulos.astro'
 import { FOTOS } from '../datos/fotos'
 import Preguntas from '../components/Preguntas.astro'
 import Formulario from '../components/Formulario.astro'
-import { comun, ruta, CORREO, type Idioma } from '../i18n'
+import { comun, ruta, CORREO, type Idioma, registro } from '../i18n'
 
 const { idioma } = Astro.props as { idioma: Idioma }
 const c = comun[idioma]
 const T = {
   es: {
     titulo: 'Invitación digital para tu boda o evento · Weddinvites',
-    descripcion: 'Tu invitación digital con diseño elegante, confirmación de cada invitado, mesas, música y un asistente con IA que responde a tus invitados. Pago único desde $999 MXN.',
+    descripcion: 'Tu invitación digital con diseño elegante, confirmación de cada invitado, mesas, música y un asistente con IA que responde a tus invitados. Pago único desde $999 MXN + IVA.',
     ante: 'Para novios y festejados',
     h1a: 'Tu invitación digital,', h1b: 'con alguien que conteste por ti.',
     sub: 'Un diseño a tu gusto, la confirmación de cada invitado y un asistente que responde sus dudas mientras tú disfrutas los preparativos.',
-    verPlantillas: 'Ver plantillas', nota: 'Un solo pago por evento, desde $999 MXN.',
+    verPlantillas: 'Ver plantillas', nota: 'Un solo pago por evento, desde $999 MXN + IVA.',
     benAnte: 'Lo que recibe cada invitado', benTitulo: 'Una invitación que se siente tuya',
     beneficios: [
       { titulo: 'Diseño a tu gusto', texto: 'Elige la plantilla y la ajustamos con tus colores, fotos, textos y tu canción.' },
@@ -36,30 +36,30 @@ const T = {
       { nombre: 'Solo invitación', precio: '$999', texto: 'Tu invitación completa con confirmación por persona, mesas, música y avisos.', plan: 'invitacion' },
       { nombre: 'Invitación + asistente', precio: '$1,999', texto: 'Todo lo anterior y el asistente con IA que responde a tus invitados.', plan: 'invitacion_agente', destacado: true }
     ],
-    mxn: 'MXN, pago único', elegir: 'Elegir este plan', verPlanes: 'Comparar planes',
+    mxn: 'MXN + IVA, pago único', elegir: 'Elegir este plan', verPlanes: 'Comparar planes',
     pasosAnte: 'Cómo funciona', pasosTitulo: 'Tu invitación, en tres pasos',
     pasos: [
-      { titulo: 'Elige tu plantilla y tu plan', texto: 'Mándanos tu solicitud con el diseño que te gustó.' },
-      { titulo: 'La preparamos contigo', texto: 'Te ayudamos a cargar tus datos, fotos e invitados.' },
+      { titulo: 'Elige tu plantilla y tu plan', texto: 'Crea tu cuenta y paga en línea; entras a tu panel en cuanto se confirma el pago.' },
+      { titulo: 'Personalízala', texto: 'Carga tus datos, fotos e invitados desde tu panel. Si necesitas ayuda, te acompañamos.' },
       { titulo: 'La compartes', texto: 'Envías cada pase por WhatsApp y ves las confirmaciones en tiempo real.' }
     ],
     faqAnte: 'Preguntas frecuentes', faqTitulo: 'Lo que nos preguntan los novios', faqTexto: `¿Otra duda? Escríbenos a <a href="mailto:${CORREO}">${CORREO}</a>.`,
     faq: [
       { p: '¿Mis invitados tienen que descargar algo?', r: 'No. La invitación se abre desde el enlace en cualquier celular. Instalarla como app es opcional y sirve para recibir avisos.' },
       { p: '¿Puedo cambiar cosas después de enviarla?', r: 'Sí. Los cambios se reflejan en la misma invitación; no tienes que volver a mandarla.' },
-      { p: '¿Cómo pago?', r: 'Cuando confirmemos tu plan te enviamos las instrucciones de pago. Es un solo pago por evento, en pesos mexicanos.' },
+      { p: '¿Cómo pago?', r: 'En línea, en la página segura de Stripe: con tarjeta de crédito o débito. Es un solo pago por evento, en pesos mexicanos, más IVA. Te llega el recibo por correo y entras a tu panel en cuanto se confirma el pago.' },
       { p: '¿Qué pasa si se acaban los mensajes del asistente?', r: 'El plan Invitación + asistente incluye mensajes para tus invitados. Si necesitas más, puedes agregar un paquete.' },
       { p: 'Tengo wedding planner, ¿puede usarlo?', r: 'Claro. Las agencias tienen su propio plan con todas sus bodas en un panel; compártele esta página o pídele que nos escriba.' }
     ],
-    solAnte: 'Solicitud', solTitulo: 'Pide tu invitación', solTexto: 'Déjanos tus datos y en menos de un día hábil te escribimos para empezar. Si ya elegiste plantilla, aparece seleccionada.'
+    solAnte: '¿Prefieres hablar primero?', solTitulo: 'Te contactamos nosotros', solTexto: 'Si antes de contratar quieres resolver dudas, déjanos tus datos y en menos de un día hábil te escribimos. Si ya elegiste plantilla, aparece seleccionada.'
   },
   en: {
     titulo: 'Digital invitation for your wedding or event · Weddinvites',
-    descripcion: 'Your digital invitation with an elegant design, RSVPs from every guest, seating, music and an AI assistant that answers your guests. One-time payment from $999 MXN.',
+    descripcion: 'Your digital invitation with an elegant design, RSVPs from every guest, seating, music and an AI assistant that answers your guests. One-time payment from $999 MXN + VAT.',
     ante: 'For couples and hosts',
     h1a: 'Your digital invitation,', h1b: 'with someone to answer for you.',
     sub: 'A design you love, RSVPs from every guest and an assistant that answers their questions while you enjoy the planning.',
-    verPlantillas: 'See templates', nota: 'One payment per event, from $999 MXN.',
+    verPlantillas: 'See templates', nota: 'One payment per event, from $999 MXN + VAT.',
     benAnte: 'What every guest gets', benTitulo: 'An invitation that feels like yours',
     beneficios: [
       { titulo: 'Designed your way', texto: 'Choose the template and we adjust it with your colors, photos, copy and your song.' },
@@ -75,22 +75,22 @@ const T = {
       { nombre: 'Invitation only', precio: '$999', texto: 'Your complete invitation with per-person RSVPs, seating, music and notifications.', plan: 'invitacion' },
       { nombre: 'Invitation + assistant', precio: '$1,999', texto: 'Everything above plus the AI assistant that answers your guests.', plan: 'invitacion_agente', destacado: true }
     ],
-    mxn: 'MXN, one-time', elegir: 'Choose this plan', verPlanes: 'Compare plans',
+    mxn: 'MXN + VAT, one-time', elegir: 'Choose this plan', verPlanes: 'Compare plans',
     pasosAnte: 'How it works', pasosTitulo: 'Your invitation in three steps',
     pasos: [
-      { titulo: 'Pick your template and plan', texto: 'Send us your request with the design you liked.' },
-      { titulo: 'We prepare it with you', texto: 'We help you load your details, photos and guests.' },
+      { titulo: 'Pick your template and plan', texto: 'Create your account and pay online; you get into your dashboard as soon as the payment is confirmed.' },
+      { titulo: 'Make it yours', texto: 'Load your details, photos and guests from your dashboard. If you need help, we are here.' },
       { titulo: 'Share it', texto: 'Send each pass over WhatsApp and watch RSVPs come in live.' }
     ],
     faqAnte: 'FAQ', faqTitulo: 'What couples ask us', faqTexto: `Another question? Email us at <a href="mailto:${CORREO}">${CORREO}</a>.`,
     faq: [
       { p: 'Do my guests need to download anything?', r: 'No. The invitation opens from the link on any phone. Installing it as an app is optional and lets them receive updates.' },
       { p: 'Can I change things after sending it?', r: 'Yes. Changes are reflected in the same invitation; you do not need to send it again.' },
-      { p: 'How do I pay?', r: 'Once we confirm your plan we send you the payment instructions. It is a single payment per event, in Mexican pesos.' },
+      { p: 'How do I pay?', r: 'Online, on the secure Stripe page: by credit or debit card. It is a single payment per event, in Mexican pesos, plus VAT. You get the receipt by email and you are in your dashboard as soon as the payment is confirmed.' },
       { p: 'What if the assistant runs out of messages?', r: 'The Invitation + assistant plan includes messages for your guests. If you need more, you can add a pack.' },
       { p: 'I have a wedding planner, can they use it?', r: 'Of course. Agencies have their own plan with all their weddings in one dashboard; share this page with them or ask them to write to us.' }
     ],
-    solAnte: 'Request', solTitulo: 'Request your invitation', solTexto: 'Leave your details and within one business day we will reach out to get started. If you already picked a template, it is preselected.'
+    solAnte: 'Rather talk first?', solTitulo: 'We will reach out', solTexto: 'If you have questions before you buy, leave your details and we will write to you within one business day. If you already picked a template, it is preselected.'
   }
 }
 const t = T[idioma]
@@ -98,7 +98,7 @@ const t = T[idioma]
 <Base idioma={idioma} pagina="novios" titulo={t.titulo} descripcion={t.descripcion}>
   <div class="ed">
     <Portada idioma={idioma} foto={FOTOS.velo} sena={t.ante} lineas={[t.h1a, t.h1b]} entradilla={t.sub}>
-      <a href="#solicitud" class="boton boton--primario">{c.ctaInvitacion}</a>
+      <a href={registro('invitacion_agente')} data-registro class="boton boton--primario">{c.ctaInvitacion}</a>
       <a href={ruta('plantillas', idioma)} class="enlace">{t.verPlantillas}</a>
       <p class="nota">{t.nota}</p>
     </Portada>
@@ -121,7 +121,7 @@ const t = T[idioma]
             <h3>{p.nombre}</h3>
             <p class="precio-ed__cifra">{p.precio}<span>{t.mxn}</span></p>
             <p class="precio-ed__texto">{p.texto}</p>
-            <a href={`?plan=${p.plan}#solicitud`} class={`boton ${p.destacado ? 'boton--primario' : 'boton--secundario'}`} data-plan={p.plan}>{t.elegir}</a>
+            <a href={registro(p.plan as 'invitacion' | 'invitacion_agente')} data-registro class={`boton ${p.destacado ? 'boton--primario' : 'boton--secundario'}`}>{t.elegir}</a>
           </article>
         ))}
         <p class="precios-ed__pie"><a href={ruta('planes', idioma)} class="enlace">{t.verPlanes}</a></p>
@@ -176,19 +176,3 @@ const t = T[idioma]
   }
 </style>
 
-<script>
-  // «Elegir este plan»: selecciona el plan en el formulario sin recargar la página
-  // (el href ?plan=…#solicitud queda solo como respaldo sin JavaScript)
-  document.querySelectorAll<HTMLAnchorElement>('[data-plan]').forEach(a => a.addEventListener('click', (e) => {
-    const sel = document.querySelector<HTMLSelectElement>('[data-formulario] select[name="plan"]')
-    const destino = document.getElementById('solicitud')
-    if (!sel || !destino) return
-    e.preventDefault()
-    sel.value = a.dataset.plan!
-    destino.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
-    const url = new URL(location.href)
-    url.searchParams.set('plan', a.dataset.plan!)
-    url.hash = 'solicitud'
-    history.replaceState(null, '', url)
-  }))
-</script>

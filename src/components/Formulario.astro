@@ -1,5 +1,5 @@
 ---
-// Formulario del sitio, en tres variantes: prueba para agencias, invitación para novios y contacto. El navegador
+// Formulario del sitio, en tres variantes: agencias y novios que prefieren hablar antes de contratar, y contacto. El navegador
 // lo manda directo a la API (POST /api/prospectos). Guarda los UTM con que llegó la visita
 // (p. ej. ?utm_source=leadhunter&utm_campaign=wp-cancun) y, en la de novios, la plantilla y el plan de la URL.
 import { CAL_URL, CORREO, ruta, type Idioma } from '../i18n'
@@ -14,38 +14,38 @@ const T = {
   es: {
     nombre: 'Tu nombre', agencia: 'Agencia', correo: 'Correo', whatsapp: 'WhatsApp', ciudad: 'Ciudad', opcional: '(opcional)',
     bodas: 'Bodas al año', rango: 'Elige un rango', rangos: [['1-5', '1 a 5'], ['6-15', '6 a 15'], ['16-30', '16 a 30'], ['30+', 'Más de 30']],
-    plan: 'Plan', planes: [['', 'Aún no lo sé'], ['invitacion', 'Solo invitación ($999)'], ['invitacion_agente', 'Invitación + asistente ($1,999)']],
+    plan: 'Plan', planes: [['', 'Aún no lo sé'], ['invitacion', 'Solo invitación ($999 + IVA)'], ['invitacion_agente', 'Invitación + asistente ($1,999 + IVA)']],
     plantilla: 'Plantilla', sinPlantilla: 'Aún no la elijo',
     mensaje: { agencias: '¿Algo que debamos saber?', novios: 'Cuéntanos de tu evento', contacto: '¿En qué te ayudamos?' },
     ejemplo: { agencias: 'Por ejemplo: cuántas bodas tienes el próximo año o qué te gustaría resolver.', novios: 'Fecha, ciudad y número aproximado de invitados.', contacto: 'Escribe tu duda o lo que necesitas.' },
     acepta: 'Acepto el', aviso: 'aviso de privacidad', aceptaFin: '. Usaremos tus datos solo para atender tu solicitud.',
-    boton: { agencias: 'Quiero mi prueba', novios: 'Quiero mi invitación', contacto: 'Enviar mensaje' },
-    nota: { agencias: 'Sin tarjeta. Te damos acceso en menos de un día hábil.', novios: 'Te escribimos en menos de un día hábil para empezar.', contacto: `También puedes escribirnos a ${CORREO}.` },
+    boton: { agencias: 'Quiero que me contacten', novios: 'Quiero que me contacten', contacto: 'Enviar mensaje' },
+    nota: { agencias: 'Te escribimos en menos de un día hábil para resolver tus dudas.', novios: 'Te escribimos en menos de un día hábil para resolver tus dudas.', contacto: `También puedes escribirnos a ${CORREO}.` },
     enviando: 'Enviando…',
     errNombre: 'Escribe tu nombre.', errCorreo: 'Revisa tu correo.', errWhats: 'Revisa tu WhatsApp (10 dígitos).', errMensaje: 'Escribe tu mensaje.', errAcepta: 'Acepta el aviso de privacidad para continuar.',
     errEnvio: 'No pudimos enviar tu solicitud. Inténtalo de nuevo.', errLimite: `Recibimos varias solicitudes desde tu conexión. Intenta de nuevo en una hora o escríbenos a ${CORREO}.`, errRed: `No pudimos conectarnos. Revisa tu internet o escríbenos a ${CORREO}.`,
     recibido: { agencias: 'Solicitud recibida', novios: 'Solicitud recibida', contacto: 'Mensaje recibido' },
     gracias: 'Gracias,', pronto: 'Te escribimos muy pronto.',
-    detalle: { agencias: 'En menos de un día hábil te mandamos tu acceso a', novios: 'En menos de un día hábil te escribimos a', contacto: 'Te respondemos en menos de un día hábil a' },
+    detalle: { agencias: 'En menos de un día hábil te escribimos a', novios: 'En menos de un día hábil te escribimos a', contacto: 'Te respondemos en menos de un día hábil a' },
     promos: 'Revisa también tu carpeta de promociones.',
     demoTexto: '¿Prefieres que te lo mostremos en vivo? Agenda una demo de 20 minutos cuando te acomode.', demo: 'Agendar una demo'
   },
   en: {
     nombre: 'Your name', agencia: 'Company', correo: 'Email', whatsapp: 'WhatsApp', ciudad: 'City', opcional: '(optional)',
     bodas: 'Weddings per year', rango: 'Choose a range', rangos: [['1-5', '1 to 5'], ['6-15', '6 to 15'], ['16-30', '16 to 30'], ['30+', 'More than 30']],
-    plan: 'Plan', planes: [['', 'Not sure yet'], ['invitacion', 'Invitation only ($999 MXN)'], ['invitacion_agente', 'Invitation + assistant ($1,999 MXN)']],
+    plan: 'Plan', planes: [['', 'Not sure yet'], ['invitacion', 'Invitation only ($999 MXN + VAT)'], ['invitacion_agente', 'Invitation + assistant ($1,999 MXN + VAT)']],
     plantilla: 'Template', sinPlantilla: 'Not chosen yet',
     mensaje: { agencias: 'Anything we should know?', novios: 'Tell us about your event', contacto: 'How can we help?' },
     ejemplo: { agencias: 'For example: how many weddings you have next year or what you would like to solve.', novios: 'Date, city and approximate number of guests.', contacto: 'Write your question or what you need.' },
     acepta: 'I accept the', aviso: 'privacy notice', aceptaFin: '. We will only use your details to handle your request.',
-    boton: { agencias: 'Start my trial', novios: 'Get my invitation', contacto: 'Send message' },
-    nota: { agencias: 'No credit card. Access within one business day.', novios: 'We will reach out within one business day to get started.', contacto: `You can also email us at ${CORREO}.` },
+    boton: { agencias: 'Contact me', novios: 'Contact me', contacto: 'Send message' },
+    nota: { agencias: 'We will write to you within one business day to answer your questions.', novios: 'We will write to you within one business day to answer your questions.', contacto: `You can also email us at ${CORREO}.` },
     enviando: 'Sending…',
     errNombre: 'Please enter your name.', errCorreo: 'Please check your email.', errWhats: 'Please check your WhatsApp number (10 digits).', errMensaje: 'Please write your message.', errAcepta: 'Please accept the privacy notice to continue.',
     errEnvio: 'We could not send your request. Please try again.', errLimite: `We received several requests from your connection. Please try again in an hour or email us at ${CORREO}.`, errRed: `We could not connect. Check your internet or email us at ${CORREO}.`,
     recibido: { agencias: 'Request received', novios: 'Request received', contacto: 'Message received' },
     gracias: 'Thank you,', pronto: 'We will be in touch soon.',
-    detalle: { agencias: 'Within one business day we will send your access to', novios: 'Within one business day we will write to', contacto: 'We will reply within one business day to' },
+    detalle: { agencias: 'Within one business day we will write to', novios: 'Within one business day we will write to', contacto: 'We will reply within one business day to' },
     promos: 'Please also check your promotions folder.',
     demoTexto: 'Would you rather see it live? Book a 20-minute demo at a time that suits you.', demo: 'Book a demo'
   }
