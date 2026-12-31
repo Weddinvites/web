@@ -18,7 +18,7 @@ export const CAL_URL = import.meta.env.PUBLIC_CAL_URL || 'https://cal.com/weddin
 export const CORREO = 'contacto@weddinvites.com'
 /** Alta con pago en línea (admin). Los enlaces llevan data-registro para sumarles los UTM de la visita. */
 export const REGISTRO_URL = `${(import.meta.env.PUBLIC_ADMIN_URL || 'https://admin.weddinvites.com').replace(/\/$/, '')}/registro`
-export const registro = (plan: 'invitacion' | 'invitacion_agente' | 'agencia', plantilla?: string) =>
+export const registro = (plan: 'invitacion' | 'invitacion_agente' | 'agencia_silver' | 'agencia', plantilla?: string) =>
   `${REGISTRO_URL}?plan=${plan}${plantilla ? `&plantilla=${encodeURIComponent(plantilla)}` : ''}`
 
 export const comun = {

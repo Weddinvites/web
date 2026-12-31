@@ -10,40 +10,44 @@ const c = comun[idioma]
 const T = {
   es: {
     titulo: 'Planes y precios · Weddinvites',
-    descripcion: 'Planes de Weddinvites en pesos mexicanos: Solo invitación $999, Invitación + asistente $1,999 por evento, y plan para agencias $2,999 al mes. Precios más IVA.',
-    ante: 'Planes', h1: 'Precios claros, en pesos mexicanos', sub: 'Un solo pago por evento si es tu boda; un plan mensual si organizas bodas. Sin costos por invitado.',
+    descripcion: 'Planes de Weddinvites en pesos mexicanos: Solo invitación $999, Invitación + asistente $1,999 por evento; para agencias, Silver $2,999 al año con eventos al 50% y Gold $2,999 al mes con eventos ilimitados. Precios más IVA.',
+    ante: 'Planes', h1: 'Precios claros, en pesos mexicanos', sub: 'Un solo pago por evento si es tu boda; una membresía si organizas bodas. Sin costos por invitado.',
     planes: [
       { nombre: 'Solo invitación', para: 'Para tu evento', precio: '$999', periodo: 'MXN + IVA, pago único', incluye: ['Invitación con la plantilla que elijas', 'Tus colores, tipografías, fotos y música', 'Un pase personalizado por invitado', 'Confirmación por persona en tiempo real', 'Mesas y plano del salón', 'Avisos al celular de tus invitados', 'Dominio propio (opcional)'], cta: 'Elegir este plan', href: registro('invitacion') },
       { nombre: 'Invitación + asistente', para: 'Para tu evento', precio: '$1,999', periodo: 'MXN + IVA, pago único', incluye: ['Todo lo de Solo invitación', 'Asistente con IA que responde a tus invitados las 24 horas', 'Mensajes del asistente incluidos', 'Paquetes de mensajes extra si los necesitas'], cta: 'Elegir este plan', href: registro('invitacion_agente'), destacado: true, etiqueta: 'Recomendado' },
-      { nombre: 'Agencias', para: 'Para wedding planners', precio: '$2,999', periodo: 'MXN + IVA al mes', incluye: ['Todas tus bodas y eventos en un panel', 'Asistente con IA en tus eventos, con mensajes incluidos al mes', 'Accesos para tu equipo y para los novios', 'Todas las plantillas y personalización', 'Acompañamiento en tu primer evento', '14 días gratis; cancela cuando quieras'], cta: 'Empezar 14 días gratis', href: registro('agencia') }
+      { nombre: 'Agencias Silver', para: 'Para wedding planners', precio: '$2,999', periodo: 'MXN + IVA al año', incluye: ['Membresía anual con tu panel de agencia', 'Hasta 5 eventos al mes', 'Cada evento al 50%: $499.50 sin asistente o $999.50 con asistente, + IVA', 'Arma la invitación, cóbrala a tu cliente y págala al publicar', 'Accesos para tu equipo y para los novios', '14 días gratis para probar'], cta: 'Empezar 14 días gratis', href: registro('agencia_silver') },
+      { nombre: 'Agencias Gold', para: 'Para agencias con varias bodas al mes', precio: '$2,999', periodo: 'MXN + IVA al mes', incluye: ['Eventos ilimitados, con o sin asistente', 'Sin membresía anual ni pago por evento', 'Accesos para tu equipo y para los novios', 'Todas las plantillas y personalización', '14 días gratis; cancela cuando quieras'], cta: 'Empezar 14 días gratis', href: registro('agencia') }
     ],
-    nota: 'Precios en pesos mexicanos, más IVA. El dominio propio lo compras tú con el proveedor que prefieras.',
+    nota: 'Precios en pesos mexicanos, más IVA. Dominio propio: conecta el tuyo sin costo, o deja que lo compremos y lo renovemos por ti por $599 + IVA al año.',
     faqAnte: 'Preguntas sobre los planes', faqTitulo: 'Antes de elegir', faqTexto: `¿Prefieres que te lo expliquemos? <a href="${CAL_URL}" target="_blank" rel="noopener">Agenda una llamada de 20 minutos</a>.`,
     faq: [
       { p: '¿Hay costo por invitado?', r: 'No. El precio es el mismo sin importar cuántos invitados tengas.' },
       { p: '¿Qué pasa si se acaban los mensajes del asistente?', r: 'Puedes agregar un paquete de mensajes en cualquier momento. Si no lo haces, la invitación sigue funcionando; solo el asistente deja de responder.' },
       { p: '¿Puedo cambiar de Solo invitación a Invitación + asistente?', r: 'Escríbenos antes de compartir tu invitación y lo vemos contigo; el plan se define al crear el evento.' },
       { p: '¿Cómo pago?', r: 'En línea, en la página segura de Stripe. Al precio se suma el IVA y recibes tu recibo por correo. En cuanto se confirma el pago entras a tu panel.' },
-      { p: '¿Cómo funciona la prueba para agencias?', r: 'Creas tu cuenta con tu tarjeta, pero durante 14 días no se cobra nada. El primer cargo de $2,999 MXN + IVA llega el día 15; si cancelas antes desde tu panel, no pagas nada.' }
+      { p: '¿Cómo funciona la prueba para agencias?', r: 'Creas tu cuenta con tu tarjeta y durante 14 días no se cobra nada: puedes armar invitaciones y verlas en tu panel, y se publican al activar tu plan. El primer cargo de $2,999 MXN + IVA (al año en Silver, al mes en Gold) llega el día 15; si cancelas antes desde tu panel, no pagas nada.' },
+      { p: '¿Silver o Gold?', r: 'Silver conviene si haces pocas bodas al mes: pagas la membresía una vez al año y cada evento al publicarlo, a mitad de precio, así que se lo cobras a tu cliente. Gold conviene cuando haces varias bodas al mes: un precio fijo con eventos ilimitados.' }
     ]
   },
   en: {
     titulo: 'Plans and pricing · Weddinvites',
-    descripcion: 'Weddinvites plans in Mexican pesos: Invitation only $999, Invitation + assistant $1,999 per event, and the agency plan at $2,999 per month. Prices plus VAT.',
-    ante: 'Pricing', h1: 'Clear prices, in Mexican pesos', sub: 'One payment per event for your own celebration; a monthly plan if you plan weddings. No per-guest fees.',
+    descripcion: 'Weddinvites plans in Mexican pesos: Invitation only $999, Invitation + assistant $1,999 per event; for agencies, Silver at $2,999 per year with events at 50% off and Gold at $2,999 per month with unlimited events. Prices plus VAT.',
+    ante: 'Pricing', h1: 'Clear prices, in Mexican pesos', sub: 'One payment per event for your own celebration; a membership if you plan weddings. No per-guest fees.',
     planes: [
       { nombre: 'Invitation only', para: 'For your event', precio: '$999', periodo: 'MXN + VAT, one-time', incluye: ['Invitation with the template you choose', 'Your colors, fonts, photos and music', 'A personalized pass for every guest', 'Real-time per-person RSVPs', 'Tables and floor plan', 'Notifications to your guests’ phones', 'Custom domain (optional)'], cta: 'Choose this plan', href: registro('invitacion') },
       { nombre: 'Invitation + assistant', para: 'For your event', precio: '$1,999', periodo: 'MXN + VAT, one-time', incluye: ['Everything in Invitation only', 'AI assistant answering your guests 24/7', 'Assistant messages included', 'Extra message packs if you need them'], cta: 'Choose this plan', href: registro('invitacion_agente'), destacado: true, etiqueta: 'Recommended' },
-      { nombre: 'Agencies', para: 'For wedding planners', precio: '$2,999', periodo: 'MXN + VAT per month', incluye: ['All your weddings and events in one dashboard', 'AI assistant in your events, with monthly messages included', 'Access for your team and the couples', 'Every template and full customization', 'Help with your first event', '14 days free; cancel anytime'], cta: 'Start 14 days free', href: registro('agencia') }
+      { nombre: 'Agencies Silver', para: 'For wedding planners', precio: '$2,999', periodo: 'MXN + VAT per year', incluye: ['Annual membership with your agency dashboard', 'Up to 5 events per month', 'Every event at 50% off: $499.50 without assistant or $999.50 with assistant, + VAT', 'Build the invitation, bill your client, pay when you publish', 'Access for your team and the couples', '14 days free to try it'], cta: 'Start 14 days free', href: registro('agencia_silver') },
+      { nombre: 'Agencies Gold', para: 'For agencies with several weddings a month', precio: '$2,999', periodo: 'MXN + VAT per month', incluye: ['Unlimited events, with or without assistant', 'No annual membership or per-event fee', 'Access for your team and the couples', 'Every template and full customization', '14 days free; cancel anytime'], cta: 'Start 14 days free', href: registro('agencia') }
     ],
-    nota: 'Prices in Mexican pesos, plus VAT (IVA). Sign-up and checkout are in Spanish. You buy your custom domain from the provider you prefer.',
+    nota: 'Prices in Mexican pesos, plus VAT (IVA). Sign-up and checkout are in Spanish. Custom domain: connect yours for free, or let us buy and renew it for you for $599 + VAT per year.',
     faqAnte: 'Plan questions', faqTitulo: 'Before you choose', faqTexto: `Would you rather talk it through? <a href="${CAL_URL}" target="_blank" rel="noopener">Book a 20-minute call</a>.`,
     faq: [
       { p: 'Is there a per-guest fee?', r: 'No. The price is the same no matter how many guests you have.' },
       { p: 'What if the assistant runs out of messages?', r: 'You can add a message pack at any time. If you do not, the invitation keeps working; only the assistant stops replying.' },
       { p: 'Can I upgrade from Invitation only to Invitation + assistant?', r: 'Write to us before sharing your invitation and we will sort it out with you; the plan is set when the event is created.' },
       { p: 'How do I pay?', r: 'Online, on Stripe’s secure checkout page. VAT (IVA) is added to the price and you get your receipt by email. You enter your dashboard as soon as the payment is confirmed.' },
-      { p: 'How does the agency trial work?', r: 'You sign up with your card, but nothing is charged for 14 days. The first charge of $2,999 MXN + VAT comes on day 15; cancel before that from your dashboard and you pay nothing.' }
+      { p: 'How does the agency trial work?', r: 'You sign up with your card and nothing is charged for 14 days: you can build invitations and preview them in your dashboard, and they go live once your plan is active. The first charge of $2,999 MXN + VAT (yearly on Silver, monthly on Gold) comes on day 15; cancel before that from your dashboard and you pay nothing.' },
+      { p: 'Silver or Gold?', r: 'Silver fits if you do a few weddings a month: you pay the membership once a year and each event when you publish it, at half price, so you can bill it to your client. Gold fits when you do several weddings a month: one flat price with unlimited events.' }
     ]
   }
 }
@@ -75,7 +79,7 @@ const t = T[idioma]
 <style>
   /* Tres columnas separadas por filetes verticales; el plan recomendado lleva el filete superior en vino */
   .planes { align-items: stretch; }
-  .plan { grid-column: span 4; display: flex; flex-direction: column; gap: 14px; padding: 28px clamp(16px, 2vw, 28px) 0; border-top: 1px solid var(--tinta); border-left: 1px solid var(--borde); }
+  .plan { grid-column: span 3; display: flex; flex-direction: column; gap: 14px; padding: 28px clamp(16px, 2vw, 28px) 0; border-top: 1px solid var(--tinta); border-left: 1px solid var(--borde); }
   .plan:first-child { border-left: 0; padding-left: 0; }
   .plan--destacado { border-top: 3px solid var(--vino); }
   .plan__para { color: var(--texto-suave); font-size: .95rem; line-height: 1.5; min-height: 1.5em; display: flex; gap: 12px; flex-wrap: wrap; align-items: baseline; }
@@ -87,6 +91,11 @@ const t = T[idioma]
   .plan .boton { margin-top: auto; }
   .planes__nota { grid-column: 1 / -1; margin-top: 32px; font-size: .92rem; color: var(--texto-suave); }
 
+  @media (max-width: 1200px) and (min-width: 961px) {
+    .plan { grid-column: span 6; }
+    .plan:nth-child(3) { border-left: 0; padding-left: 0; }
+    .plan:nth-child(n+3) { margin-top: 48px; }
+  }
   @media (max-width: 960px) {
     .plan { grid-column: 1 / -1; border-left: 0; padding-left: 0; padding-bottom: 8px; }
     .plan + .plan { margin-top: 48px; }

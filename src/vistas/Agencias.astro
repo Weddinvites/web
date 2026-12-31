@@ -44,7 +44,7 @@ const T = {
     ],
     faqAnte: 'Preguntas frecuentes', faqTitulo: 'Lo que nos preguntan los planners', faqTexto: `¿Tienes otra duda? Escríbenos a <a href="mailto:${CORREO}">${CORREO}</a>.`,
     faq: [
-      { p: '¿Cuánto cuesta?', r: 'Los primeros 14 días son gratis. Dejas tu tarjeta al crear la cuenta, pero el primer cargo de $2,999 MXN + IVA llega hasta el día 15; si cancelas antes, no pagas nada. Es un precio fijo al mes, sin cobro por invitado.' },
+      { p: '¿Cuánto cuesta?', r: 'Hay dos planes, los dos con 14 días gratis. Silver: membresía de $2,999 MXN + IVA al año y cada evento al 50% al publicarlo ($499.50 o $999.50 + IVA), hasta 5 al mes. Gold: $2,999 MXN + IVA al mes con eventos ilimitados. Sin cobro por invitado.' },
       { p: '¿Los invitados tienen que descargar algo?', r: 'No. La invitación se abre desde el enlace en cualquier celular. Si quieren recibir avisos pueden instalarla como app desde el navegador, pero es opcional.' },
       { p: '¿Qué tan bien contesta el asistente?', r: 'Responde solo con la información que cargas en el evento: horarios, lugares, vestimenta, hospedaje, regalos y lo que agregues. Cuando no sabe algo, lo dice y sugiere contactar a los novios; no inventa.' },
       { p: '¿Puedo personalizar el diseño?', r: 'Sí: eliges la plantilla y ajustas colores, tipografías, textos, fotos y música para cada boda. Si tu agencia tiene un estilo propio, cuéntanos en el formulario.' },
@@ -86,7 +86,7 @@ const T = {
     ],
     faqAnte: 'FAQ', faqTitulo: 'What planners ask us', faqTexto: `Another question? Email us at <a href="mailto:${CORREO}">${CORREO}</a>.`,
     faq: [
-      { p: 'How much does it cost?', r: 'The first 14 days are free. You add your card when you sign up, but the first charge of $2,999 MXN + VAT only comes on day 15; cancel before that and you pay nothing. It is a flat monthly price, with no per-guest fees.' },
+      { p: 'How much does it cost?', r: 'There are two plans, both with 14 days free. Silver: a $2,999 MXN + VAT yearly membership and each event at 50% off when you publish it ($499.50 or $999.50 + VAT), up to 5 per month. Gold: $2,999 MXN + VAT per month with unlimited events. No per-guest fees.' },
       { p: 'Do guests need to download anything?', r: 'No. The invitation opens from the link on any phone. If they want notifications they can install it as an app from the browser, but it is optional.' },
       { p: 'How good is the assistant?', r: 'It answers only with the information you load into the event: schedules, venues, dress code, lodging, registry and anything you add. When it does not know something, it says so and suggests contacting the couple; it does not make things up.' },
       { p: 'Can I customize the design?', r: 'Yes: choose the template and adjust colors, fonts, copy, photos and music for each wedding. If your agency has its own style, tell us in the form.' },
@@ -103,7 +103,7 @@ const t = T[idioma]
 <Base idioma={idioma} pagina="agencias" titulo={t.titulo} descripcion={t.descripcion} landing>
   <div class="ed">
     <Portada idioma={idioma} foto={FOTOS.mesa} sena={t.ante} lineas={[t.h1a, t.h1b]} entradilla={t.sub}>
-      <a href={registro('agencia')} data-registro class="boton boton--primario">{t.cta}</a>
+      <a href={registro('agencia_silver')} data-registro class="boton boton--primario">{t.cta}</a>
       <a href={CAL_URL} class="enlace" target="_blank" rel="noopener">{t.demo}</a>
       <p class="nota">{t.nota}</p>
     </Portada>
@@ -153,7 +153,7 @@ const t = T[idioma]
     </section>
   </div>
 
-  <a slot="final" href={registro('agencia')} data-registro class="cta-movil boton boton--primario" id="cta-movil">{t.cta}</a>
+  <a slot="final" href={registro('agencia_silver')} data-registro class="cta-movil boton boton--primario" id="cta-movil">{t.cta}</a>
 </Base>
 
 <style>
